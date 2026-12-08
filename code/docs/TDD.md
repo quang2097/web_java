@@ -578,3 +578,11 @@ flowchart LR
 6. Email OTP gửi sau khi giao dịch commit, ở luồng `@Async`. Không có SMTP thì chỉ ghi cảnh báo; đặt `MAIL_DEV_LOG_OTP=true` để in mã ra log khi chạy thử không có MailHog.
 7. Cookie `MC_SHIFT` mặc định không có cờ `Secure` để chạy được qua `http://` trong mạng nội bộ; đặt `COOKIE_SECURE=true` khi triển khai sau HTTPS.
 8. Khi gọi `/api/auth/refresh`, SPA không được gửi header `Authorization` (JWT hết hạn sẽ bị bộ lọc Bearer trả `401` trước khi tới controller).
+
+**Chặng 2 (đã xong trên nhánh `demo`)**: Đa kho (`CENTRAL`/`RETAIL`), chính sách kho `ADMIN`, điều chuyển kho chống deadlock, ca trực POS, đơn nháp (`Hold Bill`), hội viên tích điểm, chiết khấu %, thuế GTGT (`VAT`) và đối soát QR động qua Webhook `HMAC-SHA256` Idempotent + Sandbox Simulator:
+
+1. `StockService.createTransfer` khởi tạo sẵn dòng tồn kho ở cả kho xuất lẫn kho nhập, sau đó gom mọi cặp `(warehouseId, skuId)` sắp xếp tăng dần trước khi đọc và cập nhật số lượng (`@Version` + `inventory.flush()`), triệt tiêu nguy cơ deadlock khi hai phiếu chuyển chéo kho chạy đồng thời.
+2. `GET /api/pos/warehouses` trả danh sách các cửa hàng `RETAIL` để thu ngân mở ca mà không cần quyền `/api/management/**`. `PUT /api/admin/warehouses/{id}/policy` khóa cứng cho `ADMIN` và ghi `audit_logs`.
+3. `PosShiftService.resolveActiveWarehouse` áp dụng đúng chuỗi 3 lớp (`OPEN` `PosShift` -> `employee.defaultWarehouse` -> kho `RETAIL` đầu tiên), đồng bộ với `/api/auth/me` để giao diện cập nhật tức thì `warehouseId` và `idleLockMinutes` ngay khi mở ca.
+4. Khi tạo mới SKU qua API mà payload không truyền `vatRate` (như trong các test luồng cũ), `CatalogService` gán `vatRate = 0` để giữ nguyên tính tương thích ngược; khi truyền rõ `0`, `8` hoặc `10` (hoặc khởi tạo qua `DemoCatalogBootstrap`), `PosService` phân bổ VAT trên giá thuần sau chiết khấu theo từng dòng hàng.
+5. `QrPaymentService.handleWebhook` kiểm tra chữ ký `HMAC-SHA256` bằng `MessageDigest.isEqual` (chấp nhận cả tiền tố `sha256=`) trước khi mượn kết nối CSDL từ HikariCP. Nếu `PaymentAttempt` đã ở trạng thái `PAID`, API trả `200 OK` (`ALREADY_PROCESSED`) mà không trừ kho hay cộng điểm lần hai. Khi thu ngân sửa hoặc hủy đơn `DRAFT`, mọi `PaymentAttempt` `PENDING` cũ của đơn tự động chuyển sang `CANCELLED`.

@@ -44,6 +44,7 @@ public class AuthService {
     private final RevokedTokenRepository revoked;
     private final ShiftSessionRepository shiftSessions;
     private final WarehouseRepository warehouses;
+    private final PosShiftRepository posShifts;
     private final JwtEncoder encoder;
     private final PasswordEncoder passwords;
     private final AuditService audit;
@@ -55,14 +56,14 @@ public class AuthService {
 
     public AuthService(AuthenticationManager authentication, AccountRepository accounts,
                        RevokedTokenRepository revoked, ShiftSessionRepository shiftSessions,
-                       WarehouseRepository warehouses, JwtEncoder encoder, PasswordEncoder passwords,
-                       AuditService audit,
+                       WarehouseRepository warehouses, PosShiftRepository posShifts,
+                       JwtEncoder encoder, PasswordEncoder passwords, AuditService audit,
                        @Value("${app.jwt.issuer}") String issuer,
                        @Value("${app.jwt.lifetime-seconds}") long lifetime,
                        @Value("${app.jwt.shift-lifetime-seconds:43200}") long shiftLifetime,
                        @Value("${app.jwt.cookie-secure:false}") boolean cookieSecure) {
         this.authentication = authentication; this.accounts = accounts; this.revoked = revoked;
-        this.shiftSessions = shiftSessions; this.warehouses = warehouses;
+        this.shiftSessions = shiftSessions; this.warehouses = warehouses; this.posShifts = posShifts;
         this.encoder = encoder; this.passwords = passwords; this.audit = audit;
         this.issuer = issuer; this.lifetime = lifetime; this.shiftLifetime = shiftLifetime;
         this.cookieSecure = cookieSecure;
@@ -174,11 +175,15 @@ public class AuthService {
 
     private UserResponse user(Account account) {
         var e = account.employee;
-        Warehouse w = e.defaultWarehouse != null ? e.defaultWarehouse : warehouses.findFirstByOrderByIdAsc().orElse(null);
+        var openShift = posShifts.findFirstByEmployeeIdAndStatusOrderByOpenedAtDesc(e.id, PosShift.Status.OPEN);
+        Warehouse assigned = openShift.map(s -> s.warehouse).orElse(e.defaultWarehouse);
+        Warehouse policyWh = assigned != null ? assigned
+                : warehouses.findFirstByTypeOrderByIdAsc(Warehouse.Type.RETAIL)
+                        .or(warehouses::findFirstByOrderByIdAsc).orElse(null);
         return new UserResponse(account.accountName, e.fullName, List.of(account.role.name()), e.email,
-                e.defaultWarehouse == null ? null : e.defaultWarehouse.id,
-                e.defaultWarehouse == null ? null : e.defaultWarehouse.name,
-                account.pinHash != null, w == null ? 30 : w.idleLockMinutes);
+                assigned == null ? null : assigned.id,
+                assigned == null ? null : assigned.name,
+                account.pinHash != null, policyWh == null ? 30 : policyWh.idleLockMinutes);
     }
 
     private ResponseCookie openShiftSession(Account account) {

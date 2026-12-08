@@ -85,7 +85,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.GET, "/", "/index.html", "/assets/**", "/favicon.ico", "/favicon.png", "/logo-marketchain*.png").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/refresh", "/api/auth/password-requests",
-                                "/api/auth/password-otp/send", "/api/auth/password-otp/verify").permitAll()
+                                "/api/auth/password-otp/send", "/api/auth/password-otp/verify", "/api/payments/webhook").permitAll()
                         .requestMatchers("/error").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/management/**").hasAnyRole("ADMIN", "MANAGER")
