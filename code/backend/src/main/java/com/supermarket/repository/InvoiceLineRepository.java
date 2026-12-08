@@ -17,7 +17,7 @@ public interface InvoiceLineRepository extends JpaRepository<InvoiceLine, Long> 
     int deleteByInvoiceId(@Param("invoiceId") Long invoiceId);
 
     /** Dòng hoá đơn đã thanh toán trong khoảng thời gian (dùng cho báo cáo và dự báo). */
-    @EntityGraph(attributePaths = {"sku", "sku.product", "invoice"})
+    @EntityGraph(attributePaths = {"sku", "sku.product", "invoice", "invoice.warehouse"})
     @Query("""
         select l from InvoiceLine l where l.invoice.status = com.supermarket.domain.Invoice.Status.PAID
         and l.invoice.paidAt >= :from and l.invoice.paidAt < :to""")
