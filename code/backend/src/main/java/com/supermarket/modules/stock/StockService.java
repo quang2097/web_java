@@ -2,6 +2,7 @@ package com.supermarket.modules.stock;
 
 import com.supermarket.common.ApiException;
 import com.supermarket.domain.*;
+import com.supermarket.modules.audit.AuditService;
 import com.supermarket.modules.catalog.CatalogViews.WarehouseView;
 import com.supermarket.repository.*;
 import java.math.BigDecimal;
@@ -24,12 +25,13 @@ public class StockService {
     private final ImportReceiptRepository receipts;
     private final ImportLineRepository importLines;
     private final AccountRepository accounts;
+    private final AuditService audit;
 
     public StockService(WarehouseRepository warehouses, InventoryRepository inventory, SkuRepository skus,
                         SupplierRepository suppliers, ImportReceiptRepository receipts, ImportLineRepository importLines,
-                        AccountRepository accounts) {
+                        AccountRepository accounts, AuditService audit) {
         this.warehouses = warehouses; this.inventory = inventory; this.skus = skus; this.suppliers = suppliers;
-        this.receipts = receipts; this.importLines = importLines; this.accounts = accounts;
+        this.receipts = receipts; this.importLines = importLines; this.accounts = accounts; this.audit = audit;
     }
 
     @Transactional
@@ -124,6 +126,8 @@ public class StockService {
         }
         r.total = total;
         inventory.flush();
+        audit.record(accountName, "STOCK_IMPORT", "IMPORT_RECEIPT", r.id, "Nhập kho " + r.warehouse.code + ": "
+                + in.lines().size() + " dòng hàng, tổng " + total.toPlainString() + " VND");
         return view(r);
     }
 

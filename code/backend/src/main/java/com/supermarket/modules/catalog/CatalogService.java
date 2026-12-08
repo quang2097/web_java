@@ -2,6 +2,7 @@ package com.supermarket.modules.catalog;
 
 import com.supermarket.common.ApiException;
 import com.supermarket.domain.*;
+import com.supermarket.modules.audit.AuditService;
 import com.supermarket.modules.catalog.CatalogViews.*;
 import com.supermarket.modules.stock.StockService;
 import com.supermarket.repository.*;
@@ -19,11 +20,13 @@ public class CatalogService {
     private final SupplierRepository suppliers;
     private final InventoryRepository inventory;
     private final StockService stock;
+    private final AuditService audit;
 
     public CatalogService(CategoryRepository categories, ProductRepository products, SkuRepository skus,
-                          SupplierRepository suppliers, InventoryRepository inventory, StockService stock) {
+                          SupplierRepository suppliers, InventoryRepository inventory, StockService stock,
+                          AuditService audit) {
         this.categories = categories; this.products = products; this.skus = skus;
-        this.suppliers = suppliers; this.inventory = inventory; this.stock = stock;
+        this.suppliers = suppliers; this.inventory = inventory; this.stock = stock; this.audit = audit;
     }
 
     public record SkuInput(String code, String variant, String unit, BigDecimal unitPrice) {}
@@ -138,7 +141,12 @@ public class CatalogService {
 
     @Transactional
     public void updateSku(long id, SkuInput in) {
-        apply(skus.findById(id).orElseThrow(() -> ApiException.notFound("Không tìm thấy SKU.")), in);
+        var s = skus.findById(id).orElseThrow(() -> ApiException.notFound("Không tìm thấy SKU."));
+        var oldPrice = s.unitPrice;
+        apply(s, in);
+        if (oldPrice != null && oldPrice.compareTo(s.unitPrice) != 0)
+            audit.record("PRICE_UPDATE", "SKU", s.code, "Đổi giá bán " + s.code + ": "
+                    + oldPrice.toPlainString() + " -> " + s.unitPrice.toPlainString());
     }
 
     // ---- Nhà cung cấp ----

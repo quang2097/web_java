@@ -565,3 +565,16 @@ flowchart LR
   P2 --> P3["Chặng 3: WatchService + Ollama/Fallback + SSE + Báo cáo CSV"]
   P3 --> P4["Chặng 4: Ráp Giao diện Vue 3 Phong cách A (8 màn hình) & Chạy Full Test"]
 ```
+
+### 7.4. Nhật ký Triển khai
+
+**Chặng 1 (đã xong trên nhánh `demo`)**: Migration `V5`, phiên ca 12h + `/api/auth/refresh`, PIN khóa màn hình, Email OTP, module Audit. Các điểm chốt khi viết code, khác hoặc chi tiết hơn bản thiết kế ở trên:
+
+1. `shift_sessions.account_id` và `password_otps.account_id` dùng `ON DELETE CASCADE`, `receipt_ingestions.handled_by` dùng `ON DELETE SET NULL`. Lý do: các test cũ gọi `accounts.deleteAll()` trong `@BeforeEach`, nếu không có cascade thì khóa ngoại chặn xóa ngay sau lần đăng nhập đầu tiên.
+2. Trước khi thêm `uq_customer_phone`, `V5` bỏ SĐT ở các bản ghi khách trùng (giữ bản ghi có `id` nhỏ nhất) để migration không vỡ trên CSDL thật đã có dữ liệu.
+3. `shift_sessions.token_hash` lưu SHA-256 (hex) của phần bí mật 32 byte ngẫu nhiên trong cookie `MC_SHIFT=<id>.<secret>`, so sánh bằng `MessageDigest.isEqual`. Không dùng BCrypt vì bí mật đã đủ entropy và `/refresh` được gọi định kỳ.
+4. `PUT /api/auth/pin` ghi `pin_hash` qua câu `UPDATE` hàng loạt (`AccountRepository.updatePinHash`) nên `accounts.version` không tăng, JWT và phiên ca đang dùng vẫn hợp lệ. Bộ đếm sai PIN giữ trong RAM theo tài khoản; sai 5 lần thì thu hồi JWT hiện tại và mọi phiên ca, trả `401` kèm `forceLogout: true`.
+5. Endpoint bổ sung `PUT /api/management/accounts/{id}/profile {email, warehouseId}` để gán email nhận OTP và kho trực thuộc cho tài khoản đã có (theo luật `canManage` hiện hành). `POST /api/management/accounts` nhận thêm `email`, `warehouseId`, `pinCode` (đều không bắt buộc).
+6. Email OTP gửi sau khi giao dịch commit, ở luồng `@Async`. Không có SMTP thì chỉ ghi cảnh báo; đặt `MAIL_DEV_LOG_OTP=true` để in mã ra log khi chạy thử không có MailHog.
+7. Cookie `MC_SHIFT` mặc định không có cờ `Secure` để chạy được qua `http://` trong mạng nội bộ; đặt `COOKIE_SECURE=true` khi triển khai sau HTTPS.
+8. Khi gọi `/api/auth/refresh`, SPA không được gửi header `Authorization` (JWT hết hạn sẽ bị bộ lọc Bearer trả `401` trước khi tới controller).
