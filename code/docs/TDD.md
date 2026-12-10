@@ -565,3 +565,38 @@ flowchart LR
   P2 --> P3["Chặng 3: WatchService + Ollama/Fallback + SSE + Báo cáo CSV"]
   P3 --> P4["Chặng 4: Ráp Giao diện Vue 3 Phong cách A (8 màn hình) & Chạy Full Test"]
 ```
+
+### 7.4. Nhật ký Triển khai
+
+**Chặng 1 (đã xong trên nhánh `demo`)**: Migration `V5`, phiên ca 12h + `/api/auth/refresh`, PIN khóa màn hình, Email OTP, module Audit. Các điểm chốt khi viết code, khác hoặc chi tiết hơn bản thiết kế ở trên:
+
+1. `shift_sessions.account_id` và `password_otps.account_id` dùng `ON DELETE CASCADE`, `receipt_ingestions.handled_by` dùng `ON DELETE SET NULL`. Lý do: các test cũ gọi `accounts.deleteAll()` trong `@BeforeEach`, nếu không có cascade thì khóa ngoại chặn xóa ngay sau lần đăng nhập đầu tiên.
+2. Trước khi thêm `uq_customer_phone`, `V5` bỏ SĐT ở các bản ghi khách trùng (giữ bản ghi có `id` nhỏ nhất) để migration không vỡ trên CSDL thật đã có dữ liệu.
+3. `shift_sessions.token_hash` lưu SHA-256 (hex) của phần bí mật 32 byte ngẫu nhiên trong cookie `MC_SHIFT=<id>.<secret>`, so sánh bằng `MessageDigest.isEqual`. Không dùng BCrypt vì bí mật đã đủ entropy và `/refresh` được gọi định kỳ.
+4. `PUT /api/auth/pin` ghi `pin_hash` qua câu `UPDATE` hàng loạt (`AccountRepository.updatePinHash`) nên `accounts.version` không tăng, JWT và phiên ca đang dùng vẫn hợp lệ. Bộ đếm sai PIN giữ trong RAM theo tài khoản; sai 5 lần thì thu hồi JWT hiện tại và mọi phiên ca, trả `401` kèm `forceLogout: true`.
+5. Endpoint bổ sung `PUT /api/management/accounts/{id}/profile {email, warehouseId}` để gán email nhận OTP và kho trực thuộc cho tài khoản đã có (theo luật `canManage` hiện hành). `POST /api/management/accounts` nhận thêm `email`, `warehouseId`, `pinCode` (đều không bắt buộc).
+6. Email OTP gửi sau khi giao dịch commit, ở luồng `@Async`. Không có SMTP thì chỉ ghi cảnh báo; đặt `MAIL_DEV_LOG_OTP=true` để in mã ra log khi chạy thử không có MailHog.
+7. Cookie `MC_SHIFT` mặc định không có cờ `Secure` để chạy được qua `http://` trong mạng nội bộ; đặt `COOKIE_SECURE=true` khi triển khai sau HTTPS.
+8. Khi gọi `/api/auth/refresh`, SPA không được gửi header `Authorization` (JWT hết hạn sẽ bị bộ lọc Bearer trả `401` trước khi tới controller).
+
+**Chặng 2 (đã xong trên nhánh `demo`)**: Đa kho (`CENTRAL`/`RETAIL`), chính sách kho `ADMIN`, điều chuyển kho chống deadlock, ca trực POS, đơn nháp (`Hold Bill`), hội viên tích điểm, chiết khấu %, thuế GTGT (`VAT`) và đối soát QR động qua Webhook `HMAC-SHA256` Idempotent + Sandbox Simulator:
+
+1. `StockService.createTransfer` khởi tạo sẵn dòng tồn kho ở cả kho xuất lẫn kho nhập, sau đó gom mọi cặp `(warehouseId, skuId)` sắp xếp tăng dần trước khi đọc và cập nhật số lượng (`@Version` + `inventory.flush()`), triệt tiêu nguy cơ deadlock khi hai phiếu chuyển chéo kho chạy đồng thời.
+2. `GET /api/pos/warehouses` trả danh sách các cửa hàng `RETAIL` để thu ngân mở ca mà không cần quyền `/api/management/**`. `PUT /api/admin/warehouses/{id}/policy` khóa cứng cho `ADMIN` và ghi `audit_logs`.
+3. `PosShiftService.resolveActiveWarehouse` áp dụng đúng chuỗi 3 lớp (`OPEN` `PosShift` -> `employee.defaultWarehouse` -> kho `RETAIL` đầu tiên), đồng bộ với `/api/auth/me` để giao diện cập nhật tức thì `warehouseId` và `idleLockMinutes` ngay khi mở ca.
+4. Khi tạo mới SKU qua API mà payload không truyền `vatRate` (như trong các test luồng cũ), `CatalogService` gán `vatRate = 0` để giữ nguyên tính tương thích ngược; khi truyền rõ `0`, `8` hoặc `10` (hoặc khởi tạo qua `DemoCatalogBootstrap`), `PosService` phân bổ VAT trên giá thuần sau chiết khấu theo từng dòng hàng.
+5. `QrPaymentService.handleWebhook` kiểm tra chữ ký `HMAC-SHA256` bằng `MessageDigest.isEqual` (chấp nhận cả tiền tố `sha256=`) trước khi mượn kết nối CSDL từ HikariCP. Nếu `PaymentAttempt` đã ở trạng thái `PAID`, API trả `200 OK` (`ALREADY_PROCESSED`) mà không trừ kho hay cộng điểm lần hai. Khi thu ngân sửa hoặc hủy đơn `DRAFT`, mọi `PaymentAttempt` `PENDING` cũ của đơn tự động chuyển sang `CANCELLED`.
+
+**Chặng 3 (đã xong trên nhánh `demo`)**: Luồng thông báo đẩy `SseHub` (`sseTicket` dùng 1 lần, hạn 30 giây), `ReceiptFolderWatcher` (`WatchService` theo dõi `incoming-receipts/`), khử trùng tệp ảnh bằng `SHA-256`, chuỗi AI 3 lớp (`Ollama Qwen2.5-VL` -> `Tesseract CLI` -> `HeuristicReceiptParser`), duyệt phiếu nhập kho, gợi ý điều chuyển chi nhánh và xuất báo cáo `CSV` UTF-8 BOM:
+
+1. `SseHub` xóa vé khỏi `ConcurrentHashMap` ngay khi khớp lần đầu trên `GET /api/management/events?ticket=...` (single-use), đồng thời lưu đệm 50 sự kiện gần nhất để phục vụ kiểm thử và đối chiếu.
+2. `ReceiptVisionExtractor` đặt `connectTimeout = 1200ms` cho `OllamaClient` để máy không chạy Ollama chuyển sang lớp dự phòng gần như tức thì, không làm treo luồng nhập phiếu.
+3. `ReceiptIngestionService` kiểm tra trùng mã băm `SHA-256` trước khi trích xuất AI: tệp trùng được dời khỏi `incoming-receipts/`, không sinh bản ghi thứ hai trong CSDL và phát sự kiện `RECEIPT_DUPLICATE`. Khi đối chiếu dòng hàng với `import_lines` lịch sử, nếu đơn giá mới cao hơn giá nhập gần nhất thì hệ thống tự gắn cảnh báo trên từng dòng và tóm tắt ở `warning_summary`. Tồn kho thật chỉ được cộng khi Quản lý gọi `POST /api/management/receipt-ingestions/{id}/approve`.
+4. `ReportService` bổ sung `GET /api/management/reports/transfer-suggestions` (ưu tiên kéo hàng từ kho `CENTRAL` sang cửa hàng `RETAIL` chạm ngưỡng tồn thấp), lọc báo cáo theo `?warehouseId=` và xuất `GET /api/management/reports/export.csv` kèm BOM `\uFEFF` và khóa ký tự đầu `=+-@` chống CSV formula injection.
+
+**Chặng 4 (đã xong trên nhánh `demo`)**: Nâng cấp toàn bộ Giao diện Vue 3 SPA chính thức (`code/frontend/src/`) sang **8 màn hình Phong cách A (`Market Chain`)**, đấu nối toàn bộ REST API + `EventSource` SSE của Chặng 1, 2, 3 và tuân thủ `Modern Web Guidance`:
+
+1. **Quản lý phiên ca 12h & tự khóa chờ**: `stores/auth.js` tự gọi `POST /api/auth/refresh` (`X-Requested-With: MarketChain`, không gửi `Authorization` cũ) khi khởi tạo ứng dụng (`F5`) và lặp mỗi 12 phút; bộ theo dõi thao tác người dùng có throttle 5 giây tự kích hoạt `PinLockModal.vue` theo `idleLockMinutes` của cửa hàng hiện tại mà giữ nguyên giỏ hàng POS trong `stores/workspace.js`.
+2. **Các lớp Top Layer gốc**: `PinLockModal.vue` dùng `<dialog closedby="none">` kèm chặn sự kiện `cancel`; `ThermalReceiptModal.vue` dùng `<dialog closedby="any">` kèm fallback kiểm tra tọa độ chuột ngoài khung hộp thoại để in phiếu nhiệt 80mm; `AiAssistantDrawer.vue` dùng `<dialog popover="manual">` để nổi trên Top Layer mà không khóa cứng (`inert`) bảng dữ liệu bên dưới.
+3. **Biểu mẫu, bảng dữ liệu & SSE**: Ô nhập OTP 6 số và PIN 4 số dùng `<input type="text" inputmode="numeric">` đơn nhất kèm gợi ý đặt phía trên thẻ `<input>`, kiểm lỗi sau tương tác qua `:user-invalid` và chặn gửi nhầm bộ gõ qua `isImeComposing(event)`. Khi màn hình đang khóa PIN, hàng đợi `queuedSseBanners` giữ lại thông báo phiếu giao hàng mới và hiển thị ngay khi mở khóa.
+4. **Tách gói Vite (`manualChunks`)**: Tách riêng `vendor`, `chart` và tải lười (`dynamic import`) `PrototypeApp.vue` chỉ khi có tham số `?prototype=1` hoặc `?screen=`, giữ bản đóng gói SPA sản xuất gọn nhẹ và không còn cảnh báo kích thước gói.

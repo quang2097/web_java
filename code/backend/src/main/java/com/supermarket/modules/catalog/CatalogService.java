@@ -2,6 +2,7 @@ package com.supermarket.modules.catalog;
 
 import com.supermarket.common.ApiException;
 import com.supermarket.domain.*;
+import com.supermarket.modules.audit.AuditService;
 import com.supermarket.modules.catalog.CatalogViews.*;
 import com.supermarket.modules.stock.StockService;
 import com.supermarket.repository.*;
@@ -19,20 +20,30 @@ public class CatalogService {
     private final SupplierRepository suppliers;
     private final InventoryRepository inventory;
     private final StockService stock;
+    private final AuditService audit;
 
     public CatalogService(CategoryRepository categories, ProductRepository products, SkuRepository skus,
-                          SupplierRepository suppliers, InventoryRepository inventory, StockService stock) {
+                          SupplierRepository suppliers, InventoryRepository inventory, StockService stock,
+                          AuditService audit) {
         this.categories = categories; this.products = products; this.skus = skus;
-        this.suppliers = suppliers; this.inventory = inventory; this.stock = stock;
+        this.suppliers = suppliers; this.inventory = inventory; this.stock = stock; this.audit = audit;
     }
 
-    public record SkuInput(String code, String variant, String unit, BigDecimal unitPrice) {}
+    public record SkuInput(String code, String variant, String unit, BigDecimal unitPrice, Integer vatRate) {
+        public SkuInput(String code, String variant, String unit, BigDecimal unitPrice) {
+            this(code, variant, unit, unitPrice, null);
+        }
+    }
     public record ProductInput(String name, String description, Long categoryId, String imageUrl, Boolean active, List<SkuInput> skus) {}
 
-    /** Tồn kho theo SKU (cộng tất cả các kho). */
+    /** Tồn kho theo SKU (cộng tất cả các kho hoặc lọc theo một kho cụ thể). */
     @Transactional(readOnly = true)
-    public Map<Long, Long> stockBySku() {
+    public Map<Long, Long> stockBySku() { return stockBySku(null); }
+
+    @Transactional(readOnly = true)
+    public Map<Long, Long> stockBySku(Long warehouseId) {
         return inventory.findAllDetailed().stream()
+                .filter(i -> warehouseId == null || i.warehouse.id.equals(warehouseId))
                 .collect(Collectors.groupingBy(i -> i.sku.id, Collectors.summingLong(i -> i.quantity)));
     }
 
@@ -57,16 +68,24 @@ public class CatalogService {
 
     // ---- Tra cứu SKU cho quầy thu ngân ----
     @Transactional(readOnly = true)
-    public List<SkuView> searchSkus(String q) {
-        var stockMap = stockBySku();
+    public List<SkuView> searchSkus(String q) { return searchSkus(q, null); }
+
+    @Transactional(readOnly = true)
+    public List<SkuView> searchSkus(String q, Long warehouseId) {
+        var stockMap = stockBySku(warehouseId);
         return skus.search(q == null ? "" : q.trim()).stream().limit(50)
                 .map(s -> SkuView.of(s, stockMap.getOrDefault(s.id, 0L))).toList();
     }
     @Transactional(readOnly = true)
-    public SkuView findByCode(String code) {
+    public SkuView findByCode(String code) { return findByCode(code, null); }
+
+    @Transactional(readOnly = true)
+    public SkuView findByCode(String code, Long warehouseId) {
         var s = skus.findByCode(code.trim()).orElseThrow(() -> ApiException.notFound("Không tìm thấy sản phẩm có mã " + code));
         if (!s.product.active) throw ApiException.notFound("Sản phẩm đã ngừng kinh doanh.");
-        return SkuView.of(s, inventory.totalQuantity(s.id));
+        long qty = warehouseId == null ? inventory.totalQuantity(s.id)
+                : inventory.findByWarehouseIdAndSkuId(warehouseId, s.id).map(i -> (long) i.quantity).orElse(0L);
+        return SkuView.of(s, qty);
     }
     @Transactional(readOnly = true)
     public List<SkuView> allActiveSkus() {
@@ -106,6 +125,14 @@ public class CatalogService {
         s.variant = in.variant() == null ? "" : in.variant().trim();
         s.unit = in.unit() == null || in.unit().isBlank() ? "cái" : in.unit().trim();
         s.unitPrice = in.unitPrice();
+        if (in.vatRate() != null) {
+            int vat = in.vatRate();
+            if (vat != 0 && vat != 8 && vat != 10)
+                throw ApiException.badRequest("Thuế suất GTGT chỉ nhận 0%, 8% hoặc 10%.");
+            s.vatRate = vat;
+        } else if (s.id == null) {
+            s.vatRate = 0;
+        }
     }
 
     @Transactional
@@ -138,7 +165,12 @@ public class CatalogService {
 
     @Transactional
     public void updateSku(long id, SkuInput in) {
-        apply(skus.findById(id).orElseThrow(() -> ApiException.notFound("Không tìm thấy SKU.")), in);
+        var s = skus.findById(id).orElseThrow(() -> ApiException.notFound("Không tìm thấy SKU."));
+        var oldPrice = s.unitPrice;
+        apply(s, in);
+        if (oldPrice != null && oldPrice.compareTo(s.unitPrice) != 0)
+            audit.record("PRICE_UPDATE", "SKU", s.code, "Đổi giá bán " + s.code + ": "
+                    + oldPrice.toPlainString() + " -> " + s.unitPrice.toPlainString());
     }
 
     // ---- Nhà cung cấp ----

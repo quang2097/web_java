@@ -1,218 +1,270 @@
 <script setup>
-import { nextTick, onBeforeUnmount, ref } from 'vue';
-import { Chart, registerables } from 'chart.js';
-import { apiFetch, formatVnd } from '../api/http';
+import { nextTick, onMounted, onUnmounted, ref } from 'vue';
+import Chart from 'chart.js/auto';
+import { apiDownload, apiFetch, formatVnd } from '../api/http';
 
-Chart.register(...registerables);
-
+const days = ref(14);
+const warehouseId = ref(null);
+const warehouses = ref([]);
 const summary = ref(null);
+const forecast = ref([]);
+const exporting = ref(false);
+const errorMsg = ref('');
+
 const canvasRef = ref(null);
 let chartInstance = null;
 
-// Trợ lý AI-2
-const question = ref('');
-const messages = ref([
-  {
-    role: 'assistant',
-    mode: 'SYSTEM',
-    text: 'Xin chào Quản lý! Bạn có thể hỏi về doanh thu hôm nay/7 ngày/tháng này, mặt hàng bán chạy, hàng sắp hết hoặc gợi ý nhập hàng 7 ngày tới.',
-  },
-]);
-const aiBusy = ref(false);
+onMounted(async () => {
+  try {
+    const whs = await apiFetch('/api/management/warehouses');
+    warehouses.value = Array.isArray(whs) ? whs : [];
+  } catch {
+    warehouses.value = [];
+  }
+  await reloadReports();
+});
 
-const quickQuestions = [
-  'Tổng quan doanh thu hôm nay và 7 ngày qua?',
-  'Những mặt hàng nào đang bán chạy nhất?',
-  'Mặt hàng nào sắp hết và cần nhập thêm bao nhiêu cho 7 ngày tới?',
-];
+onUnmounted(() => {
+  if (chartInstance) {
+    chartInstance.destroy();
+    chartInstance = null;
+  }
+});
 
-async function loadSummary() {
-  summary.value = await apiFetch('/api/management/reports/summary?days=14');
-  await nextTick();
-  renderChart();
+async function reloadReports() {
+  errorMsg.value = '';
+  try {
+    const whParam = warehouseId.value ? `&warehouseId=${warehouseId.value}` : '';
+    const [sumRes, fcRes] = await Promise.all([
+      apiFetch(`/api/management/reports/summary?days=${days.value}${whParam}`),
+      apiFetch('/api/management/reports/forecast'),
+    ]);
+    summary.value = sumRes;
+    forecast.value = Array.isArray(fcRes) ? fcRes : [];
+    await nextTick();
+    renderChart();
+  } catch (err) {
+    errorMsg.value = err.message;
+  }
 }
 
 function renderChart() {
-  if (!canvasRef.value || !summary.value) return;
-  if (chartInstance) chartInstance.destroy();
-  const daily = summary.value.daily || [];
+  if (!canvasRef.value || !summary.value?.daily) return;
+  if (chartInstance) {
+    chartInstance.destroy();
+    chartInstance = null;
+  }
+  const labels = summary.value.daily.map((d) => d.date.slice(5));
+  const revenues = summary.value.daily.map((d) => Number(d.revenue || 0));
+
   chartInstance = new Chart(canvasRef.value, {
     type: 'bar',
     data: {
-      labels: daily.map((d) => d.date.slice(5)),
+      labels,
       datasets: [
         {
           label: 'Doanh thu (VNĐ)',
-          data: daily.map((d) => Number(d.revenue)),
-          backgroundColor: '#214b37',
-          hoverBackgroundColor: '#306447',
-          borderRadius: 6,
+          data: revenues,
+          backgroundColor: '#0059fd',
+          borderRadius: 5,
+          maxBarThickness: 32,
         },
       ],
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      animation: { duration: 650, easing: 'easeOutQuart' },
-      plugins: { legend: { display: false } },
+      plugins: {
+        legend: { display: false },
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: {
+            callback: (val) => new Intl.NumberFormat('vi-VN').format(val),
+          },
+        },
+      },
     },
   });
 }
 
-async function askAi(preset) {
-  const q = (preset || question.value).trim();
-  if (!q || aiBusy.value) return;
-  question.value = '';
-  messages.value.push({ role: 'user', text: q });
-  aiBusy.value = true;
+async function downloadCsv() {
+  if (exporting.value) return;
+  exporting.value = true;
+  errorMsg.value = '';
   try {
-    const res = await apiFetch('/api/management/ai/chat', {
-      method: 'POST',
-      body: { question: q },
-    });
-    messages.value.push({ role: 'assistant', mode: res.mode, text: res.answer });
+    const whParam = warehouseId.value ? `&warehouseId=${warehouseId.value}` : '';
+    await apiDownload(
+      `/api/management/reports/export.csv?days=${days.value}${whParam}`,
+      `marketchain-report-${days.value}d.csv`
+    );
   } catch (err) {
-    messages.value.push({ role: 'assistant', mode: 'ERROR', text: err.message });
+    errorMsg.value = err.message;
   } finally {
-    aiBusy.value = false;
+    exporting.value = false;
   }
 }
-
-onBeforeUnmount(() => {
-  if (chartInstance) chartInstance.destroy();
-});
-
-loadSummary();
 </script>
 
 <template>
-  <div>
-    <!-- Thẻ KPI tổng quan -->
-    <div v-if="summary" class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-top">
-          <span>DOANH THU HÔM NAY</span>
-          <i class="kpi-ico">💰</i>
+  <div class="rp-root">
+    <div class="rp-toolbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+        <select v-model="warehouseId" aria-label="Phạm vi chi nhánh" @change="reloadReports">
+          <option :value="null">Toàn chuỗi Market Chain</option>
+          <option v-for="w in warehouses" :key="w.id" :value="w.id">
+            {{ w.code }} - {{ w.name }}
+          </option>
+        </select>
+
+        <div class="mc-tabs">
+          <button
+            v-for="d in [7, 14, 30]"
+            :key="d"
+            type="button"
+            :class="['mc-tab', { 'mc-tab-active': days === d }]"
+            @click="days = d; reloadReports()"
+          >
+            {{ d }} ngày
+          </button>
         </div>
-        <strong>{{ formatVnd(summary.todayRevenue) }}</strong>
-        <small>{{ summary.todayInvoices }} hoá đơn đã thanh toán</small>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-top">
-          <span>7 NGÀY QUA</span>
-          <i class="kpi-ico">📈</i>
-        </div>
-        <strong>{{ formatVnd(summary.weekRevenue) }}</strong>
-        <small>{{ summary.weekInvoices }} hoá đơn</small>
+
+      <button type="button" class="mc-btn mc-btn-navy" :disabled="exporting" @click="downloadCsv">
+        {{ exporting ? 'Đang xuất tệp...' : 'Xuất báo cáo Excel (CSV UTF-8)' }}
+      </button>
+    </div>
+
+    <div v-if="errorMsg" class="mc-alert mc-alert-error">{{ errorMsg }}</div>
+
+    <div v-if="summary" class="mc-kpi-strip">
+      <div class="mc-kpi">
+        <div class="mc-kpi-label">Doanh thu hôm nay</div>
+        <div class="mc-kpi-val">{{ formatVnd(summary.todayRevenue) }}</div>
+        <div class="mc-kpi-sub mc-tabular">{{ summary.todayInvoices }} hóa đơn thanh toán</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-top">
-          <span>THÁNG NÀY</span>
-          <i class="kpi-ico">🗓️</i>
-        </div>
-        <strong>{{ formatVnd(summary.monthRevenue) }}</strong>
-        <small>{{ summary.monthInvoices }} hoá đơn</small>
+      <div class="mc-kpi">
+        <div class="mc-kpi-label">Doanh thu 7 ngày qua</div>
+        <div class="mc-kpi-val">{{ formatVnd(summary.weekRevenue) }}</div>
+        <div class="mc-kpi-sub mc-tabular">{{ summary.weekInvoices }} hóa đơn</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-top">
-          <span>CẢNH BÁO TỒN KHO</span>
-          <i class="kpi-ico">⚠️</i>
-        </div>
-        <strong :class="{ 'low-text': summary.lowStockCount > 0 }">
-          {{ summary.lowStockCount }} / {{ summary.totalSkus }} SKU
-        </strong>
-        <small>Mặt hàng chạm ngưỡng tối thiểu</small>
+      <div class="mc-kpi">
+        <div class="mc-kpi-label">Doanh thu tháng này</div>
+        <div class="mc-kpi-val">{{ formatVnd(summary.monthRevenue) }}</div>
+        <div class="mc-kpi-sub mc-tabular">{{ summary.monthInvoices }} hóa đơn</div>
+      </div>
+      <div class="mc-kpi">
+        <div class="mc-kpi-label">Cảnh báo tồn thấp</div>
+        <div class="mc-kpi-val">{{ summary.lowStockCount }}</div>
+        <div class="mc-kpi-sub mc-tabular">Trên tổng {{ summary.totalSkus }} mã SKU</div>
       </div>
     </div>
 
-    <div class="pos-grid">
-      <section class="card">
-        <div class="card-head">
+    <section class="mc-panel">
+      <div class="mc-panel-head">
+        <div>
+          <h2>Biểu đồ doanh thu theo ngày ({{ days }} ngày gần nhất)</h2>
+          <p>Số liệu tổng hợp trực tiếp từ các hóa đơn đã đối soát thanh toán (PAID).</p>
+        </div>
+      </div>
+      <div class="rp-chart-box">
+        <canvas ref="canvasRef"></canvas>
+      </div>
+    </section>
+
+    <div class="mc-grid-2">
+      <section class="mc-panel">
+        <div class="mc-panel-head">
           <div>
-            <span class="badge">BIỂU ĐỒ DOANH THU 14 NGÀY</span>
-            <h3>Xu hướng doanh thu & Top bán chạy</h3>
+            <h2>Mặt hàng bán chạy nhất</h2>
+            <p>Xếp hạng theo sản lượng tiêu thụ trong {{ days }} ngày qua.</p>
           </div>
-          <button type="button" class="btn-outline" @click="loadSummary">Làm mới</button>
         </div>
 
-        <div class="chart-wrap">
-          <canvas ref="canvasRef"></canvas>
+        <div tabindex="0" role="region" aria-label="Bảng mặt hàng bán chạy" class="mc-table-wrap">
+          <table class="mc-table">
+            <thead>
+              <tr>
+                <th>Mã SKU</th>
+                <th>Mặt hàng</th>
+                <th class="mc-text-right">SL bán</th>
+                <th class="mc-text-right">Doanh thu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-if="!summary?.topProducts?.length">
+                <td colspan="4" class="mc-empty">Chưa phát sinh hóa đơn trong kỳ đang chọn.</td>
+              </tr>
+              <tr v-for="p in summary?.topProducts || []" :key="p.skuId">
+                <td class="mc-tabular"><strong>{{ p.code }}</strong></td>
+                <td>{{ p.name }}</td>
+                <td class="mc-text-right mc-tabular">{{ p.quantity }}</td>
+                <td class="mc-text-right mc-tabular"><strong>{{ formatVnd(p.revenue) }}</strong></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-
-        <h4 style="margin-top: 20px">Top sản phẩm bán chạy (14 ngày)</h4>
-        <table v-if="summary?.topProducts?.length" class="data-table">
-          <thead>
-            <tr>
-              <th>Mã</th>
-              <th>Sản phẩm</th>
-              <th>SL bán</th>
-              <th>Doanh thu</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="p in summary.topProducts" :key="p.skuId">
-              <td><code>{{ p.code }}</code></td>
-              <td><strong>{{ p.name }}</strong></td>
-              <td>{{ p.quantity }}</td>
-              <td><strong>{{ formatVnd(p.revenue) }}</strong></td>
-            </tr>
-          </tbody>
-        </table>
       </section>
 
-      <!-- Trợ lý AI hỏi đáp dữ liệu (AI-2) -->
-      <section class="card">
-        <div class="card-head">
+      <section class="mc-panel">
+        <div class="mc-panel-head">
           <div>
-            <span class="badge">TRỢ LÝ PHÂN TÍCH DỮ LIỆU</span>
-            <h3>Hỏi đáp trực tiếp số liệu kinh doanh & tồn kho</h3>
+            <h2>Dự báo nhu cầu &amp; gợi ý nhập 7 ngày tới</h2>
+            <p>Trung bình động có trọng số 4 tuần gần nhất cộng đệm an toàn 20%.</p>
           </div>
         </div>
 
-        <div class="chip-row">
-          <button
-            v-for="q in quickQuestions"
-            :key="q"
-            type="button"
-            class="chip"
-            @click="askAi(q)"
-          >
-            {{ q }}
-          </button>
+        <div tabindex="0" role="region" aria-label="Bảng dự báo nhu cầu 7 ngày" class="mc-table-wrap">
+          <table class="mc-table">
+            <thead>
+              <tr>
+                <th>Mặt hàng</th>
+                <th class="mc-text-right">Tồn</th>
+                <th class="mc-text-right">Dự báo 7 ngày</th>
+                <th class="mc-text-right">Gợi ý nhập</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-if="forecast.length === 0">
+                <td colspan="4" class="mc-empty">Chưa có dữ liệu dự báo.</td>
+              </tr>
+              <tr v-for="r in forecast.slice(0, 20)" :key="r.skuId">
+                <td>
+                  <strong>{{ r.name }}</strong>
+                  <div class="mc-tabular" style="font-size: 11.5px; color: var(--mc-subtle)">{{ r.code }}</div>
+                </td>
+                <td class="mc-text-right mc-tabular">{{ r.currentStock }} {{ r.unit }}</td>
+                <td class="mc-text-right mc-tabular">{{ r.forecastNext7Days }}</td>
+                <td class="mc-text-right mc-tabular">
+                  <span :class="['mc-badge', r.suggestedImport > 0 ? 'mc-badge-amber' : 'mc-badge-green']">
+                    {{ r.suggestedImport > 0 ? `+${r.suggestedImport} ${r.unit}` : 'Đủ hàng' }}
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-
-        <div class="chat-feed">
-          <TransitionGroup name="list-move">
-            <div
-              v-for="(m, idx) in messages"
-              :key="idx"
-              :class="['chat-bubble', m.role === 'user' ? 'user' : 'bot']"
-            >
-              <div class="chat-meta">
-                <strong>{{ m.role === 'user' ? 'Bạn' : 'Trợ lý AI' }}</strong>
-                <span v-if="m.mode" class="tag">{{ m.mode }}</span>
-              </div>
-              <pre class="chat-text">{{ m.text }}</pre>
-            </div>
-          </TransitionGroup>
-
-          <div v-if="aiBusy" class="chat-bubble bot typing-bubble">
-            <div class="chat-meta"><strong>Trợ lý AI đang phân tích số liệu</strong></div>
-            <div class="typing-dots"><span></span><span></span><span></span></div>
-          </div>
-        </div>
-
-        <form class="bar-row" @submit.prevent="askAi()">
-          <input
-            v-model="question"
-            placeholder="Nhập câu hỏi (VD: Mặt hàng nào cần nhập gấp tuần này?)..."
-            :disabled="aiBusy"
-          />
-          <button type="submit" class="btn-solid" :disabled="aiBusy">
-            {{ aiBusy ? 'Đang phân tích…' : 'Gửi câu hỏi' }}
-          </button>
-        </form>
       </section>
     </div>
   </div>
 </template>
+
+<style scoped>
+.rp-root {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.rp-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.rp-chart-box {
+  height: 270px;
+  position: relative;
+}
+</style>
