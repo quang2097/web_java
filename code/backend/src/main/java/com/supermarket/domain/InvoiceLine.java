@@ -10,4 +10,6 @@ public class InvoiceLine {
     @Column(nullable = false) public int quantity;
     // Historical sale price, independent of subsequent SKU price changes.
     @Column(name = "unit_price", nullable = false, precision = 19, scale = 2) public BigDecimal unitPrice;
+    /** Thuế suất GTGT chụp lại tại thời điểm bán. */
+    @Column(name = "vat_rate", nullable = false) public int vatRate = 8;
 }
