@@ -16,18 +16,24 @@ public class AiService {
     private static final Set<String> IMAGE_TYPES = Set.of("image/jpeg", "image/png", "image/webp");
     private static final Pattern CODE_PATTERN = Pattern.compile("[A-Za-z0-9_-]{3,64}");
     private final GeminiClient gemini;
+    private final OllamaClient ollama;
     private final CatalogService catalog;
     private final ReportService reports;
 
-    public AiService(GeminiClient gemini, CatalogService catalog, ReportService reports) {
-        this.gemini = gemini; this.catalog = catalog; this.reports = reports;
+    public AiService(GeminiClient gemini, OllamaClient ollama, CatalogService catalog, ReportService reports) {
+        this.gemini = gemini;
+        this.ollama = ollama;
+        this.catalog = catalog;
+        this.reports = reports;
     }
 
-    public record AiStatus(boolean geminiConfigured, String model) {}
+    public record AiStatus(boolean geminiConfigured, String model, boolean ollamaReachable, String ollamaVisionModel) {}
     public record RecognitionResult(List<SkuView> matches, String rawExplanation) {}
     public record ChatAnswer(String answer, String mode) {}
 
-    public AiStatus status() { return new AiStatus(gemini.isConfigured(), gemini.model()); }
+    public AiStatus status() {
+        return new AiStatus(gemini.isConfigured(), gemini.model(), ollama.isReachable(), ollama.visionModel());
+    }
 
     /**
      * AI-1 (ca sử dụng "Nhận diện mã hàng"): khi mã vạch bị mờ/rách hoặc hàng tươi sống không có mã,
@@ -68,18 +74,18 @@ public class AiService {
     }
 
     /**
-     * AI-2 & AI-3: Trợ lý hỏi đáp số liệu kinh doanh và phân tích nhập hàng cho Quản lý.
-     * Dữ liệu lấy từ ReportService (Java tính sẵn, AI không bao giờ được chạy SQL).
-     * Nếu chưa đặt GEMINI_API_KEY, hệ thống tự động trả lời bằng bộ phân tích nội bộ để luôn dùng được.
+     * AI-2 & AI-3: Trợ lý hỏi đáp số liệu kinh doanh, dự báo nhập hàng và gợi ý điều chuyển kho giữa chi nhánh.
+     * Số liệu lấy từ ReportService (Java tính sẵn, AI không bao giờ chạy SQL trực tiếp).
      */
     public ChatAnswer ask(String question) {
         if (question == null || question.isBlank()) throw ApiException.badRequest("Vui lòng nhập câu hỏi.");
         var s = reports.summary(14);
         var fc = reports.forecast();
-        var context = buildDataSnapshot(s, fc);
+        var transfers = reports.transferSuggestions();
+        var context = buildDataSnapshot(s, fc, transfers);
         if (gemini.isConfigured()) {
             var sys = """
-                    Bạn là trợ lý phân tích dữ liệu của Hệ thống Quản lý Siêu thị.
+                    Bạn là trợ lý phân tích dữ liệu của Hệ thống Chuỗi Siêu thị Market Chain.
                     CHỈ sử dụng số liệu trong phần DỮ LIỆU HỆ THỐNG dưới đây; không tự bịa số.
                     Trả lời ngắn gọn, rõ ràng bằng tiếng Việt, định dạng tiền tệ VNĐ dễ đọc, đưa ra gợi ý hành động cụ thể cho Quản lý.
                     DỮ LIỆU HỆ THỐNG:
@@ -87,18 +93,19 @@ public class AiService {
             try {
                 return new ChatAnswer(gemini.generateText(sys, question.trim()), "GEMINI");
             } catch (ApiException e) {
-                return new ChatAnswer(localAnswer(question, s, fc)
+                return new ChatAnswer(localAnswer(question, s, fc, transfers)
                         + "\n\n[Lưu ý từ Gemini API: " + e.getMessage() + "]", "LOCAL");
             }
         }
-        return new ChatAnswer(localAnswer(question, s, fc), "LOCAL");
+        return new ChatAnswer(localAnswer(question, s, fc, transfers), "LOCAL");
     }
 
     private static String vnd(Number n) {
         return NumberFormat.getInstance(Locale.forLanguageTag("vi-VN")).format(n) + " đ";
     }
 
-    private static String buildDataSnapshot(ReportService.Summary s, List<ReportService.ForecastRow> fc) {
+    private static String buildDataSnapshot(ReportService.Summary s, List<ReportService.ForecastRow> fc,
+                                            List<ReportService.TransferSuggestion> transfers) {
         var sb = new StringBuilder();
         sb.append("- Hôm nay: ").append(vnd(s.todayRevenue())).append(" (").append(s.todayInvoices()).append(" hoá đơn)\n");
         sb.append("- 7 ngày qua: ").append(vnd(s.weekRevenue())).append(" (").append(s.weekInvoices()).append(" hoá đơn)\n");
@@ -109,41 +116,59 @@ public class AiService {
         s.topProducts().forEach(p -> sb.append(p.name()).append(" [").append(p.code()).append("]: ")
                 .append(p.quantity()).append(" SP, ").append(vnd(p.revenue())).append("; "));
         sb.append("\n- Sắp hết hàng (").append(s.lowStockCount()).append(" mặt hàng): ");
-        s.lowStock().forEach(i -> sb.append(i.productName()).append(" ").append(i.variant())
+        s.lowStock().forEach(i -> sb.append("[").append(i.warehouseCode()).append("] ").append(i.productName()).append(" ").append(i.variant())
                 .append(" còn ").append(i.quantity()).append(" ").append(i.unit()).append(" (ngưỡng ").append(i.minQuantity()).append("); "));
         sb.append("\n- Dự báo 7 ngày tới & gợi ý nhập: ");
         fc.stream().limit(12).forEach(r -> sb.append(r.name()).append(": tồn ").append(r.currentStock())
                 .append(", bán 4 tuần ").append(r.weeklySales()).append(", dự báo 7 ngày=").append(r.forecastNext7Days())
                 .append(", nên nhập=").append(r.suggestedImport()).append(" ").append(r.unit()).append("; "));
+        if (!transfers.isEmpty()) {
+            sb.append("\n- Gợi ý điều chuyển nội bộ giữa các kho: ");
+            transfers.stream().limit(8).forEach(t -> sb.append("Chuyển ").append(t.suggestedQuantity()).append(" ")
+                    .append(t.unit()).append(" ").append(t.skuName()).append(" từ ").append(t.fromWarehouseCode())
+                    .append(" sang ").append(t.toWarehouseCode()).append("; "));
+        }
         return sb.toString();
     }
 
-    private static String localAnswer(String q, ReportService.Summary s, List<ReportService.ForecastRow> fc) {
+    private static String localAnswer(String q, ReportService.Summary s, List<ReportService.ForecastRow> fc,
+                                      List<ReportService.TransferSuggestion> transfers) {
         String lower = q.toLowerCase(Locale.ROOT);
         var sb = new StringBuilder();
+        if (lower.contains("điều chuyển") || lower.contains("chuyển kho") || lower.contains("chi nhánh")) {
+            if (transfers.isEmpty()) {
+                sb.append("Hiện chưa có cửa hàng bán lẻ nào thiếu hàng cần kéo từ Kho Tổng hoặc chi nhánh khác.\n");
+            } else {
+                sb.append("Gợi ý điều chuyển hàng nội bộ ngay hôm nay:\n");
+                transfers.stream().limit(6).forEach(t -> sb.append("- Chuyển ").append(t.suggestedQuantity()).append(" ")
+                        .append(t.unit()).append(" ").append(t.skuName()).append(" (").append(t.skuCode()).append(") từ ")
+                        .append(t.fromWarehouseCode()).append(" sang ").append(t.toWarehouseCode())
+                        .append(" (").append(t.reason()).append(")\n"));
+            }
+        }
         if (lower.contains("nhập") || lower.contains("dự báo") || lower.contains("hết") || lower.contains("tồn")) {
             var need = fc.stream().filter(r -> r.suggestedImport() > 0).limit(8).toList();
             if (need.isEmpty()) sb.append("Hiện tại tồn kho của tất cả mặt hàng đều đủ cho nhu cầu dự kiến 7 ngày tới.\n");
             else {
                 sb.append("Các mặt hàng nên ưu tiên nhập thêm cho 7 ngày tới:\n");
                 for (var r : need)
-                    sb.append("• ").append(r.name()).append(" (").append(r.code()).append("): tồn ").append(r.currentStock())
+                    sb.append("- ").append(r.name()).append(" (").append(r.code()).append("): tồn ").append(r.currentStock())
                             .append(" ").append(r.unit()).append(", dự báo bán ").append(r.forecastNext7Days())
-                            .append(" → gợi ý nhập ").append(r.suggestedImport()).append(" ").append(r.unit()).append("\n");
+                            .append(" -> gợi ý nhập ").append(r.suggestedImport()).append(" ").append(r.unit()).append("\n");
             }
         }
-        if (lower.contains("bán chạy") || lower.contains("top") || sb.isEmpty()) {
+        if (lower.contains("bán chạy") || lower.contains("top") || lower.contains("doanh thu") || sb.isEmpty()) {
             sb.append("Tổng quan doanh thu:\n")
-                    .append("• Hôm nay: ").append(vnd(s.todayRevenue())).append(" (").append(s.todayInvoices()).append(" hoá đơn)\n")
-                    .append("• 7 ngày qua: ").append(vnd(s.weekRevenue())).append(" (").append(s.weekInvoices()).append(" hoá đơn)\n")
-                    .append("• Tháng này: ").append(vnd(s.monthRevenue())).append(" (").append(s.monthInvoices()).append(" hoá đơn)\n");
+                    .append("- Hôm nay: ").append(vnd(s.todayRevenue())).append(" (").append(s.todayInvoices()).append(" hoá đơn)\n")
+                    .append("- 7 ngày qua: ").append(vnd(s.weekRevenue())).append(" (").append(s.weekInvoices()).append(" hoá đơn)\n")
+                    .append("- Tháng này: ").append(vnd(s.monthRevenue())).append(" (").append(s.monthInvoices()).append(" hoá đơn)\n");
             if (!s.topProducts().isEmpty()) {
                 sb.append("Mặt hàng bán chạy nhất 14 ngày qua:\n");
-                s.topProducts().stream().limit(5).forEach(p -> sb.append("• ").append(p.name())
+                s.topProducts().stream().limit(5).forEach(p -> sb.append("- ").append(p.name())
                         .append(": ").append(p.quantity()).append(" SP (").append(vnd(p.revenue())).append(")\n"));
             }
         }
-        sb.append("\n(Đang dùng bộ phân tích nội bộ. Đặt biến môi trường GEMINI_API_KEY để bật trả lời tự nhiên bằng Google Gemini.)");
+        sb.append("\n(Đang dùng bộ phân tích nội bộ. Đặt biến môi trường GEMINI_API_KEY để bật trả lời tự nhiên.)");
         return sb.toString();
     }
 }

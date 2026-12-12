@@ -1,290 +1,520 @@
 <script setup>
-import { computed, reactive, ref } from 'vue';
-import { useRouter, useRoute } from 'vue-router';
-import { apiFetch } from './api/http';
+import { computed, onMounted, ref, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import AuthPortal from './components/AuthPortal.vue';
+import PinLockModal from './components/PinLockModal.vue';
+import ThermalReceiptModal from './components/ThermalReceiptModal.vue';
+import AiAssistantDrawer from './components/AiAssistantDrawer.vue';
+import { NAV_SECTIONS } from './router';
 import { useAuthStore } from './stores/auth';
+import { useWorkspaceStore } from './stores/workspace';
 
 const auth = useAuthStore();
+const workspace = useWorkspaceStore();
 const router = useRouter();
 const route = useRoute();
 
-const accountName = ref('');
-const password = ref('');
-const visible = ref(false);
-const busy = ref(false);
-const showForgot = ref(false);
+const loggingOut = ref(false);
 
-const forgotForm = reactive({
-  accountName: '',
-  fullName: '',
-  employeeCode: '',
-  reason: '',
+onMounted(async () => {
+  await auth.bootstrapSession();
+  if (auth.isAuthenticated) {
+    await workspace.refreshBadges();
+    workspace.connectSse();
+  }
 });
 
-const navItems = computed(() =>
-  router.getRoutes()
-    .filter((r) => r.meta?.label && r.meta.roles.includes(auth.role))
+watch(
+  () => auth.isAuthenticated,
+  (loggedIn) => {
+    if (!loggedIn) {
+      workspace.clearWorkspace();
+    }
+  }
 );
 
-async function login() {
-  if (busy.value) return;
-  busy.value = true;
-  auth.authMessage = '';
-  try {
-    const response = await fetch('/api/auth/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        accountName: accountName.value.trim(),
-        password: password.value,
-      }),
-    });
-    if (!response.ok) {
-      auth.authMessage = response.status === 401
-        ? 'Tên tài khoản hoặc mật khẩu không đúng, hoặc tài khoản đã bị khóa.'
-        : response.status === 400
-          ? 'Vui lòng kiểm tra tên tài khoản và mật khẩu.'
-          : 'Không thể đăng nhập. Vui lòng thử lại sau.';
-      return;
-    }
-    const data = await response.json();
-    auth.setSession(data);
-    password.value = '';
-    visible.value = false;
-    router.push('/pos');
-  } catch {
-    auth.authMessage = 'Không thể kết nối máy chủ. Vui lòng thử lại.';
-  } finally {
-    busy.value = false;
+const navItems = computed(() =>
+  NAV_SECTIONS.map((s) => {
+    const allowed = s.roles.includes(auth.role);
+    let badge = null;
+    if (s.name === 'pos' && workspace.cartItemCount > 0) badge = workspace.cartItemCount;
+    if (s.name === 'stock' && workspace.draftIngestionCount > 0) badge = workspace.draftIngestionCount;
+    if (s.name === 'accounts' && workspace.pendingPasswordReqCount > 0) badge = workspace.pendingPasswordReqCount;
+    return { ...s, allowed, badge };
+  })
+);
+
+const activeStoreLabel = computed(() => {
+  if (workspace.activeShift?.warehouseCode) {
+    return `${workspace.activeShift.warehouseCode} (${workspace.activeShift.code})`;
   }
+  return auth.user?.warehouseName || 'Cửa hàng mặc định';
+});
+
+const lockPolicyLabel = computed(() => {
+  const mins = auth.idleLockMinutes;
+  return mins === 0 ? 'Tắt tự khóa trong ca' : `Tự khóa sau ${mins} phút nghỉ`;
+});
+
+const pageTitle = computed(() => route.meta?.title || 'Quầy Thu ngân POS & Kiểm quỹ Ca trực');
+const pageSubtitle = computed(() => route.meta?.subtitle || '');
+
+function navigateTo(item) {
+  if (!item.allowed) return;
+  router.push(item.path);
 }
 
-async function submitForgotRequest() {
-  if (busy.value) return;
-  busy.value = true;
-  auth.authMessage = '';
-  try {
-    const res = await apiFetch('/api/auth/password-requests', {
-      method: 'POST',
-      body: {
-        accountName: forgotForm.accountName.trim(),
-        fullName: forgotForm.fullName.trim(),
-        employeeCode: forgotForm.employeeCode.trim(),
-        reason: forgotForm.reason.trim(),
-      },
-    });
-    auth.authMessage = res?.message || 'Yêu cầu đổi mật khẩu đã được gửi.';
-    showForgot.value = false;
-    forgotForm.accountName = '';
-    forgotForm.fullName = '';
-    forgotForm.employeeCode = '';
-    forgotForm.reason = '';
-  } catch (err) {
-    auth.authMessage = err.message;
-  } finally {
-    busy.value = false;
-  }
+function jumpToZeroTouchReview() {
+  workspace.sseBanner = null;
+  workspace.activeStockTab = 'zero-touch';
+  router.push('/stock');
 }
 
 async function logout() {
-  if (busy.value) return;
-  busy.value = true;
+  if (loggingOut.value) return;
+  loggingOut.value = true;
   try {
-    await fetch('/api/auth/logout', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${auth.accessToken}` },
-    });
-    auth.clearSession('Bạn đã đăng xuất.');
+    if (auth.accessToken) {
+      await fetch('/api/auth/logout', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { Authorization: `Bearer ${auth.accessToken}` },
+      });
+    }
   } catch {
-    auth.authMessage = 'Không thể đăng xuất trên máy chủ. Vui lòng thử lại.';
+    // vẫn xóa phiên cục bộ nếu mất mạng
   } finally {
-    busy.value = false;
+    workspace.clearWorkspace();
+    auth.clearSession('Bạn đã kết thúc phiên đăng nhập.');
+    loggingOut.value = false;
   }
 }
 </script>
 
 <template>
-  <!-- Màn hình đăng nhập & gửi yêu cầu quên mật khẩu -->
-  <main v-if="!auth.isAuthenticated" class="shell">
-    <section class="intro" aria-label="Supermarket">
-      <a class="brand" href="/" aria-label="Supermarket trang chủ">
-        <span class="brand-icon">S</span> supermarket<span class="dot">.</span>
-      </a>
-      <div class="intro-copy">
-        <span class="eyebrow">HỆ THỐNG QUẢN LÝ SIÊU THỊ TÍCH HỢP AI</span>
-        <h1>Mỗi ngày vận hành.<br />Mọi việc dễ dàng.</h1>
-        <p>
-          Bán hàng tại quầy, quản lý tồn kho, thanh toán VietQR<br />
-          và trợ lý AI phân tích dữ liệu.
-        </p>
+  <!-- Trạng thái khôi phục phiên ca 12h khi bấm F5 -->
+  <div v-if="auth.bootstrapping" class="mc-boot">
+    <img src="/logo-marketchain.png" alt="Market Chain" width="164" height="48" />
+    <p>Đang kiểm tra phiên ca làm việc...</p>
+  </div>
+
+  <!-- Màn hình 1: Đăng nhập ca / Email OTP / Yêu cầu nội bộ -->
+  <AuthPortal v-else-if="!auth.isAuthenticated" />
+
+  <!-- Khung làm việc Phong cách A sau đăng nhập -->
+  <div v-else class="sa-layout">
+    <aside class="sa-sidebar" aria-label="Điều hướng hệ thống Market Chain">
+      <div class="sa-top-accent" aria-hidden="true"></div>
+
+      <div>
+        <a class="sa-brand" href="/" @click.prevent="router.push('/pos')">
+          <img class="sa-logo" src="/logo-marketchain-white.png" alt="Market Chain" width="158" height="46" />
+        </a>
+
+        <nav class="sa-nav">
+          <button
+            v-for="item in navItems"
+            :key="item.path"
+            type="button"
+            :disabled="!item.allowed"
+            :class="[
+              'sa-nav-btn',
+              {
+                'sa-nav-active': route.name === item.name,
+                'sa-nav-locked': !item.allowed,
+              },
+            ]"
+            @click="navigateTo(item)"
+          >
+            <span>{{ item.label }}</span>
+            <span v-if="!item.allowed" class="sa-lock-tag">Giới hạn</span>
+            <span v-else-if="item.badge" class="sa-count-tag mc-tabular">{{ item.badge }}</span>
+          </button>
+        </nav>
       </div>
-      <div class="store" aria-hidden="true">
-        <div class="store-roof"></div>
-        <div class="awning"><i v-for="n in 7" :key="n"></i></div>
-        <div class="store-body">
-          <div class="window"><span>✳</span></div>
-          <div class="door"></div>
-          <div class="window"><span>✳</span></div>
+
+      <div class="sa-side-bottom">
+        <dl class="sa-user-ledger">
+          <div class="sa-user-row">
+            <dt>Nhân sự trực</dt>
+            <dd>{{ auth.user?.fullName }}</dd>
+          </div>
+          <div class="sa-user-row">
+            <dt>Tài khoản &amp; vai trò</dt>
+            <dd class="mc-tabular">{{ auth.user?.accountName }} ({{ auth.roleLabel }})</dd>
+          </div>
+          <div class="sa-user-row">
+            <dt>Điểm làm việc</dt>
+            <dd class="mc-tabular">{{ activeStoreLabel }}</dd>
+          </div>
+          <div class="sa-user-row">
+            <dt>Phiên ca 12h</dt>
+            <dd class="sa-timer mc-tabular">{{ auth.remainingShiftText }}</dd>
+          </div>
+          <div class="sa-user-row">
+            <dt>Khóa màn hình</dt>
+            <dd>{{ lockPolicyLabel }}</dd>
+          </div>
+        </dl>
+
+        <div class="sa-side-actions">
+          <button type="button" class="sa-pin-btn" @click="auth.lockWithPin()">
+            Khóa tạm (PIN)
+          </button>
+          <button type="button" class="sa-logout-btn" :disabled="loggingOut" @click="logout">
+            Đăng xuất
+          </button>
         </div>
-        <div class="ground"></div>
       </div>
-      <footer>Đồng hành cùng cửa hàng của bạn.</footer>
-    </section>
+    </aside>
 
-    <section class="panel">
-      <!-- Form Đăng nhập -->
-      <div v-if="!showForgot" class="login-wrap">
-        <span class="section-label">CHÀO MỪNG TRỞ LẠI</span>
-        <h2>Đăng nhập</h2>
-        <p class="muted">Nhập thông tin tài khoản để tiếp tục.</p>
-        <form @submit.prevent="login">
-          <label for="accountName">Tên tài khoản</label>
-          <input
-            id="accountName"
-            v-model="accountName"
-            name="accountName"
-            autocomplete="username"
-            placeholder="Nhập tên tài khoản"
-            minlength="3"
-            maxlength="64"
-            pattern="[A-Za-z0-9_.\-]{3,64}"
-            title="3–64 ký tự: chữ không dấu, số, dấu chấm, gạch dưới hoặc gạch ngang"
-            required
-            autofocus
-            :disabled="busy"
-          />
-          <label for="password">Mật khẩu</label>
-          <div class="password-field">
-            <input
-              id="password"
-              v-model="password"
-              name="password"
-              :type="visible ? 'text' : 'password'"
-              autocomplete="current-password"
-              placeholder="Nhập mật khẩu"
-              maxlength="72"
-              required
-              :disabled="busy"
-            />
-            <button
-              type="button"
-              :aria-label="visible ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'"
-              :aria-pressed="visible"
-              @click="visible = !visible"
-            >
-              {{ visible ? 'Ẩn' : 'Hiện' }}
-            </button>
-          </div>
-          <div class="forgot-row">
-            <button type="button" class="text-button" @click="showForgot = true">
-              Quên mật khẩu? Tạo yêu cầu cấp lại
-            </button>
-          </div>
-          <p id="message" role="status" aria-live="polite">{{ auth.authMessage }}</p>
-          <button class="primary" type="submit" :disabled="busy">
-            {{ busy ? 'Đang đăng nhập…' : 'Đăng nhập' }} <span aria-hidden="true">→</span>
-          </button>
-        </form>
-        <p class="help">Chưa có tài khoản? <span>Liên hệ Quản lý hoặc Quản trị viên.</span></p>
-        <div class="secure"><span aria-hidden="true">▣</span> Truy cập dành cho nhân viên được cấp quyền</div>
-      </div>
+    <main class="sa-workspace">
+      <!-- Thông báo đẩy SSE thời gian thực khi WatchService đọc xong ảnh phiếu giao hàng mới -->
+      <div
+        v-if="workspace.sseBanner"
+        :class="[
+          'sa-sse-banner',
+          workspace.sseBanner.kind === 'failed'
+            ? 'sa-sse-danger'
+            : workspace.sseBanner.kind === 'duplicate'
+              ? 'sa-sse-warn'
+              : '',
+        ]"
+        role="status"
+        aria-live="polite"
+      >
+        <div class="sa-sse-body">
+          <span class="sa-sse-badge">
+            {{
+              workspace.sseBanner.kind === 'parsed'
+                ? 'Phiếu giao hàng mới'
+                : workspace.sseBanner.kind === 'duplicate'
+                  ? 'Ảnh trùng SHA-256'
+                  : 'Cảnh báo tệp ảnh'
+            }}
+          </span>
+          <span v-if="workspace.sseBanner.kind === 'parsed'">
+            Hệ thống vừa tự đọc xong tệp
+            <strong class="mc-tabular">{{ workspace.sseBanner.fileName }}</strong>
+            của <strong>{{ workspace.sseBanner.supplier }}</strong>
+            ({{ workspace.sseBanner.itemCount }} dòng hàng).
+            <em v-if="workspace.sseBanner.warning"> {{ workspace.sseBanner.warning }}</em>
+          </span>
+          <span v-else>{{ workspace.sseBanner.message }}</span>
+        </div>
 
-      <!-- Form Ca sử dụng: Quên mật khẩu -> Tạo yêu cầu đổi mật khẩu (nhập thông tin cá nhân) -->
-      <div v-else class="login-wrap">
-        <span class="section-label">CA SỬ DỤNG · QUÊN MẬT KHẨU</span>
-        <h2>Yêu cầu cấp lại mật khẩu</h2>
-        <p class="muted">
-          Nhập thông tin cá nhân đã đăng ký để gửi yêu cầu tới Quản lý / Quản trị viên.
-        </p>
-        <form @submit.prevent="submitForgotRequest">
-          <label>Tên tài khoản</label>
-          <input
-            v-model="forgotForm.accountName"
-            required
-            pattern="[A-Za-z0-9_.\-]{3,64}"
-            placeholder="VD: cashier"
-            :disabled="busy"
-          />
-          <label>Họ và tên nhân viên</label>
-          <input
-            v-model="forgotForm.fullName"
-            required
-            placeholder="Nhập đúng họ tên trên hồ sơ"
-            :disabled="busy"
-          />
-          <label>Mã nhân viên</label>
-          <input
-            v-model="forgotForm.employeeCode"
-            required
-            placeholder="VD: E001"
-            :disabled="busy"
-          />
-          <label>Lý do / Ghi chú (tuỳ chọn)</label>
-          <input
-            v-model="forgotForm.reason"
-            placeholder="VD: Quên mật khẩu sau kỳ nghỉ"
-            :disabled="busy"
-          />
-          <p id="message" role="status" aria-live="polite">{{ auth.authMessage }}</p>
-          <button class="primary" type="submit" :disabled="busy">
-            {{ busy ? 'Đang gửi yêu cầu…' : 'Gửi yêu cầu đổi mật khẩu' }} <span aria-hidden="true">→</span>
+        <div class="sa-sse-btns">
+          <button
+            v-if="auth.isManagerOrAdmin && workspace.sseBanner.kind === 'parsed'"
+            type="button"
+            class="mc-btn mc-btn-primary mc-btn-sm"
+            @click="jumpToZeroTouchReview"
+          >
+            Kiểm tra &amp; duyệt nhập
           </button>
-        </form>
-        <div class="forgot-row" style="text-align: center; margin-top: 16px">
-          <button type="button" class="text-button" @click="showForgot = false">
-            ← Quay lại màn hình đăng nhập
+          <button type="button" class="mc-btn mc-btn-sm" @click="workspace.sseBanner = null">
+            Đóng
           </button>
         </div>
       </div>
 
-      <div class="panel-footer">SUPERMARKET MANAGEMENT <span>© 2026</span></div>
-    </section>
-  </main>
-
-  <!-- Bố cục ứng dụng sau khi đăng nhập -->
-  <div v-else class="app-layout">
-    <header class="topbar">
-      <div class="topbar-brand">
-        <span class="brand-icon">S</span>
+      <header class="sa-page-head">
         <div>
-          <strong>supermarket.</strong>
-          <small>{{ auth.accessSummary }}</small>
+          <h1>{{ pageTitle }}</h1>
+          <p v-if="pageSubtitle">{{ pageSubtitle }}</p>
         </div>
+        <div class="sa-head-right">
+          <button
+            v-if="auth.isManagerOrAdmin"
+            type="button"
+            class="sa-ai-trigger"
+            @click="workspace.aiDrawerOpen = !workspace.aiDrawerOpen"
+          >
+            {{ workspace.aiDrawerOpen ? 'Đóng trợ lý số liệu' : 'Hỏi nhanh tồn kho & doanh thu' }}
+          </button>
+        </div>
+      </header>
+
+      <div class="sa-content">
+        <RouterView />
       </div>
-
-      <nav class="topnav">
-        <button
-          v-for="item in navItems"
-          :key="item.path"
-          type="button"
-          :class="['nav-btn', { active: route.path === item.path }]"
-          @click="router.push(item.path)"
-        >
-          <span class="nav-ico">{{ item.meta.icon }}</span>
-          <span>{{ item.meta.label }}</span>
-        </button>
-      </nav>
-
-      <div class="topbar-user">
-        <div class="live-pill" title="Máy chủ đang kết nối">
-          <span class="live-dot"></span> Trực tuyến
-        </div>
-        <div class="user-pill">
-          <strong>{{ auth.user?.fullName }}</strong>
-          <span>{{ auth.roleLabel }} ({{ auth.user?.accountName }})</span>
-        </div>
-        <button type="button" class="btn-logout" :disabled="busy" @click="logout">
-          Đăng xuất
-        </button>
-      </div>
-    </header>
-
-    <main class="workspace">
-      <RouterView v-slot="{ Component }">
-        <Transition name="page-fade" mode="out-in">
-          <component :is="Component" :key="route.path" />
-        </Transition>
-      </RouterView>
     </main>
+
+    <!-- Các lớp Top Layer chuẩn Modern Web Guidance -->
+    <PinLockModal @logout="logout" />
+    <ThermalReceiptModal />
+    <AiAssistantDrawer />
   </div>
 </template>
+
+<style scoped>
+.mc-boot {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--mc-canvas);
+  color: var(--mc-muted);
+  font-weight: 600;
+}
+.sa-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 268px minmax(0, 1fr);
+  background: var(--mc-canvas);
+  color: var(--mc-ink);
+}
+.sa-sidebar {
+  background: var(--mc-navy);
+  color: #ffffff;
+  padding: 24px 18px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.sa-top-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--mc-primary);
+}
+.sa-brand {
+  display: inline-flex;
+  padding: 0 6px;
+}
+.sa-logo {
+  height: 38px;
+  width: auto;
+  display: block;
+}
+.sa-nav {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 14px;
+}
+.sa-nav-btn {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: rgba(219, 234, 254, 0.88);
+  padding: 10px 12px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sa-nav-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+.sa-nav-active {
+  background: var(--mc-primary) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+.sa-nav-locked {
+  opacity: 0.44;
+  cursor: not-allowed;
+}
+.sa-count-tag {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.sa-lock-tag {
+  font-size: 11.5px;
+  color: rgba(191, 219, 254, 0.72);
+}
+.sa-side-bottom {
+  margin-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding-top: 12px;
+}
+.sa-user-ledger {
+  margin: 0;
+}
+.sa-user-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 3.5px 4px;
+  font-size: 12px;
+}
+.sa-user-row dt {
+  color: rgba(191, 219, 254, 0.75);
+  white-space: nowrap;
+}
+.sa-user-row dd {
+  margin: 0;
+  font-weight: 600;
+  color: #ffffff;
+  text-align: right;
+}
+.sa-timer {
+  color: #60a5fa !important;
+}
+.sa-side-actions {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.sa-pin-btn,
+.sa-logout-btn {
+  height: 38px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.sa-pin-btn {
+  border: 1px solid rgba(96, 165, 250, 0.55);
+  background: rgba(0, 89, 253, 0.28);
+  color: #ffffff;
+}
+.sa-pin-btn:hover {
+  background: rgba(0, 89, 253, 0.45);
+}
+.sa-logout-btn {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+.sa-logout-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.sa-workspace {
+  padding: 24px 30px 48px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sa-sse-banner {
+  margin-bottom: 16px;
+  padding: 11px 15px;
+  border-radius: 8px;
+  border: 1px solid #93c5fd;
+  background: #eff6ff;
+  color: var(--mc-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+}
+.sa-sse-warn {
+  background: var(--mc-warn-bg);
+  border-color: var(--mc-warn-border);
+}
+.sa-sse-danger {
+  background: var(--mc-danger-bg);
+  border-color: var(--mc-danger-border);
+}
+.sa-sse-body {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sa-sse-badge {
+  background: var(--mc-primary);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+.sa-sse-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sa-page-head {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--mc-border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.sa-page-head h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--mc-ink);
+}
+.sa-page-head p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--mc-muted);
+}
+.sa-head-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sa-ai-trigger {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 7px;
+  border: 1px solid var(--mc-primary);
+  background: var(--mc-primary-tint);
+  color: var(--mc-primary);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.sa-ai-trigger:hover {
+  background: var(--mc-primary);
+  color: #ffffff;
+}
+.sa-content {
+  padding-top: 20px;
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 960px) {
+  .sa-layout {
+    grid-template-columns: 1fr;
+  }
+  .sa-sidebar {
+    position: static;
+    height: auto;
+    padding: 16px;
+  }
+  .sa-nav {
+    margin-top: 12px;
+    flex-direction: row;
+    overflow-x: auto;
+    padding-top: 10px;
+  }
+  .sa-nav-btn {
+    width: auto;
+    white-space: nowrap;
+  }
+  .sa-workspace {
+    padding: 18px 16px 40px;
+  }
+}
+</style>
