@@ -1,0 +1,1999 @@
+{
+  "date": "2026-12-07",
+  "stats": {
+    "files": 52,
+    "pages": 86,
+    "vertices": 1954,
+    "edges": 776,
+    "tables": 16,
+    "foreign_keys": 17,
+    "detailed_flows": 35,
+    "modules": 9
+  },
+  "diagrams": [
+    {
+      "file": "01-bieu-do-hoat-dong-tong-quat/00-toan-he-thong.drawio",
+      "module": "",
+      "kind": "overview",
+      "pages": [
+        {
+          "id": "SYS-overview",
+          "title": "Biểu đồ hoạt động tổng quát · Hệ thống quản lý siêu thị",
+          "preview": "01-bieu-do-hoat-dong-tong-quat/00-toan-he-thong--01.svg",
+          "width": 2100,
+          "height": 1440,
+          "nodes": 16,
+          "edges": 21,
+          "sources": [
+            "frontend/src/router/index.js",
+            "frontend/src/App.vue",
+            "backend/src/main/java/com/supermarket/SecurityConfig.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "01-bieu-do-hoat-dong-tong-quat/01-xac-thuc.drawio",
+      "module": "01-xac-thuc",
+      "kind": "overview",
+      "pages": [
+        {
+          "id": "OVR-01-xac-thuc",
+          "title": "Biểu đồ hoạt động tổng quát · Xác thực & phiên đăng nhập",
+          "preview": "01-bieu-do-hoat-dong-tong-quat/01-xac-thuc--01.svg",
+          "width": 1775,
+          "height": 1060,
+          "nodes": 12,
+          "edges": 15,
+          "sources": [
+            "backend/src/main/java/com/supermarket/AuthController.java",
+            "backend/src/main/java/com/supermarket/AuthRateLimitFilter.java",
+            "backend/src/main/java/com/supermarket/SecurityConfig.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/RevokedTokenRepository.java",
+            "backend/src/main/java/com/supermarket/service/AuthService.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "02-bieu-do-hoat-dong-chi-tiet/01-xac-thuc.drawio",
+      "module": "01-xac-thuc",
+      "kind": "detailed-activity",
+      "pages": [
+        {
+          "id": "ACT-AUTH-01",
+          "title": "Biểu đồ hoạt động chi tiết · Đăng nhập",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/01-xac-thuc--01.svg",
+          "width": 1500,
+          "height": 1760,
+          "nodes": 17,
+          "edges": 15,
+          "sources": [
+            "backend/src/main/java/com/supermarket/AuthController.java",
+            "backend/src/main/java/com/supermarket/AuthRateLimitFilter.java",
+            "backend/src/main/java/com/supermarket/SecurityConfig.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/RevokedTokenRepository.java",
+            "backend/src/main/java/com/supermarket/service/AuthService.java"
+          ]
+        },
+        {
+          "id": "ACT-AUTH-02",
+          "title": "Biểu đồ hoạt động chi tiết · Kiểm tra phiên & phân quyền",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/01-xac-thuc--02.svg",
+          "width": 1500,
+          "height": 1600,
+          "nodes": 16,
+          "edges": 14,
+          "sources": [
+            "backend/src/main/java/com/supermarket/AuthController.java",
+            "backend/src/main/java/com/supermarket/AuthRateLimitFilter.java",
+            "backend/src/main/java/com/supermarket/SecurityConfig.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/RevokedTokenRepository.java",
+            "backend/src/main/java/com/supermarket/service/AuthService.java"
+          ]
+        },
+        {
+          "id": "ACT-AUTH-03",
+          "title": "Biểu đồ hoạt động chi tiết · Đăng xuất & hết hạn phiên",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/01-xac-thuc--03.svg",
+          "width": 1500,
+          "height": 1440,
+          "nodes": 11,
+          "edges": 9,
+          "sources": [
+            "backend/src/main/java/com/supermarket/AuthController.java",
+            "backend/src/main/java/com/supermarket/AuthRateLimitFilter.java",
+            "backend/src/main/java/com/supermarket/SecurityConfig.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/RevokedTokenRepository.java",
+            "backend/src/main/java/com/supermarket/service/AuthService.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "01-bieu-do-hoat-dong-tong-quat/02-tai-khoan-mat-khau.drawio",
+      "module": "02-tai-khoan-mat-khau",
+      "kind": "overview",
+      "pages": [
+        {
+          "id": "OVR-02-tai-khoan-mat-khau",
+          "title": "Biểu đồ hoạt động tổng quát · Tài khoản & mật khẩu",
+          "preview": "01-bieu-do-hoat-dong-tong-quat/02-tai-khoan-mat-khau--01.svg",
+          "width": 1775,
+          "height": 1060,
+          "nodes": 12,
+          "edges": 15,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/account/AccountController.java",
+            "backend/src/main/java/com/supermarket/modules/account/AccountService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/EmployeeRepository.java",
+            "backend/src/main/java/com/supermarket/repository/PasswordRequestRepository.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "02-bieu-do-hoat-dong-chi-tiet/02-tai-khoan-mat-khau.drawio",
+      "module": "02-tai-khoan-mat-khau",
+      "kind": "detailed-activity",
+      "pages": [
+        {
+          "id": "ACT-ACC-01",
+          "title": "Biểu đồ hoạt động chi tiết · Xem & tạo tài khoản",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/02-tai-khoan-mat-khau--01.svg",
+          "width": 1500,
+          "height": 1600,
+          "nodes": 14,
+          "edges": 12,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/account/AccountController.java",
+            "backend/src/main/java/com/supermarket/modules/account/AccountService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/EmployeeRepository.java",
+            "backend/src/main/java/com/supermarket/repository/PasswordRequestRepository.java"
+          ]
+        },
+        {
+          "id": "ACT-ACC-02",
+          "title": "Biểu đồ hoạt động chi tiết · Khoá / mở khoá tài khoản",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/02-tai-khoan-mat-khau--02.svg",
+          "width": 1500,
+          "height": 1440,
+          "nodes": 13,
+          "edges": 11,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/account/AccountController.java",
+            "backend/src/main/java/com/supermarket/modules/account/AccountService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/EmployeeRepository.java",
+            "backend/src/main/java/com/supermarket/repository/PasswordRequestRepository.java"
+          ]
+        },
+        {
+          "id": "ACT-ACC-03",
+          "title": "Biểu đồ hoạt động chi tiết · Tự đổi mật khẩu",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/02-tai-khoan-mat-khau--03.svg",
+          "width": 1500,
+          "height": 1440,
+          "nodes": 13,
+          "edges": 11,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/account/AccountController.java",
+            "backend/src/main/java/com/supermarket/modules/account/AccountService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/EmployeeRepository.java",
+            "backend/src/main/java/com/supermarket/repository/PasswordRequestRepository.java"
+          ]
+        },
+        {
+          "id": "ACT-ACC-04",
+          "title": "Biểu đồ hoạt động chi tiết · Gửi yêu cầu quên mật khẩu",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/02-tai-khoan-mat-khau--04.svg",
+          "width": 1500,
+          "height": 1440,
+          "nodes": 13,
+          "edges": 11,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/account/AccountController.java",
+            "backend/src/main/java/com/supermarket/modules/account/AccountService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/EmployeeRepository.java",
+            "backend/src/main/java/com/supermarket/repository/PasswordRequestRepository.java"
+          ]
+        },
+        {
+          "id": "ACT-ACC-05",
+          "title": "Biểu đồ hoạt động chi tiết · Duyệt yêu cầu cấp lại mật khẩu",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/02-tai-khoan-mat-khau--05.svg",
+          "width": 1500,
+          "height": 1760,
+          "nodes": 15,
+          "edges": 13,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/account/AccountController.java",
+            "backend/src/main/java/com/supermarket/modules/account/AccountService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/EmployeeRepository.java",
+            "backend/src/main/java/com/supermarket/repository/PasswordRequestRepository.java"
+          ]
+        },
+        {
+          "id": "ACT-ACC-06",
+          "title": "Biểu đồ hoạt động chi tiết · Từ chối yêu cầu cấp lại mật khẩu",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/02-tai-khoan-mat-khau--06.svg",
+          "width": 1500,
+          "height": 1440,
+          "nodes": 13,
+          "edges": 11,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/account/AccountController.java",
+            "backend/src/main/java/com/supermarket/modules/account/AccountService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/EmployeeRepository.java",
+            "backend/src/main/java/com/supermarket/repository/PasswordRequestRepository.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "01-bieu-do-hoat-dong-tong-quat/03-danh-muc-san-pham.drawio",
+      "module": "03-danh-muc-san-pham",
+      "kind": "overview",
+      "pages": [
+        {
+          "id": "OVR-03-danh-muc-san-pham",
+          "title": "Biểu đồ hoạt động tổng quát · Danh mục, sản phẩm & SKU",
+          "preview": "01-bieu-do-hoat-dong-tong-quat/03-danh-muc-san-pham--01.svg",
+          "width": 1775,
+          "height": 1060,
+          "nodes": 12,
+          "edges": 15,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogController.java",
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogService.java",
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogViews.java",
+            "backend/src/main/java/com/supermarket/repository/CategoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/ProductRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SkuRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SupplierRepository.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "02-bieu-do-hoat-dong-chi-tiet/03-danh-muc-san-pham.drawio",
+      "module": "03-danh-muc-san-pham",
+      "kind": "detailed-activity",
+      "pages": [
+        {
+          "id": "ACT-CAT-01",
+          "title": "Biểu đồ hoạt động chi tiết · Xem / thêm / sửa / xoá danh mục",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/03-danh-muc-san-pham--01.svg",
+          "width": 1500,
+          "height": 1440,
+          "nodes": 13,
+          "edges": 11,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogController.java",
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogService.java",
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogViews.java",
+            "backend/src/main/java/com/supermarket/repository/CategoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/ProductRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SkuRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SupplierRepository.java"
+          ]
+        },
+        {
+          "id": "ACT-CAT-02",
+          "title": "Biểu đồ hoạt động chi tiết · Tạo sản phẩm và SKU đầu tiên",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/03-danh-muc-san-pham--02.svg",
+          "width": 1500,
+          "height": 1600,
+          "nodes": 14,
+          "edges": 12,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogController.java",
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogService.java",
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogViews.java",
+            "backend/src/main/java/com/supermarket/repository/CategoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/ProductRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SkuRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SupplierRepository.java"
+          ]
+        },
+        {
+          "id": "ACT-CAT-03",
+          "title": "Biểu đồ hoạt động chi tiết · Sửa sản phẩm / ngừng kinh doanh",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/03-danh-muc-san-pham--03.svg",
+          "width": 1500,
+          "height": 1280,
+          "nodes": 10,
+          "edges": 8,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogController.java",
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogService.java",
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogViews.java",
+            "backend/src/main/java/com/supermarket/repository/CategoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/ProductRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SkuRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SupplierRepository.java"
+          ]
+        },
+        {
+          "id": "ACT-CAT-04",
+          "title": "Biểu đồ hoạt động chi tiết · Thêm / sửa SKU và giá bán",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/03-danh-muc-san-pham--04.svg",
+          "width": 1500,
+          "height": 1440,
+          "nodes": 13,
+          "edges": 11,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogController.java",
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogService.java",
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogViews.java",
+            "backend/src/main/java/com/supermarket/repository/CategoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/ProductRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SkuRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SupplierRepository.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "01-bieu-do-hoat-dong-tong-quat/04-kho-nhap-hang.drawio",
+      "module": "04-kho-nhap-hang",
+      "kind": "overview",
+      "pages": [
+        {
+          "id": "OVR-04-kho-nhap-hang",
+          "title": "Biểu đồ hoạt động tổng quát · Kho, nhà cung cấp & nhập hàng",
+          "preview": "01-bieu-do-hoat-dong-tong-quat/04-kho-nhap-hang--01.svg",
+          "width": 1775,
+          "height": 1060,
+          "nodes": 12,
+          "edges": 15,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/stock/StockController.java",
+            "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/ImportLineRepository.java",
+            "backend/src/main/java/com/supermarket/repository/ImportReceiptRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SkuRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SupplierRepository.java",
+            "backend/src/main/java/com/supermarket/repository/WarehouseRepository.java",
+            "backend/src/main/java/com/supermarket/service/InventoryService.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "02-bieu-do-hoat-dong-chi-tiet/04-kho-nhap-hang.drawio",
+      "module": "04-kho-nhap-hang",
+      "kind": "detailed-activity",
+      "pages": [
+        {
+          "id": "ACT-STK-01",
+          "title": "Biểu đồ hoạt động chi tiết · Xem tồn kho & đặt ngưỡng cảnh báo",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/04-kho-nhap-hang--01.svg",
+          "width": 1500,
+          "height": 1600,
+          "nodes": 12,
+          "edges": 10,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/stock/StockController.java",
+            "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/ImportLineRepository.java",
+            "backend/src/main/java/com/supermarket/repository/ImportReceiptRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SkuRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SupplierRepository.java",
+            "backend/src/main/java/com/supermarket/repository/WarehouseRepository.java",
+            "backend/src/main/java/com/supermarket/service/InventoryService.java"
+          ]
+        },
+        {
+          "id": "ACT-STK-02",
+          "title": "Biểu đồ hoạt động chi tiết · Quản lý nhà cung cấp",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/04-kho-nhap-hang--02.svg",
+          "width": 1500,
+          "height": 1440,
+          "nodes": 13,
+          "edges": 11,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/stock/StockController.java",
+            "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/ImportLineRepository.java",
+            "backend/src/main/java/com/supermarket/repository/ImportReceiptRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SkuRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SupplierRepository.java",
+            "backend/src/main/java/com/supermarket/repository/WarehouseRepository.java",
+            "backend/src/main/java/com/supermarket/service/InventoryService.java"
+          ]
+        },
+        {
+          "id": "ACT-STK-03",
+          "title": "Biểu đồ hoạt động chi tiết · Tạo kho & chọn kho nhận hàng",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/04-kho-nhap-hang--03.svg",
+          "width": 1500,
+          "height": 1440,
+          "nodes": 13,
+          "edges": 11,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/stock/StockController.java",
+            "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/ImportLineRepository.java",
+            "backend/src/main/java/com/supermarket/repository/ImportReceiptRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SkuRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SupplierRepository.java",
+            "backend/src/main/java/com/supermarket/repository/WarehouseRepository.java",
+            "backend/src/main/java/com/supermarket/service/InventoryService.java"
+          ]
+        },
+        {
+          "id": "ACT-STK-04",
+          "title": "Biểu đồ hoạt động chi tiết · Lập phiếu nhập & cộng tồn kho",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/04-kho-nhap-hang--04.svg",
+          "width": 1500,
+          "height": 1920,
+          "nodes": 18,
+          "edges": 16,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/stock/StockController.java",
+            "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/ImportLineRepository.java",
+            "backend/src/main/java/com/supermarket/repository/ImportReceiptRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SkuRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SupplierRepository.java",
+            "backend/src/main/java/com/supermarket/repository/WarehouseRepository.java",
+            "backend/src/main/java/com/supermarket/service/InventoryService.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "01-bieu-do-hoat-dong-tong-quat/05-ban-hang-pos.drawio",
+      "module": "05-ban-hang-pos",
+      "kind": "overview",
+      "pages": [
+        {
+          "id": "OVR-05-ban-hang-pos",
+          "title": "Biểu đồ hoạt động tổng quát · Bán hàng tại quầy (POS)",
+          "preview": "01-bieu-do-hoat-dong-tong-quat/05-ban-hang-pos--01.svg",
+          "width": 1775,
+          "height": 1060,
+          "nodes": 12,
+          "edges": 15,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogController.java",
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogService.java",
+            "backend/src/main/java/com/supermarket/modules/pos/PosController.java",
+            "backend/src/main/java/com/supermarket/modules/pos/PosService.java",
+            "backend/src/main/java/com/supermarket/modules/report/ReportController.java",
+            "backend/src/main/java/com/supermarket/modules/report/ReportService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/CustomerRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SkuRepository.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "02-bieu-do-hoat-dong-chi-tiet/05-ban-hang-pos.drawio",
+      "module": "05-ban-hang-pos",
+      "kind": "detailed-activity",
+      "pages": [
+        {
+          "id": "ACT-POS-01",
+          "title": "Biểu đồ hoạt động chi tiết · Quét mã / tìm hàng / lọc danh mục",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/05-ban-hang-pos--01.svg",
+          "width": 1500,
+          "height": 1440,
+          "nodes": 11,
+          "edges": 9,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogController.java",
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogService.java",
+            "backend/src/main/java/com/supermarket/modules/pos/PosController.java",
+            "backend/src/main/java/com/supermarket/modules/pos/PosService.java",
+            "backend/src/main/java/com/supermarket/modules/report/ReportController.java",
+            "backend/src/main/java/com/supermarket/modules/report/ReportService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/CustomerRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SkuRepository.java"
+          ]
+        },
+        {
+          "id": "ACT-POS-02",
+          "title": "Biểu đồ hoạt động chi tiết · Thao tác giỏ hàng & khách hàng",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/05-ban-hang-pos--02.svg",
+          "width": 1500,
+          "height": 1440,
+          "nodes": 13,
+          "edges": 11,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogController.java",
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogService.java",
+            "backend/src/main/java/com/supermarket/modules/pos/PosController.java",
+            "backend/src/main/java/com/supermarket/modules/pos/PosService.java",
+            "backend/src/main/java/com/supermarket/modules/report/ReportController.java",
+            "backend/src/main/java/com/supermarket/modules/report/ReportService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/CustomerRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SkuRepository.java"
+          ]
+        },
+        {
+          "id": "ACT-POS-03",
+          "title": "Biểu đồ hoạt động chi tiết · Tạo hoá đơn nháp từ giỏ",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/05-ban-hang-pos--03.svg",
+          "width": 1500,
+          "height": 1760,
+          "nodes": 15,
+          "edges": 13,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogController.java",
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogService.java",
+            "backend/src/main/java/com/supermarket/modules/pos/PosController.java",
+            "backend/src/main/java/com/supermarket/modules/pos/PosService.java",
+            "backend/src/main/java/com/supermarket/modules/report/ReportController.java",
+            "backend/src/main/java/com/supermarket/modules/report/ReportService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/CustomerRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SkuRepository.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "01-bieu-do-hoat-dong-tong-quat/06-hoa-don-thanh-toan.drawio",
+      "module": "06-hoa-don-thanh-toan",
+      "kind": "overview",
+      "pages": [
+        {
+          "id": "OVR-06-hoa-don-thanh-toan",
+          "title": "Biểu đồ hoạt động tổng quát · Hoá đơn & thanh toán",
+          "preview": "01-bieu-do-hoat-dong-tong-quat/06-hoa-don-thanh-toan--01.svg",
+          "width": 1775,
+          "height": 1060,
+          "nodes": 12,
+          "edges": 15,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/pos/PosController.java",
+            "backend/src/main/java/com/supermarket/modules/pos/PosService.java",
+            "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+            "backend/src/main/java/com/supermarket/repository/PaymentRepository.java",
+            "backend/src/main/java/com/supermarket/service/InventoryService.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "02-bieu-do-hoat-dong-chi-tiet/06-hoa-don-thanh-toan.drawio",
+      "module": "06-hoa-don-thanh-toan",
+      "kind": "detailed-activity",
+      "pages": [
+        {
+          "id": "ACT-PAY-01",
+          "title": "Biểu đồ hoạt động chi tiết · Thanh toán tiền mặt",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/06-hoa-don-thanh-toan--01.svg",
+          "width": 1500,
+          "height": 1760,
+          "nodes": 17,
+          "edges": 15,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/pos/PosController.java",
+            "backend/src/main/java/com/supermarket/modules/pos/PosService.java",
+            "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+            "backend/src/main/java/com/supermarket/repository/PaymentRepository.java",
+            "backend/src/main/java/com/supermarket/service/InventoryService.java"
+          ]
+        },
+        {
+          "id": "ACT-PAY-02",
+          "title": "Biểu đồ hoạt động chi tiết · Thanh toán chuyển khoản VietQR",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/06-hoa-don-thanh-toan--02.svg",
+          "width": 1500,
+          "height": 1920,
+          "nodes": 18,
+          "edges": 16,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/pos/PosController.java",
+            "backend/src/main/java/com/supermarket/modules/pos/PosService.java",
+            "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+            "backend/src/main/java/com/supermarket/repository/PaymentRepository.java",
+            "backend/src/main/java/com/supermarket/service/InventoryService.java"
+          ]
+        },
+        {
+          "id": "ACT-PAY-03",
+          "title": "Biểu đồ hoạt động chi tiết · Huỷ hoá đơn nháp",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/06-hoa-don-thanh-toan--03.svg",
+          "width": 1500,
+          "height": 1280,
+          "nodes": 10,
+          "edges": 8,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/pos/PosController.java",
+            "backend/src/main/java/com/supermarket/modules/pos/PosService.java",
+            "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+            "backend/src/main/java/com/supermarket/repository/PaymentRepository.java",
+            "backend/src/main/java/com/supermarket/service/InventoryService.java"
+          ]
+        },
+        {
+          "id": "ACT-INV-01",
+          "title": "Biểu đồ hoạt động chi tiết · Lịch sử, mở lại nháp & in hoá đơn",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/06-hoa-don-thanh-toan--04.svg",
+          "width": 1500,
+          "height": 1440,
+          "nodes": 9,
+          "edges": 7,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/pos/PosController.java",
+            "backend/src/main/java/com/supermarket/modules/pos/PosService.java",
+            "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+            "backend/src/main/java/com/supermarket/repository/PaymentRepository.java",
+            "backend/src/main/java/com/supermarket/service/InventoryService.java"
+          ]
+        },
+        {
+          "id": "ACT-PAY-04",
+          "title": "Biểu đồ hoạt động chi tiết · Khôi phục sau mất phản hồi thanh toán",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/06-hoa-don-thanh-toan--05.svg",
+          "width": 1500,
+          "height": 1440,
+          "nodes": 11,
+          "edges": 9,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/pos/PosController.java",
+            "backend/src/main/java/com/supermarket/modules/pos/PosService.java",
+            "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+            "backend/src/main/java/com/supermarket/repository/PaymentRepository.java",
+            "backend/src/main/java/com/supermarket/service/InventoryService.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "01-bieu-do-hoat-dong-tong-quat/07-bao-cao-du-bao.drawio",
+      "module": "07-bao-cao-du-bao",
+      "kind": "overview",
+      "pages": [
+        {
+          "id": "OVR-07-bao-cao-du-bao",
+          "title": "Biểu đồ hoạt động tổng quát · Báo cáo, dự báo & gợi ý mua kèm",
+          "preview": "01-bieu-do-hoat-dong-tong-quat/07-bao-cao-du-bao--01.svg",
+          "width": 1775,
+          "height": 1060,
+          "nodes": 12,
+          "edges": 15,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/report/ReportController.java",
+            "backend/src/main/java/com/supermarket/modules/report/ReportService.java",
+            "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SkuRepository.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "02-bieu-do-hoat-dong-chi-tiet/07-bao-cao-du-bao.drawio",
+      "module": "07-bao-cao-du-bao",
+      "kind": "detailed-activity",
+      "pages": [
+        {
+          "id": "ACT-RPT-01",
+          "title": "Biểu đồ hoạt động chi tiết · Báo cáo doanh thu & top sản phẩm",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/07-bao-cao-du-bao--01.svg",
+          "width": 1500,
+          "height": 1600,
+          "nodes": 10,
+          "edges": 8,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/report/ReportController.java",
+            "backend/src/main/java/com/supermarket/modules/report/ReportService.java",
+            "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SkuRepository.java"
+          ]
+        },
+        {
+          "id": "ACT-RPT-02",
+          "title": "Biểu đồ hoạt động chi tiết · Dự báo nhu cầu & gợi ý nhập 7 ngày",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/07-bao-cao-du-bao--02.svg",
+          "width": 1500,
+          "height": 1600,
+          "nodes": 10,
+          "edges": 8,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/report/ReportController.java",
+            "backend/src/main/java/com/supermarket/modules/report/ReportService.java",
+            "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SkuRepository.java"
+          ]
+        },
+        {
+          "id": "ACT-RPT-03",
+          "title": "Biểu đồ hoạt động chi tiết · Gợi ý sản phẩm mua kèm",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/07-bao-cao-du-bao--03.svg",
+          "width": 1500,
+          "height": 1600,
+          "nodes": 12,
+          "edges": 10,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/report/ReportController.java",
+            "backend/src/main/java/com/supermarket/modules/report/ReportService.java",
+            "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SkuRepository.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "01-bieu-do-hoat-dong-tong-quat/08-tro-ly-ai.drawio",
+      "module": "08-tro-ly-ai",
+      "kind": "overview",
+      "pages": [
+        {
+          "id": "OVR-08-tro-ly-ai",
+          "title": "Biểu đồ hoạt động tổng quát · Nhận diện ảnh & trợ lý phân tích AI",
+          "preview": "01-bieu-do-hoat-dong-tong-quat/08-tro-ly-ai--01.svg",
+          "width": 1775,
+          "height": 1060,
+          "nodes": 12,
+          "edges": 15,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/ai/AiController.java",
+            "backend/src/main/java/com/supermarket/modules/ai/AiService.java",
+            "backend/src/main/java/com/supermarket/modules/ai/GeminiClient.java",
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogService.java",
+            "backend/src/main/java/com/supermarket/modules/report/ReportService.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "02-bieu-do-hoat-dong-chi-tiet/08-tro-ly-ai.drawio",
+      "module": "08-tro-ly-ai",
+      "kind": "detailed-activity",
+      "pages": [
+        {
+          "id": "ACT-AI-01",
+          "title": "Biểu đồ hoạt động chi tiết · Nhận diện sản phẩm bằng ảnh",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/08-tro-ly-ai--01.svg",
+          "width": 1500,
+          "height": 1920,
+          "nodes": 18,
+          "edges": 16,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/ai/AiController.java",
+            "backend/src/main/java/com/supermarket/modules/ai/AiService.java",
+            "backend/src/main/java/com/supermarket/modules/ai/GeminiClient.java",
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogService.java",
+            "backend/src/main/java/com/supermarket/modules/report/ReportService.java"
+          ]
+        },
+        {
+          "id": "ACT-AI-02",
+          "title": "Biểu đồ hoạt động chi tiết · Hỏi đáp dữ liệu kinh doanh",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/08-tro-ly-ai--02.svg",
+          "width": 1580,
+          "height": 1900,
+          "nodes": 16,
+          "edges": 16,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/ai/AiController.java",
+            "backend/src/main/java/com/supermarket/modules/ai/AiService.java",
+            "backend/src/main/java/com/supermarket/modules/ai/GeminiClient.java",
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogService.java",
+            "backend/src/main/java/com/supermarket/modules/report/ReportService.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "01-bieu-do-hoat-dong-tong-quat/09-cau-hinh-khoi-tao.drawio",
+      "module": "09-cau-hinh-khoi-tao",
+      "kind": "overview",
+      "pages": [
+        {
+          "id": "OVR-09-cau-hinh-khoi-tao",
+          "title": "Biểu đồ hoạt động tổng quát · Cấu hình, khởi tạo & vận hành cục bộ",
+          "preview": "01-bieu-do-hoat-dong-tong-quat/09-cau-hinh-khoi-tao--01.svg",
+          "width": 1775,
+          "height": 1060,
+          "nodes": 12,
+          "edges": 15,
+          "sources": [
+            "Configure-Database.cmd",
+            "Find-Postgres-Password.cmd",
+            "Reset-Admin-Password.cmd",
+            "Start-Supermarket.cmd",
+            "backend/src/main/java/com/supermarket/SecurityConfig.java",
+            "backend/src/main/java/com/supermarket/SupermarketApplication.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/EmployeeRepository.java",
+            "backend/src/main/java/com/supermarket/service/BootstrapAccount.java",
+            "backend/src/main/java/com/supermarket/service/DemoCatalogBootstrap.java",
+            "scripts/activate.ps1",
+            "scripts/environment.ps1",
+            "scripts/find-postgres-password.ps1",
+            "scripts/start-supermarket.ps1"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "02-bieu-do-hoat-dong-chi-tiet/09-cau-hinh-khoi-tao.drawio",
+      "module": "09-cau-hinh-khoi-tao",
+      "kind": "detailed-activity",
+      "pages": [
+        {
+          "id": "ACT-OPS-01",
+          "title": "Biểu đồ hoạt động chi tiết · Khởi động ứng dụng Windows",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/09-cau-hinh-khoi-tao--01.svg",
+          "width": 1500,
+          "height": 1760,
+          "nodes": 13,
+          "edges": 11,
+          "sources": [
+            "Configure-Database.cmd",
+            "Find-Postgres-Password.cmd",
+            "Reset-Admin-Password.cmd",
+            "Start-Supermarket.cmd",
+            "backend/src/main/java/com/supermarket/SecurityConfig.java",
+            "backend/src/main/java/com/supermarket/SupermarketApplication.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/EmployeeRepository.java",
+            "backend/src/main/java/com/supermarket/service/BootstrapAccount.java",
+            "backend/src/main/java/com/supermarket/service/DemoCatalogBootstrap.java",
+            "scripts/activate.ps1",
+            "scripts/environment.ps1",
+            "scripts/find-postgres-password.ps1",
+            "scripts/start-supermarket.ps1"
+          ]
+        },
+        {
+          "id": "ACT-OPS-02",
+          "title": "Biểu đồ hoạt động chi tiết · Khởi tạo admin & bảo toàn mật khẩu hiện có",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/09-cau-hinh-khoi-tao--02.svg",
+          "width": 1500,
+          "height": 1440,
+          "nodes": 13,
+          "edges": 11,
+          "sources": [
+            "Configure-Database.cmd",
+            "Find-Postgres-Password.cmd",
+            "Reset-Admin-Password.cmd",
+            "Start-Supermarket.cmd",
+            "backend/src/main/java/com/supermarket/SecurityConfig.java",
+            "backend/src/main/java/com/supermarket/SupermarketApplication.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/EmployeeRepository.java",
+            "backend/src/main/java/com/supermarket/service/BootstrapAccount.java",
+            "backend/src/main/java/com/supermarket/service/DemoCatalogBootstrap.java",
+            "scripts/activate.ps1",
+            "scripts/environment.ps1",
+            "scripts/find-postgres-password.ps1",
+            "scripts/start-supermarket.ps1"
+          ]
+        },
+        {
+          "id": "ACT-OPS-03",
+          "title": "Biểu đồ hoạt động chi tiết · Tìm mật khẩu PostgreSQL đã lưu",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/09-cau-hinh-khoi-tao--03.svg",
+          "width": 1500,
+          "height": 1440,
+          "nodes": 11,
+          "edges": 9,
+          "sources": [
+            "Configure-Database.cmd",
+            "Find-Postgres-Password.cmd",
+            "Reset-Admin-Password.cmd",
+            "Start-Supermarket.cmd",
+            "backend/src/main/java/com/supermarket/SecurityConfig.java",
+            "backend/src/main/java/com/supermarket/SupermarketApplication.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/EmployeeRepository.java",
+            "backend/src/main/java/com/supermarket/service/BootstrapAccount.java",
+            "backend/src/main/java/com/supermarket/service/DemoCatalogBootstrap.java",
+            "scripts/activate.ps1",
+            "scripts/environment.ps1",
+            "scripts/find-postgres-password.ps1",
+            "scripts/start-supermarket.ps1"
+          ]
+        },
+        {
+          "id": "ACT-OPS-04",
+          "title": "Biểu đồ hoạt động chi tiết · Reset mật khẩu admin có chủ đích",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/09-cau-hinh-khoi-tao--04.svg",
+          "width": 1500,
+          "height": 1600,
+          "nodes": 14,
+          "edges": 12,
+          "sources": [
+            "Configure-Database.cmd",
+            "Find-Postgres-Password.cmd",
+            "Reset-Admin-Password.cmd",
+            "Start-Supermarket.cmd",
+            "backend/src/main/java/com/supermarket/SecurityConfig.java",
+            "backend/src/main/java/com/supermarket/SupermarketApplication.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/EmployeeRepository.java",
+            "backend/src/main/java/com/supermarket/service/BootstrapAccount.java",
+            "backend/src/main/java/com/supermarket/service/DemoCatalogBootstrap.java",
+            "scripts/activate.ps1",
+            "scripts/environment.ps1",
+            "scripts/find-postgres-password.ps1",
+            "scripts/start-supermarket.ps1"
+          ]
+        },
+        {
+          "id": "ACT-OPS-05",
+          "title": "Biểu đồ hoạt động chi tiết · Lưu cấu hình kết nối PostgreSQL",
+          "preview": "02-bieu-do-hoat-dong-chi-tiet/09-cau-hinh-khoi-tao--05.svg",
+          "width": 1500,
+          "height": 1280,
+          "nodes": 10,
+          "edges": 8,
+          "sources": [
+            "Configure-Database.cmd",
+            "Find-Postgres-Password.cmd",
+            "Reset-Admin-Password.cmd",
+            "Start-Supermarket.cmd",
+            "backend/src/main/java/com/supermarket/SecurityConfig.java",
+            "backend/src/main/java/com/supermarket/SupermarketApplication.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/EmployeeRepository.java",
+            "backend/src/main/java/com/supermarket/service/BootstrapAccount.java",
+            "backend/src/main/java/com/supermarket/service/DemoCatalogBootstrap.java",
+            "scripts/activate.ps1",
+            "scripts/environment.ps1",
+            "scripts/find-postgres-password.ps1",
+            "scripts/start-supermarket.ps1"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "03-bieu-do-mien/00-toan-he-thong.drawio",
+      "module": "",
+      "kind": "domain",
+      "pages": [
+        {
+          "id": "DOMAIN-all",
+          "title": "Biểu đồ miền · Toàn hệ thống · 16 bảng / thực thể",
+          "preview": "03-bieu-do-mien/00-toan-he-thong--01.svg",
+          "width": 1900,
+          "height": 1468,
+          "nodes": 17,
+          "edges": 17,
+          "sources": [
+            "backend/src/main/java/com/supermarket/domain/Employee.java",
+            "backend/src/main/java/com/supermarket/domain/Account.java",
+            "backend/src/main/java/com/supermarket/domain/PasswordRequest.java",
+            "backend/src/main/java/com/supermarket/domain/RevokedToken.java",
+            "backend/src/main/java/com/supermarket/domain/Supplier.java",
+            "backend/src/main/java/com/supermarket/domain/ImportReceipt.java",
+            "backend/src/main/java/com/supermarket/domain/ImportLine.java",
+            "backend/src/main/java/com/supermarket/domain/Warehouse.java",
+            "backend/src/main/java/com/supermarket/domain/Customer.java",
+            "backend/src/main/java/com/supermarket/domain/Invoice.java",
+            "backend/src/main/java/com/supermarket/domain/Sku.java",
+            "backend/src/main/java/com/supermarket/domain/Inventory.java",
+            "backend/src/main/java/com/supermarket/domain/Payment.java",
+            "backend/src/main/java/com/supermarket/domain/InvoiceLine.java",
+            "backend/src/main/java/com/supermarket/domain/Product.java",
+            "backend/src/main/java/com/supermarket/domain/Category.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "03-bieu-do-mien/01-xac-thuc.drawio",
+      "module": "01-xac-thuc",
+      "kind": "domain",
+      "pages": [
+        {
+          "id": "DOMAIN-01-xac-thuc",
+          "title": "Biểu đồ miền · Xác thực & phiên đăng nhập",
+          "preview": "03-bieu-do-mien/01-xac-thuc--01.svg",
+          "width": 1000,
+          "height": 910,
+          "nodes": 4,
+          "edges": 1,
+          "sources": [
+            "backend/src/main/java/com/supermarket/domain/Employee.java",
+            "backend/src/main/java/com/supermarket/domain/Account.java",
+            "backend/src/main/java/com/supermarket/domain/RevokedToken.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "03-bieu-do-mien/02-tai-khoan-mat-khau.drawio",
+      "module": "02-tai-khoan-mat-khau",
+      "kind": "domain",
+      "pages": [
+        {
+          "id": "DOMAIN-02-tai-khoan-mat-khau",
+          "title": "Biểu đồ miền · Tài khoản & mật khẩu",
+          "preview": "03-bieu-do-mien/02-tai-khoan-mat-khau--01.svg",
+          "width": 1000,
+          "height": 928,
+          "nodes": 4,
+          "edges": 3,
+          "sources": [
+            "backend/src/main/java/com/supermarket/domain/Employee.java",
+            "backend/src/main/java/com/supermarket/domain/Account.java",
+            "backend/src/main/java/com/supermarket/domain/PasswordRequest.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "03-bieu-do-mien/03-danh-muc-san-pham.drawio",
+      "module": "03-danh-muc-san-pham",
+      "kind": "domain",
+      "pages": [
+        {
+          "id": "DOMAIN-03-danh-muc-san-pham",
+          "title": "Biểu đồ miền · Danh mục, sản phẩm & SKU",
+          "preview": "03-bieu-do-mien/03-danh-muc-san-pham--01.svg",
+          "width": 1450,
+          "height": 910,
+          "nodes": 6,
+          "edges": 4,
+          "sources": [
+            "backend/src/main/java/com/supermarket/domain/Warehouse.java",
+            "backend/src/main/java/com/supermarket/domain/Sku.java",
+            "backend/src/main/java/com/supermarket/domain/Inventory.java",
+            "backend/src/main/java/com/supermarket/domain/Product.java",
+            "backend/src/main/java/com/supermarket/domain/Category.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "03-bieu-do-mien/04-kho-nhap-hang.drawio",
+      "module": "04-kho-nhap-hang",
+      "kind": "domain",
+      "pages": [
+        {
+          "id": "DOMAIN-04-kho-nhap-hang",
+          "title": "Biểu đồ miền · Kho, nhà cung cấp & nhập hàng",
+          "preview": "03-bieu-do-mien/04-kho-nhap-hang--01.svg",
+          "width": 1450,
+          "height": 1180,
+          "nodes": 9,
+          "edges": 8,
+          "sources": [
+            "backend/src/main/java/com/supermarket/domain/Employee.java",
+            "backend/src/main/java/com/supermarket/domain/Supplier.java",
+            "backend/src/main/java/com/supermarket/domain/ImportReceipt.java",
+            "backend/src/main/java/com/supermarket/domain/ImportLine.java",
+            "backend/src/main/java/com/supermarket/domain/Warehouse.java",
+            "backend/src/main/java/com/supermarket/domain/Sku.java",
+            "backend/src/main/java/com/supermarket/domain/Inventory.java",
+            "backend/src/main/java/com/supermarket/domain/Product.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "03-bieu-do-mien/05-ban-hang-pos.drawio",
+      "module": "05-ban-hang-pos",
+      "kind": "domain",
+      "pages": [
+        {
+          "id": "DOMAIN-05-ban-hang-pos",
+          "title": "Biểu đồ miền · Bán hàng tại quầy (POS)",
+          "preview": "03-bieu-do-mien/05-ban-hang-pos--01.svg",
+          "width": 1450,
+          "height": 1162,
+          "nodes": 10,
+          "edges": 8,
+          "sources": [
+            "backend/src/main/java/com/supermarket/domain/Employee.java",
+            "backend/src/main/java/com/supermarket/domain/Warehouse.java",
+            "backend/src/main/java/com/supermarket/domain/Customer.java",
+            "backend/src/main/java/com/supermarket/domain/Invoice.java",
+            "backend/src/main/java/com/supermarket/domain/Sku.java",
+            "backend/src/main/java/com/supermarket/domain/Inventory.java",
+            "backend/src/main/java/com/supermarket/domain/InvoiceLine.java",
+            "backend/src/main/java/com/supermarket/domain/Product.java",
+            "backend/src/main/java/com/supermarket/domain/Category.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "03-bieu-do-mien/06-hoa-don-thanh-toan.drawio",
+      "module": "06-hoa-don-thanh-toan",
+      "kind": "domain",
+      "pages": [
+        {
+          "id": "DOMAIN-06-hoa-don-thanh-toan",
+          "title": "Biểu đồ miền · Hoá đơn & thanh toán",
+          "preview": "03-bieu-do-mien/06-hoa-don-thanh-toan--01.svg",
+          "width": 1450,
+          "height": 1162,
+          "nodes": 10,
+          "edges": 8,
+          "sources": [
+            "backend/src/main/java/com/supermarket/domain/Employee.java",
+            "backend/src/main/java/com/supermarket/domain/Warehouse.java",
+            "backend/src/main/java/com/supermarket/domain/Customer.java",
+            "backend/src/main/java/com/supermarket/domain/Invoice.java",
+            "backend/src/main/java/com/supermarket/domain/Sku.java",
+            "backend/src/main/java/com/supermarket/domain/Inventory.java",
+            "backend/src/main/java/com/supermarket/domain/Payment.java",
+            "backend/src/main/java/com/supermarket/domain/InvoiceLine.java",
+            "backend/src/main/java/com/supermarket/domain/Product.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "03-bieu-do-mien/07-bao-cao-du-bao.drawio",
+      "module": "07-bao-cao-du-bao",
+      "kind": "domain",
+      "pages": [
+        {
+          "id": "DOMAIN-07-bao-cao-du-bao",
+          "title": "Biểu đồ miền · Báo cáo, dự báo & gợi ý mua kèm",
+          "preview": "03-bieu-do-mien/07-bao-cao-du-bao--01.svg",
+          "width": 1450,
+          "height": 910,
+          "nodes": 7,
+          "edges": 5,
+          "sources": [
+            "backend/src/main/java/com/supermarket/domain/Warehouse.java",
+            "backend/src/main/java/com/supermarket/domain/Invoice.java",
+            "backend/src/main/java/com/supermarket/domain/Sku.java",
+            "backend/src/main/java/com/supermarket/domain/Inventory.java",
+            "backend/src/main/java/com/supermarket/domain/InvoiceLine.java",
+            "backend/src/main/java/com/supermarket/domain/Product.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "03-bieu-do-mien/08-tro-ly-ai.drawio",
+      "module": "08-tro-ly-ai",
+      "kind": "domain",
+      "pages": [
+        {
+          "id": "DOMAIN-08-tro-ly-ai",
+          "title": "Biểu đồ miền · Nhận diện ảnh & trợ lý phân tích AI",
+          "preview": "03-bieu-do-mien/08-tro-ly-ai--01.svg",
+          "width": 1450,
+          "height": 1144,
+          "nodes": 8,
+          "edges": 6,
+          "sources": [
+            "backend/src/main/java/com/supermarket/domain/Warehouse.java",
+            "backend/src/main/java/com/supermarket/domain/Invoice.java",
+            "backend/src/main/java/com/supermarket/domain/Sku.java",
+            "backend/src/main/java/com/supermarket/domain/Inventory.java",
+            "backend/src/main/java/com/supermarket/domain/InvoiceLine.java",
+            "backend/src/main/java/com/supermarket/domain/Product.java",
+            "backend/src/main/java/com/supermarket/domain/Category.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "03-bieu-do-mien/09-cau-hinh-khoi-tao.drawio",
+      "module": "09-cau-hinh-khoi-tao",
+      "kind": "domain",
+      "pages": [
+        {
+          "id": "DOMAIN-09-cau-hinh-khoi-tao",
+          "title": "Biểu đồ miền · Cấu hình, khởi tạo & vận hành cục bộ",
+          "preview": "03-bieu-do-mien/09-cau-hinh-khoi-tao--01.svg",
+          "width": 1900,
+          "height": 1198,
+          "nodes": 12,
+          "edges": 9,
+          "sources": [
+            "backend/src/main/java/com/supermarket/domain/Employee.java",
+            "backend/src/main/java/com/supermarket/domain/Account.java",
+            "backend/src/main/java/com/supermarket/domain/Supplier.java",
+            "backend/src/main/java/com/supermarket/domain/Warehouse.java",
+            "backend/src/main/java/com/supermarket/domain/Invoice.java",
+            "backend/src/main/java/com/supermarket/domain/Sku.java",
+            "backend/src/main/java/com/supermarket/domain/Inventory.java",
+            "backend/src/main/java/com/supermarket/domain/Payment.java",
+            "backend/src/main/java/com/supermarket/domain/InvoiceLine.java",
+            "backend/src/main/java/com/supermarket/domain/Product.java",
+            "backend/src/main/java/com/supermarket/domain/Category.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "04-thiet-ke-co-so-du-lieu/00-toan-he-thong.drawio",
+      "module": "",
+      "kind": "database",
+      "pages": [
+        {
+          "id": "DB-all",
+          "title": "Thiết kế cơ sở dữ liệu · Toàn hệ thống · 16 bảng / thực thể",
+          "preview": "04-thiet-ke-co-so-du-lieu/00-toan-he-thong--01.svg",
+          "width": 2300,
+          "height": 1798,
+          "nodes": 17,
+          "edges": 17,
+          "sources": [
+            "backend/src/main/resources/db/migration/V1__supermarket.sql",
+            "backend/src/main/resources/db/migration/V2__catalog_stock.sql",
+            "backend/src/main/resources/db/migration/V3__pos_payment.sql",
+            "backend/src/main/resources/db/migration/V4__password_requests.sql",
+            "backend/src/main/resources/db/migration/V5__invoice_snapshots_and_request_version.sql"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "04-thiet-ke-co-so-du-lieu/01-xac-thuc.drawio",
+      "module": "01-xac-thuc",
+      "kind": "database",
+      "pages": [
+        {
+          "id": "DB-01-xac-thuc",
+          "title": "Thiết kế cơ sở dữ liệu · Xác thực & phiên đăng nhập",
+          "preview": "04-thiet-ke-co-so-du-lieu/01-xac-thuc--01.svg",
+          "width": 1200,
+          "height": 940,
+          "nodes": 4,
+          "edges": 1,
+          "sources": [
+            "backend/src/main/resources/db/migration/V1__supermarket.sql",
+            "backend/src/main/resources/db/migration/V2__catalog_stock.sql",
+            "backend/src/main/resources/db/migration/V3__pos_payment.sql",
+            "backend/src/main/resources/db/migration/V4__password_requests.sql",
+            "backend/src/main/resources/db/migration/V5__invoice_snapshots_and_request_version.sql"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "04-thiet-ke-co-so-du-lieu/02-tai-khoan-mat-khau.drawio",
+      "module": "02-tai-khoan-mat-khau",
+      "kind": "database",
+      "pages": [
+        {
+          "id": "DB-02-tai-khoan-mat-khau",
+          "title": "Thiết kế cơ sở dữ liệu · Tài khoản & mật khẩu",
+          "preview": "04-thiet-ke-co-so-du-lieu/02-tai-khoan-mat-khau--01.svg",
+          "width": 1200,
+          "height": 1084,
+          "nodes": 4,
+          "edges": 3,
+          "sources": [
+            "backend/src/main/resources/db/migration/V1__supermarket.sql",
+            "backend/src/main/resources/db/migration/V2__catalog_stock.sql",
+            "backend/src/main/resources/db/migration/V3__pos_payment.sql",
+            "backend/src/main/resources/db/migration/V4__password_requests.sql",
+            "backend/src/main/resources/db/migration/V5__invoice_snapshots_and_request_version.sql"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "04-thiet-ke-co-so-du-lieu/03-danh-muc-san-pham.drawio",
+      "module": "03-danh-muc-san-pham",
+      "kind": "database",
+      "pages": [
+        {
+          "id": "DB-03-danh-muc-san-pham",
+          "title": "Thiết kế cơ sở dữ liệu · Danh mục, sản phẩm & SKU",
+          "preview": "04-thiet-ke-co-so-du-lieu/03-danh-muc-san-pham--01.svg",
+          "width": 1750,
+          "height": 1030,
+          "nodes": 6,
+          "edges": 4,
+          "sources": [
+            "backend/src/main/resources/db/migration/V1__supermarket.sql",
+            "backend/src/main/resources/db/migration/V2__catalog_stock.sql",
+            "backend/src/main/resources/db/migration/V3__pos_payment.sql",
+            "backend/src/main/resources/db/migration/V4__password_requests.sql",
+            "backend/src/main/resources/db/migration/V5__invoice_snapshots_and_request_version.sql"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "04-thiet-ke-co-so-du-lieu/04-kho-nhap-hang.drawio",
+      "module": "04-kho-nhap-hang",
+      "kind": "database",
+      "pages": [
+        {
+          "id": "DB-04-kho-nhap-hang",
+          "title": "Thiết kế cơ sở dữ liệu · Kho, nhà cung cấp & nhập hàng",
+          "preview": "04-thiet-ke-co-so-du-lieu/04-kho-nhap-hang--01.svg",
+          "width": 1750,
+          "height": 1360,
+          "nodes": 9,
+          "edges": 8,
+          "sources": [
+            "backend/src/main/resources/db/migration/V1__supermarket.sql",
+            "backend/src/main/resources/db/migration/V2__catalog_stock.sql",
+            "backend/src/main/resources/db/migration/V3__pos_payment.sql",
+            "backend/src/main/resources/db/migration/V4__password_requests.sql",
+            "backend/src/main/resources/db/migration/V5__invoice_snapshots_and_request_version.sql"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "04-thiet-ke-co-so-du-lieu/05-ban-hang-pos.drawio",
+      "module": "05-ban-hang-pos",
+      "kind": "database",
+      "pages": [
+        {
+          "id": "DB-05-ban-hang-pos",
+          "title": "Thiết kế cơ sở dữ liệu · Bán hàng tại quầy (POS)",
+          "preview": "04-thiet-ke-co-so-du-lieu/05-ban-hang-pos--01.svg",
+          "width": 1750,
+          "height": 1342,
+          "nodes": 10,
+          "edges": 8,
+          "sources": [
+            "backend/src/main/resources/db/migration/V1__supermarket.sql",
+            "backend/src/main/resources/db/migration/V2__catalog_stock.sql",
+            "backend/src/main/resources/db/migration/V3__pos_payment.sql",
+            "backend/src/main/resources/db/migration/V4__password_requests.sql",
+            "backend/src/main/resources/db/migration/V5__invoice_snapshots_and_request_version.sql"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "04-thiet-ke-co-so-du-lieu/06-hoa-don-thanh-toan.drawio",
+      "module": "06-hoa-don-thanh-toan",
+      "kind": "database",
+      "pages": [
+        {
+          "id": "DB-06-hoa-don-thanh-toan",
+          "title": "Thiết kế cơ sở dữ liệu · Hoá đơn & thanh toán",
+          "preview": "04-thiet-ke-co-so-du-lieu/06-hoa-don-thanh-toan--01.svg",
+          "width": 1750,
+          "height": 1342,
+          "nodes": 10,
+          "edges": 8,
+          "sources": [
+            "backend/src/main/resources/db/migration/V1__supermarket.sql",
+            "backend/src/main/resources/db/migration/V2__catalog_stock.sql",
+            "backend/src/main/resources/db/migration/V3__pos_payment.sql",
+            "backend/src/main/resources/db/migration/V4__password_requests.sql",
+            "backend/src/main/resources/db/migration/V5__invoice_snapshots_and_request_version.sql"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "04-thiet-ke-co-so-du-lieu/07-bao-cao-du-bao.drawio",
+      "module": "07-bao-cao-du-bao",
+      "kind": "database",
+      "pages": [
+        {
+          "id": "DB-07-bao-cao-du-bao",
+          "title": "Thiết kế cơ sở dữ liệu · Báo cáo, dự báo & gợi ý mua kèm",
+          "preview": "04-thiet-ke-co-so-du-lieu/07-bao-cao-du-bao--01.svg",
+          "width": 1750,
+          "height": 1084,
+          "nodes": 7,
+          "edges": 5,
+          "sources": [
+            "backend/src/main/resources/db/migration/V1__supermarket.sql",
+            "backend/src/main/resources/db/migration/V2__catalog_stock.sql",
+            "backend/src/main/resources/db/migration/V3__pos_payment.sql",
+            "backend/src/main/resources/db/migration/V4__password_requests.sql",
+            "backend/src/main/resources/db/migration/V5__invoice_snapshots_and_request_version.sql"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "04-thiet-ke-co-so-du-lieu/08-tro-ly-ai.drawio",
+      "module": "08-tro-ly-ai",
+      "kind": "database",
+      "pages": [
+        {
+          "id": "DB-08-tro-ly-ai",
+          "title": "Thiết kế cơ sở dữ liệu · Nhận diện ảnh & trợ lý phân tích AI",
+          "preview": "04-thiet-ke-co-so-du-lieu/08-tro-ly-ai--01.svg",
+          "width": 1750,
+          "height": 1324,
+          "nodes": 8,
+          "edges": 6,
+          "sources": [
+            "backend/src/main/resources/db/migration/V1__supermarket.sql",
+            "backend/src/main/resources/db/migration/V2__catalog_stock.sql",
+            "backend/src/main/resources/db/migration/V3__pos_payment.sql",
+            "backend/src/main/resources/db/migration/V4__password_requests.sql",
+            "backend/src/main/resources/db/migration/V5__invoice_snapshots_and_request_version.sql"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "04-thiet-ke-co-so-du-lieu/09-cau-hinh-khoi-tao.drawio",
+      "module": "09-cau-hinh-khoi-tao",
+      "kind": "database",
+      "pages": [
+        {
+          "id": "DB-09-cau-hinh-khoi-tao",
+          "title": "Thiết kế cơ sở dữ liệu · Cấu hình, khởi tạo & vận hành cục bộ",
+          "preview": "04-thiet-ke-co-so-du-lieu/09-cau-hinh-khoi-tao--01.svg",
+          "width": 2300,
+          "height": 1414,
+          "nodes": 12,
+          "edges": 9,
+          "sources": [
+            "backend/src/main/resources/db/migration/V1__supermarket.sql",
+            "backend/src/main/resources/db/migration/V2__catalog_stock.sql",
+            "backend/src/main/resources/db/migration/V3__pos_payment.sql",
+            "backend/src/main/resources/db/migration/V4__password_requests.sql",
+            "backend/src/main/resources/db/migration/V5__invoice_snapshots_and_request_version.sql"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "05-bieu-do-lop/00-thuc-the-jpa.drawio",
+      "module": "",
+      "kind": "entity-classes",
+      "pages": [
+        {
+          "id": "ENTITY-all",
+          "title": "Biểu đồ lớp thực thể JPA · Toàn hệ thống · 16 bảng / thực thể",
+          "preview": "05-bieu-do-lop/00-thuc-the-jpa--01.svg",
+          "width": 1900,
+          "height": 1814,
+          "nodes": 17,
+          "edges": 17,
+          "sources": [
+            "backend/src/main/java/com/supermarket/domain/Employee.java",
+            "backend/src/main/java/com/supermarket/domain/Account.java",
+            "backend/src/main/java/com/supermarket/domain/PasswordRequest.java",
+            "backend/src/main/java/com/supermarket/domain/RevokedToken.java",
+            "backend/src/main/java/com/supermarket/domain/Supplier.java",
+            "backend/src/main/java/com/supermarket/domain/ImportReceipt.java",
+            "backend/src/main/java/com/supermarket/domain/ImportLine.java",
+            "backend/src/main/java/com/supermarket/domain/Warehouse.java",
+            "backend/src/main/java/com/supermarket/domain/Customer.java",
+            "backend/src/main/java/com/supermarket/domain/Invoice.java",
+            "backend/src/main/java/com/supermarket/domain/Sku.java",
+            "backend/src/main/java/com/supermarket/domain/Inventory.java",
+            "backend/src/main/java/com/supermarket/domain/Payment.java",
+            "backend/src/main/java/com/supermarket/domain/InvoiceLine.java",
+            "backend/src/main/java/com/supermarket/domain/Product.java",
+            "backend/src/main/java/com/supermarket/domain/Category.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "05-bieu-do-lop/00-frontend.drawio",
+      "module": "",
+      "kind": "frontend-components",
+      "pages": [
+        {
+          "id": "CLASS-frontend",
+          "title": "Biểu đồ lớp / thành phần · Frontend Vue",
+          "preview": "05-bieu-do-lop/00-frontend--01.svg",
+          "width": 1740,
+          "height": 1460,
+          "nodes": 12,
+          "edges": 5,
+          "sources": [
+            "frontend/src/router/index.js",
+            "frontend/src/stores/auth.js",
+            "frontend/src/api/http.js",
+            "frontend/src/App.vue",
+            "frontend/src/components/InvoicePayment.vue"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "05-bieu-do-lop/00-enum-vai-tro-trang-thai.drawio",
+      "module": "",
+      "kind": "enum-classes",
+      "pages": [
+        {
+          "id": "CLASS-enums",
+          "title": "Biểu đồ lớp · Vai trò & trạng thái enum",
+          "preview": "05-bieu-do-lop/00-enum-vai-tro-trang-thai--01.svg",
+          "width": 1480,
+          "height": 900,
+          "nodes": 9,
+          "edges": 4,
+          "sources": [
+            "backend/src/main/java/com/supermarket/domain/Role.java",
+            "backend/src/main/java/com/supermarket/domain/Invoice.java",
+            "backend/src/main/java/com/supermarket/domain/Payment.java",
+            "backend/src/main/java/com/supermarket/domain/PasswordRequest.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "05-bieu-do-lop/00-thanh-phan-dung-chung.drawio",
+      "module": "",
+      "kind": "common-classes",
+      "pages": [
+        {
+          "id": "CLASS-common",
+          "title": "Biểu đồ lớp · Lỗi API & kiểm soát truy cập",
+          "preview": "05-bieu-do-lop/00-thanh-phan-dung-chung--01.svg",
+          "width": 1760,
+          "height": 664,
+          "nodes": 4,
+          "edges": 1,
+          "sources": [
+            "backend/src/main/java/com/supermarket/common/ApiException.java",
+            "backend/src/main/java/com/supermarket/ApiExceptionHandler.java",
+            "backend/src/main/java/com/supermarket/AuthRateLimitFilter.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "05-bieu-do-lop/01-xac-thuc.drawio",
+      "module": "01-xac-thuc",
+      "kind": "implementation-classes",
+      "pages": [
+        {
+          "id": "CLASS-01-xac-thuc",
+          "title": "Biểu đồ lớp · Xác thực & phiên đăng nhập",
+          "preview": "05-bieu-do-lop/01-xac-thuc--01.svg",
+          "width": 1820,
+          "height": 1000,
+          "nodes": 7,
+          "edges": 3,
+          "sources": [
+            "backend/src/main/java/com/supermarket/AuthController.java",
+            "backend/src/main/java/com/supermarket/AuthRateLimitFilter.java",
+            "backend/src/main/java/com/supermarket/SecurityConfig.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/RevokedTokenRepository.java",
+            "backend/src/main/java/com/supermarket/service/AuthService.java"
+          ]
+        },
+        {
+          "id": "DTO-01-xac-thuc",
+          "title": "Biểu đồ lớp DTO · Xác thực & phiên đăng nhập",
+          "preview": "05-bieu-do-lop/01-xac-thuc--02.svg",
+          "width": 1820,
+          "height": 541,
+          "nodes": 4,
+          "edges": 0,
+          "sources": [
+            "backend/src/main/java/com/supermarket/AuthController.java",
+            "backend/src/main/java/com/supermarket/AuthRateLimitFilter.java",
+            "backend/src/main/java/com/supermarket/SecurityConfig.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/RevokedTokenRepository.java",
+            "backend/src/main/java/com/supermarket/service/AuthService.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "05-bieu-do-lop/02-tai-khoan-mat-khau.drawio",
+      "module": "02-tai-khoan-mat-khau",
+      "kind": "implementation-classes",
+      "pages": [
+        {
+          "id": "CLASS-02-tai-khoan-mat-khau",
+          "title": "Biểu đồ lớp · Tài khoản & mật khẩu",
+          "preview": "05-bieu-do-lop/02-tai-khoan-mat-khau--01.svg",
+          "width": 1820,
+          "height": 1136,
+          "nodes": 6,
+          "edges": 4,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/account/AccountController.java",
+            "backend/src/main/java/com/supermarket/modules/account/AccountService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/EmployeeRepository.java",
+            "backend/src/main/java/com/supermarket/repository/PasswordRequestRepository.java"
+          ]
+        },
+        {
+          "id": "DTO-02-tai-khoan-mat-khau",
+          "title": "Biểu đồ lớp DTO · Tài khoản & mật khẩu",
+          "preview": "05-bieu-do-lop/02-tai-khoan-mat-khau--02.svg",
+          "width": 1820,
+          "height": 999,
+          "nodes": 8,
+          "edges": 0,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/account/AccountController.java",
+            "backend/src/main/java/com/supermarket/modules/account/AccountService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/EmployeeRepository.java",
+            "backend/src/main/java/com/supermarket/repository/PasswordRequestRepository.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "05-bieu-do-lop/03-danh-muc-san-pham.drawio",
+      "module": "03-danh-muc-san-pham",
+      "kind": "implementation-classes",
+      "pages": [
+        {
+          "id": "CLASS-03-danh-muc-san-pham",
+          "title": "Biểu đồ lớp · Danh mục, sản phẩm & SKU",
+          "preview": "05-bieu-do-lop/03-danh-muc-san-pham--01.svg",
+          "width": 1820,
+          "height": 1590,
+          "nodes": 9,
+          "edges": 6,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogController.java",
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogService.java",
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogViews.java",
+            "backend/src/main/java/com/supermarket/repository/CategoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/ProductRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SkuRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SupplierRepository.java"
+          ]
+        },
+        {
+          "id": "DTO-03-danh-muc-san-pham",
+          "title": "Biểu đồ lớp DTO · Danh mục, sản phẩm & SKU",
+          "preview": "05-bieu-do-lop/03-danh-muc-san-pham--02.svg",
+          "width": 1820,
+          "height": 1053,
+          "nodes": 10,
+          "edges": 0,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogController.java",
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogService.java",
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogViews.java",
+            "backend/src/main/java/com/supermarket/repository/CategoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/ProductRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SkuRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SupplierRepository.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "05-bieu-do-lop/04-kho-nhap-hang.drawio",
+      "module": "04-kho-nhap-hang",
+      "kind": "implementation-classes",
+      "pages": [
+        {
+          "id": "CLASS-04-kho-nhap-hang",
+          "title": "Biểu đồ lớp · Kho, nhà cung cấp & nhập hàng",
+          "preview": "05-bieu-do-lop/04-kho-nhap-hang--01.svg",
+          "width": 1820,
+          "height": 2096,
+          "nodes": 11,
+          "edges": 9,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/stock/StockController.java",
+            "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/ImportLineRepository.java",
+            "backend/src/main/java/com/supermarket/repository/ImportReceiptRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SkuRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SupplierRepository.java",
+            "backend/src/main/java/com/supermarket/repository/WarehouseRepository.java",
+            "backend/src/main/java/com/supermarket/service/InventoryService.java"
+          ]
+        },
+        {
+          "id": "DTO-04-kho-nhap-hang",
+          "title": "Biểu đồ lớp DTO · Kho, nhà cung cấp & nhập hàng",
+          "preview": "05-bieu-do-lop/04-kho-nhap-hang--02.svg",
+          "width": 1820,
+          "height": 968,
+          "nodes": 8,
+          "edges": 0,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/stock/StockController.java",
+            "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/ImportLineRepository.java",
+            "backend/src/main/java/com/supermarket/repository/ImportReceiptRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SkuRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SupplierRepository.java",
+            "backend/src/main/java/com/supermarket/repository/WarehouseRepository.java",
+            "backend/src/main/java/com/supermarket/service/InventoryService.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "05-bieu-do-lop/05-ban-hang-pos.drawio",
+      "module": "05-ban-hang-pos",
+      "kind": "implementation-classes",
+      "pages": [
+        {
+          "id": "CLASS-05-ban-hang-pos",
+          "title": "Biểu đồ lớp · Bán hàng tại quầy (POS)",
+          "preview": "05-bieu-do-lop/05-ban-hang-pos--01.svg",
+          "width": 1820,
+          "height": 1940,
+          "nodes": 13,
+          "edges": 14,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogController.java",
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogService.java",
+            "backend/src/main/java/com/supermarket/modules/pos/PosController.java",
+            "backend/src/main/java/com/supermarket/modules/pos/PosService.java",
+            "backend/src/main/java/com/supermarket/modules/report/ReportController.java",
+            "backend/src/main/java/com/supermarket/modules/report/ReportService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/CustomerRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SkuRepository.java"
+          ]
+        },
+        {
+          "id": "DTO-05-ban-hang-pos",
+          "title": "Biểu đồ lớp DTO · Bán hàng tại quầy (POS)",
+          "preview": "05-bieu-do-lop/05-ban-hang-pos--02.svg",
+          "width": 1820,
+          "height": 1565,
+          "nodes": 16,
+          "edges": 0,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogController.java",
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogService.java",
+            "backend/src/main/java/com/supermarket/modules/pos/PosController.java",
+            "backend/src/main/java/com/supermarket/modules/pos/PosService.java",
+            "backend/src/main/java/com/supermarket/modules/report/ReportController.java",
+            "backend/src/main/java/com/supermarket/modules/report/ReportService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/CustomerRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SkuRepository.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "05-bieu-do-lop/06-hoa-don-thanh-toan.drawio",
+      "module": "06-hoa-don-thanh-toan",
+      "kind": "implementation-classes",
+      "pages": [
+        {
+          "id": "CLASS-06-hoa-don-thanh-toan",
+          "title": "Biểu đồ lớp · Hoá đơn & thanh toán",
+          "preview": "05-bieu-do-lop/06-hoa-don-thanh-toan--01.svg",
+          "width": 1820,
+          "height": 1624,
+          "nodes": 10,
+          "edges": 11,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/pos/PosController.java",
+            "backend/src/main/java/com/supermarket/modules/pos/PosService.java",
+            "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+            "backend/src/main/java/com/supermarket/repository/PaymentRepository.java",
+            "backend/src/main/java/com/supermarket/service/InventoryService.java"
+          ]
+        },
+        {
+          "id": "DTO-06-hoa-don-thanh-toan",
+          "title": "Biểu đồ lớp DTO · Hoá đơn & thanh toán",
+          "preview": "05-bieu-do-lop/06-hoa-don-thanh-toan--02.svg",
+          "width": 1820,
+          "height": 1408,
+          "nodes": 13,
+          "edges": 0,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/pos/PosController.java",
+            "backend/src/main/java/com/supermarket/modules/pos/PosService.java",
+            "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+            "backend/src/main/java/com/supermarket/repository/PaymentRepository.java",
+            "backend/src/main/java/com/supermarket/service/InventoryService.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "05-bieu-do-lop/07-bao-cao-du-bao.drawio",
+      "module": "07-bao-cao-du-bao",
+      "kind": "implementation-classes",
+      "pages": [
+        {
+          "id": "CLASS-07-bao-cao-du-bao",
+          "title": "Biểu đồ lớp · Báo cáo, dự báo & gợi ý mua kèm",
+          "preview": "05-bieu-do-lop/07-bao-cao-du-bao--01.svg",
+          "width": 1820,
+          "height": 1452,
+          "nodes": 8,
+          "edges": 7,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/report/ReportController.java",
+            "backend/src/main/java/com/supermarket/modules/report/ReportService.java",
+            "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SkuRepository.java"
+          ]
+        },
+        {
+          "id": "DTO-07-bao-cao-du-bao",
+          "title": "Biểu đồ lớp DTO · Báo cáo, dự báo & gợi ý mua kèm",
+          "preview": "05-bieu-do-lop/07-bao-cao-du-bao--02.svg",
+          "width": 1820,
+          "height": 1197,
+          "nodes": 10,
+          "edges": 0,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/report/ReportController.java",
+            "backend/src/main/java/com/supermarket/modules/report/ReportService.java",
+            "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+            "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+            "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+            "backend/src/main/java/com/supermarket/repository/SkuRepository.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "05-bieu-do-lop/08-tro-ly-ai.drawio",
+      "module": "08-tro-ly-ai",
+      "kind": "implementation-classes",
+      "pages": [
+        {
+          "id": "CLASS-08-tro-ly-ai",
+          "title": "Biểu đồ lớp · Nhận diện ảnh & trợ lý phân tích AI",
+          "preview": "05-bieu-do-lop/08-tro-ly-ai--01.svg",
+          "width": 1820,
+          "height": 1992,
+          "nodes": 6,
+          "edges": 4,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/ai/AiController.java",
+            "backend/src/main/java/com/supermarket/modules/ai/AiService.java",
+            "backend/src/main/java/com/supermarket/modules/ai/GeminiClient.java",
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogService.java",
+            "backend/src/main/java/com/supermarket/modules/report/ReportService.java"
+          ]
+        },
+        {
+          "id": "DTO-08-tro-ly-ai",
+          "title": "Biểu đồ lớp DTO · Nhận diện ảnh & trợ lý phân tích AI",
+          "preview": "05-bieu-do-lop/08-tro-ly-ai--02.svg",
+          "width": 1820,
+          "height": 1156,
+          "nodes": 11,
+          "edges": 0,
+          "sources": [
+            "backend/src/main/java/com/supermarket/modules/ai/AiController.java",
+            "backend/src/main/java/com/supermarket/modules/ai/AiService.java",
+            "backend/src/main/java/com/supermarket/modules/ai/GeminiClient.java",
+            "backend/src/main/java/com/supermarket/modules/catalog/CatalogService.java",
+            "backend/src/main/java/com/supermarket/modules/report/ReportService.java"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "05-bieu-do-lop/09-cau-hinh-khoi-tao.drawio",
+      "module": "09-cau-hinh-khoi-tao",
+      "kind": "implementation-classes",
+      "pages": [
+        {
+          "id": "CLASS-09-cau-hinh-khoi-tao",
+          "title": "Biểu đồ lớp · Cấu hình, khởi tạo & vận hành cục bộ",
+          "preview": "05-bieu-do-lop/09-cau-hinh-khoi-tao--01.svg",
+          "width": 1820,
+          "height": 1054,
+          "nodes": 7,
+          "edges": 3,
+          "sources": [
+            "Configure-Database.cmd",
+            "Find-Postgres-Password.cmd",
+            "Reset-Admin-Password.cmd",
+            "Start-Supermarket.cmd",
+            "backend/src/main/java/com/supermarket/SecurityConfig.java",
+            "backend/src/main/java/com/supermarket/SupermarketApplication.java",
+            "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+            "backend/src/main/java/com/supermarket/repository/EmployeeRepository.java",
+            "backend/src/main/java/com/supermarket/service/BootstrapAccount.java",
+            "backend/src/main/java/com/supermarket/service/DemoCatalogBootstrap.java",
+            "scripts/activate.ps1",
+            "scripts/environment.ps1",
+            "scripts/find-postgres-password.ps1",
+            "scripts/start-supermarket.ps1"
+          ]
+        }
+      ]
+    }
+  ]
+}

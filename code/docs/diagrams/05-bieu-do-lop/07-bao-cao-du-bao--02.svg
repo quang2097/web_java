@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1820" height="1197" viewBox="0 0 1820 1197" role="img" aria-label="Biểu đồ lớp DTO · Báo cáo, dự báo &amp; gợi ý mua kèm">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.3"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="51" font-family="Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" fill="#22354b">
+<tspan x="50" dy="0">Biểu đồ lớp DTO · Báo cáo, dự báo &amp; gợi ý mua kèm</tspan>
+</text>
+<text x="50" y="87" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#526478">
+<tspan x="50" dy="0">«record» là Java record lồng trong lớp sở hữu; DTO không đồng nghĩa với bảng dữ liệu.</tspan>
+</text>
+<rect x="70" y="160" width="460" height="128" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="70" y="160" width="460" height="58" rx="0" fill="#fff5dd" stroke="#64748b" stroke-width="1.4"/>
+<text x="300.0" y="182" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="300.0" dy="0">«record · ReportService»</tspan>
+<tspan x="300.0" dy="18">DailyRevenue</tspan>
+</text>
+<text x="82" y="238" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="82" dy="0">+ date: LocalDate</tspan>
+<tspan x="82" dy="18">+ revenue: BigDecimal</tspan>
+<tspan x="82" dy="18">+ invoices: long</tspan>
+</text>
+<rect x="650" y="160" width="460" height="164" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="650" y="160" width="460" height="58" rx="0" fill="#fff5dd" stroke="#64748b" stroke-width="1.4"/>
+<text x="880.0" y="182" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="880.0" dy="0">«record · ReportService»</tspan>
+<tspan x="880.0" dy="18">TopProduct</tspan>
+</text>
+<text x="662" y="238" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="662" dy="0">+ skuId: Long</tspan>
+<tspan x="662" dy="18">+ code: String</tspan>
+<tspan x="662" dy="18">+ name: String</tspan>
+<tspan x="662" dy="18">+ quantity: long</tspan>
+<tspan x="662" dy="18">+ revenue: BigDecimal</tspan>
+</text>
+<rect x="1230" y="160" width="460" height="272" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="1230" y="160" width="460" height="58" rx="0" fill="#fff5dd" stroke="#64748b" stroke-width="1.4"/>
+<text x="1460.0" y="182" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="1460.0" dy="0">«record · ReportService»</tspan>
+<tspan x="1460.0" dy="18">Summary</tspan>
+</text>
+<text x="1242" y="238" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="1242" dy="0">+ todayRevenue: BigDecimal</tspan>
+<tspan x="1242" dy="18">+ todayInvoices: long</tspan>
+<tspan x="1242" dy="18">+ weekRevenue: BigDecimal</tspan>
+<tspan x="1242" dy="18">+ weekInvoices: long</tspan>
+<tspan x="1242" dy="18">+ monthRevenue: BigDecimal</tspan>
+<tspan x="1242" dy="18">+ monthInvoices: long</tspan>
+<tspan x="1242" dy="18">+ totalSkus: long</tspan>
+<tspan x="1242" dy="18">+ lowStockCount: long</tspan>
+<tspan x="1242" dy="18">+ daily: List&lt;DailyRevenue&gt;</tspan>
+<tspan x="1242" dy="18">+ topProducts: List&lt;TopProduct&gt;</tspan>
+<tspan x="1242" dy="18">+ lowStock: List&lt;StockService.InventoryView&gt;</tspan>
+</text>
+<rect x="70" y="353" width="460" height="236" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="70" y="353" width="460" height="58" rx="0" fill="#fff5dd" stroke="#64748b" stroke-width="1.4"/>
+<text x="300.0" y="375" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="300.0" dy="0">«record · ReportService»</tspan>
+<tspan x="300.0" dy="18">ForecastRow</tspan>
+</text>
+<text x="82" y="431" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="82" dy="0">+ skuId: Long</tspan>
+<tspan x="82" dy="18">+ code: String</tspan>
+<tspan x="82" dy="18">+ name: String</tspan>
+<tspan x="82" dy="18">+ unit: String</tspan>
+<tspan x="82" dy="18">+ currentStock: int</tspan>
+<tspan x="82" dy="18">+ minQuantity: int</tspan>
+<tspan x="82" dy="18">+ weeklySales: List&lt;Integer&gt;</tspan>
+<tspan x="82" dy="18">+ forecastNext7Days: double</tspan>
+<tspan x="82" dy="18">+ suggestedImport: int</tspan>
+</text>
+<rect x="650" y="389" width="460" height="290" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="650" y="389" width="460" height="58" rx="0" fill="#fff5dd" stroke="#64748b" stroke-width="1.4"/>
+<text x="880.0" y="411" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="880.0" dy="0">«record · StockService»</tspan>
+<tspan x="880.0" dy="18">InventoryView</tspan>
+</text>
+<text x="662" y="467" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="662" dy="0">+ id: Long</tspan>
+<tspan x="662" dy="18">+ warehouseId: Long</tspan>
+<tspan x="662" dy="18">+ warehouseName: String</tspan>
+<tspan x="662" dy="18">+ skuId: Long</tspan>
+<tspan x="662" dy="18">+ code: String</tspan>
+<tspan x="662" dy="18">+ productName: String</tspan>
+<tspan x="662" dy="18">+ variant: String</tspan>
+<tspan x="662" dy="18">+ unit: String</tspan>
+<tspan x="662" dy="18">+ categoryName: String</tspan>
+<tspan x="662" dy="18">+ quantity: int</tspan>
+<tspan x="662" dy="18">+ minQuantity: int</tspan>
+<tspan x="662" dy="18">+ low: boolean</tspan>
+</text>
+<rect x="1230" y="497" width="460" height="128" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="1230" y="497" width="460" height="58" rx="0" fill="#fff5dd" stroke="#64748b" stroke-width="1.4"/>
+<text x="1460.0" y="519" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="1460.0" dy="0">«record · StockService»</tspan>
+<tspan x="1460.0" dy="18">ImportLineInput</tspan>
+</text>
+<text x="1242" y="575" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="1242" dy="0">+ skuId: Long</tspan>
+<tspan x="1242" dy="18">+ quantity: int</tspan>
+<tspan x="1242" dy="18">+ unitCost: BigDecimal</tspan>
+</text>
+<rect x="70" y="654" width="460" height="146" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="70" y="654" width="460" height="58" rx="0" fill="#fff5dd" stroke="#64748b" stroke-width="1.4"/>
+<text x="300.0" y="676" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="300.0" dy="0">«record · StockService»</tspan>
+<tspan x="300.0" dy="18">ImportInput</tspan>
+</text>
+<text x="82" y="732" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="82" dy="0">+ supplierId: Long</tspan>
+<tspan x="82" dy="18">+ warehouseId: Long</tspan>
+<tspan x="82" dy="18">+ note: String</tspan>
+<tspan x="82" dy="18">+ lines: List&lt;ImportLineInput&gt;</tspan>
+</text>
+<rect x="1230" y="690" width="460" height="164" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="1230" y="690" width="460" height="58" rx="0" fill="#fff5dd" stroke="#64748b" stroke-width="1.4"/>
+<text x="1460.0" y="712" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="1460.0" dy="0">«record · StockService»</tspan>
+<tspan x="1460.0" dy="18">ImportLineView</tspan>
+</text>
+<text x="1242" y="768" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="1242" dy="0">+ skuId: Long</tspan>
+<tspan x="1242" dy="18">+ code: String</tspan>
+<tspan x="1242" dy="18">+ name: String</tspan>
+<tspan x="1242" dy="18">+ quantity: int</tspan>
+<tspan x="1242" dy="18">+ unitCost: BigDecimal</tspan>
+</text>
+<rect x="650" y="744" width="460" height="218" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="650" y="744" width="460" height="58" rx="0" fill="#fff5dd" stroke="#64748b" stroke-width="1.4"/>
+<text x="880.0" y="766" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="880.0" dy="0">«record · StockService»</tspan>
+<tspan x="880.0" dy="18">ImportView</tspan>
+</text>
+<text x="662" y="822" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="662" dy="0">+ id: Long</tspan>
+<tspan x="662" dy="18">+ supplierName: String</tspan>
+<tspan x="662" dy="18">+ warehouseName: String</tspan>
+<tspan x="662" dy="18">+ employeeName: String</tspan>
+<tspan x="662" dy="18">+ createdAt: Instant</tspan>
+<tspan x="662" dy="18">+ note: String</tspan>
+<tspan x="662" dy="18">+ total: BigDecimal</tspan>
+<tspan x="662" dy="18">+ lines: List&lt;ImportLineView&gt;</tspan>
+</text>
+<path d="M60,1067 H1744 L1760,1083 V1131 H60 Z M1744,1067 V1083 H1760" fill="#fff5dd" stroke="#64748b" stroke-width="1.2"/>
+<text x="72" y="1103.0" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="72" dy="0">DTO sử dụng đúng tên/kiểu trường trong mã. Quan hệ tới entity được thể hiện trong sơ đồ miền/JPA; không tự coi DTO là thực thể lưu trữ.</tspan>
+</text>
+</svg>

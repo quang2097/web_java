@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-07T00:00:00.000Z" agent="Supermarket documentation generator" version="24.7.17" type="device" compressed="false" pages="1" libraries="general;uml">
+  <diagram id="CLASS-09-cau-hinh-khoi-tao" name="Biểu đồ lớp · Cấu hình, khởi tạo &amp; vận hành cục bộ">
+    <mxGraphModel dx="1500" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1820" pageHeight="1054" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Biểu đồ lớp · Cấu hình, khởi tạo &amp; vận hành cục bộ" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;strokeColor=none;fillColor=none;align=left;fontSize=23;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="24" width="1720" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Tên lớp, thuộc tính, phương thức và phụ thuộc lấy từ Java hiện tại. Nét đứt: uses." style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;strokeColor=none;fillColor=none;align=left;fontColor=#526478;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="68" width="1720" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="SupermarketApplication" value="«class»&#10;SupermarketApplication" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf2fb;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="70" y="160" width="460" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="SupermarketApplication-attrs" value=" " style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="SupermarketApplication">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="SupermarketApplication-ops" value="+ main(String[] args): void" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="SupermarketApplication">
+          <mxGeometry x="0" y="88" width="460" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="SecurityConfig" value="«Configuration»&#10;SecurityConfig" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf2fb;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="70" y="386" width="460" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="SecurityConfig-attrs" value=" " style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="SecurityConfig">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="SecurityConfig-ops" value="+ passwordEncoder(): PasswordEncoder&#10;+ users(AccountRepository accounts): UserDetailsService&#10;+ authenticationManager(UserDetailsService users,&#10;PasswordEncoder encoder): AuthenticationManager&#10;+ jwtKey(String secret): SecretKey&#10;+ jwtEncoder(SecretKey key): JwtEncoder&#10;+ jwtDecoder(SecretKey key, AccountRepository accounts,&#10;RevokedTokenRepository revoked, String issuer): JwtDecoder&#10;+ security(HttpSecurity http): SecurityFilterChain" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="SecurityConfig">
+          <mxGeometry x="0" y="88" width="460" height="182" as="geometry" />
+        </mxCell>
+        <mxCell id="BootstrapAccount" value="«Component»&#10;BootstrapAccount" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf2fb;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="650" y="160" width="460" height="198" as="geometry" />
+        </mxCell>
+        <mxCell id="BootstrapAccount-attrs" value="− log: Logger&#10;− accounts: AccountRepository&#10;− employees: EmployeeRepository&#10;− encoder: PasswordEncoder&#10;− env: Environment" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="BootstrapAccount">
+          <mxGeometry x="0" y="58" width="460" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="BootstrapAccount-ops" value="+ run(ApplicationArguments args): void" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="BootstrapAccount">
+          <mxGeometry x="0" y="160" width="460" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="DemoCatalogBootstrap" value="«Component»&#10;DemoCatalogBootstrap" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf2fb;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="650" y="458" width="460" height="306" as="geometry" />
+        </mxCell>
+        <mxCell id="DemoCatalogBootstrap-attrs" value="− categories: CategoryRepository&#10;− suppliers: SupplierRepository&#10;− products: ProductRepository&#10;− skus: SkuRepository&#10;− warehouses: WarehouseRepository&#10;− inventory: InventoryRepository&#10;− employees: EmployeeRepository&#10;− invoices: InvoiceRepository&#10;− lines: InvoiceLineRepository&#10;− payments: PaymentRepository&#10;− env: Environment" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="DemoCatalogBootstrap">
+          <mxGeometry x="0" y="58" width="460" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="DemoCatalogBootstrap-ops" value="+ run(ApplicationArguments args): void" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="DemoCatalogBootstrap">
+          <mxGeometry x="0" y="268" width="460" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountRepository" value="«interface · Spring Data JPA»&#10;AccountRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf5ee;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="160" width="460" height="162" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountRepository-attrs" value=" " style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="AccountRepository">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountRepository-ops" value="+ findById(Long id): Optional&lt;Account&gt;&#10;+ findByAccountName(String accountName): Optional&lt;Account&gt;&#10;+ findAllByOrderByIdAsc(): List&lt;Account&gt;" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="AccountRepository">
+          <mxGeometry x="0" y="88" width="460" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="EmployeeRepository" value="«interface · Spring Data JPA»&#10;EmployeeRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf5ee;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="422" width="460" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="EmployeeRepository-attrs" value=" " style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="EmployeeRepository">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="EmployeeRepository-ops" value="+ existsByEmployeeCode(String employeeCode): boolean" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="EmployeeRepository">
+          <mxGeometry x="0" y="88" width="460" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="note-6" value="Cấu hình launcher DPAPI nằm ngoài CSDL. Demo chỉ tạo dữ liệu mẫu khi được bật và chưa có sản phẩm; không coi demo là doanh thu vận hành.&#10;Repository là interface kế thừa JpaRepository; các thao tác CRUD kế thừa không lặp lại trong từng ô." style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;shape=note;size=16;align=left;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="909" width="1700" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-0" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="BootstrapAccount" target="AccountRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1134" y="259.0" />
+              <mxPoint x="1134" y="241.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-1" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="BootstrapAccount" target="EmployeeRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1134" y="259.0" />
+              <mxPoint x="1134" y="485.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="DemoCatalogBootstrap" target="EmployeeRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1134" y="611.0" />
+              <mxPoint x="1134" y="485.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

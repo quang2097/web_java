@@ -1,0 +1,654 @@
+[
+  {
+    "code": "AUTH-01",
+    "module": "01-xac-thuc",
+    "title": "Đăng nhập",
+    "endpoint": "POST /api/auth/login",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/01-xac-thuc.drawio",
+    "page": "ACT-AUTH-01",
+    "sources": [
+      "backend/src/main/java/com/supermarket/AuthController.java",
+      "backend/src/main/java/com/supermarket/AuthRateLimitFilter.java",
+      "backend/src/main/java/com/supermarket/SecurityConfig.java",
+      "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+      "backend/src/main/java/com/supermarket/repository/RevokedTokenRepository.java",
+      "backend/src/main/java/com/supermarket/service/AuthService.java"
+    ]
+  },
+  {
+    "code": "AUTH-02",
+    "module": "01-xac-thuc",
+    "title": "Kiểm tra phiên & phân quyền",
+    "endpoint": "GET /api/auth/me; mọi API được bảo vệ",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/01-xac-thuc.drawio",
+    "page": "ACT-AUTH-02",
+    "sources": [
+      "backend/src/main/java/com/supermarket/AuthController.java",
+      "backend/src/main/java/com/supermarket/AuthRateLimitFilter.java",
+      "backend/src/main/java/com/supermarket/SecurityConfig.java",
+      "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+      "backend/src/main/java/com/supermarket/repository/RevokedTokenRepository.java",
+      "backend/src/main/java/com/supermarket/service/AuthService.java"
+    ]
+  },
+  {
+    "code": "AUTH-03",
+    "module": "01-xac-thuc",
+    "title": "Đăng xuất & hết hạn phiên",
+    "endpoint": "POST /api/auth/logout",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/01-xac-thuc.drawio",
+    "page": "ACT-AUTH-03",
+    "sources": [
+      "backend/src/main/java/com/supermarket/AuthController.java",
+      "backend/src/main/java/com/supermarket/AuthRateLimitFilter.java",
+      "backend/src/main/java/com/supermarket/SecurityConfig.java",
+      "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+      "backend/src/main/java/com/supermarket/repository/RevokedTokenRepository.java",
+      "backend/src/main/java/com/supermarket/service/AuthService.java"
+    ]
+  },
+  {
+    "code": "ACC-01",
+    "module": "02-tai-khoan-mat-khau",
+    "title": "Xem & tạo tài khoản",
+    "endpoint": "GET/POST /api/management/accounts",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/02-tai-khoan-mat-khau.drawio",
+    "page": "ACT-ACC-01",
+    "sources": [
+      "backend/src/main/java/com/supermarket/modules/account/AccountController.java",
+      "backend/src/main/java/com/supermarket/modules/account/AccountService.java",
+      "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+      "backend/src/main/java/com/supermarket/repository/EmployeeRepository.java",
+      "backend/src/main/java/com/supermarket/repository/PasswordRequestRepository.java"
+    ]
+  },
+  {
+    "code": "ACC-02",
+    "module": "02-tai-khoan-mat-khau",
+    "title": "Khoá / mở khoá tài khoản",
+    "endpoint": "PUT /api/management/accounts/{id}/enabled",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/02-tai-khoan-mat-khau.drawio",
+    "page": "ACT-ACC-02",
+    "sources": [
+      "backend/src/main/java/com/supermarket/modules/account/AccountController.java",
+      "backend/src/main/java/com/supermarket/modules/account/AccountService.java",
+      "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+      "backend/src/main/java/com/supermarket/repository/EmployeeRepository.java",
+      "backend/src/main/java/com/supermarket/repository/PasswordRequestRepository.java"
+    ]
+  },
+  {
+    "code": "ACC-03",
+    "module": "02-tai-khoan-mat-khau",
+    "title": "Tự đổi mật khẩu",
+    "endpoint": "POST /api/auth/change-password",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/02-tai-khoan-mat-khau.drawio",
+    "page": "ACT-ACC-03",
+    "sources": [
+      "backend/src/main/java/com/supermarket/modules/account/AccountController.java",
+      "backend/src/main/java/com/supermarket/modules/account/AccountService.java",
+      "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+      "backend/src/main/java/com/supermarket/repository/EmployeeRepository.java",
+      "backend/src/main/java/com/supermarket/repository/PasswordRequestRepository.java"
+    ]
+  },
+  {
+    "code": "ACC-04",
+    "module": "02-tai-khoan-mat-khau",
+    "title": "Gửi yêu cầu quên mật khẩu",
+    "endpoint": "POST /api/auth/password-requests",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/02-tai-khoan-mat-khau.drawio",
+    "page": "ACT-ACC-04",
+    "sources": [
+      "backend/src/main/java/com/supermarket/modules/account/AccountController.java",
+      "backend/src/main/java/com/supermarket/modules/account/AccountService.java",
+      "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+      "backend/src/main/java/com/supermarket/repository/EmployeeRepository.java",
+      "backend/src/main/java/com/supermarket/repository/PasswordRequestRepository.java"
+    ]
+  },
+  {
+    "code": "ACC-05",
+    "module": "02-tai-khoan-mat-khau",
+    "title": "Duyệt yêu cầu cấp lại mật khẩu",
+    "endpoint": "GET /api/management/password-requests; POST /{id}/approve",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/02-tai-khoan-mat-khau.drawio",
+    "page": "ACT-ACC-05",
+    "sources": [
+      "backend/src/main/java/com/supermarket/modules/account/AccountController.java",
+      "backend/src/main/java/com/supermarket/modules/account/AccountService.java",
+      "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+      "backend/src/main/java/com/supermarket/repository/EmployeeRepository.java",
+      "backend/src/main/java/com/supermarket/repository/PasswordRequestRepository.java"
+    ]
+  },
+  {
+    "code": "ACC-06",
+    "module": "02-tai-khoan-mat-khau",
+    "title": "Từ chối yêu cầu cấp lại mật khẩu",
+    "endpoint": "POST /api/management/password-requests/{id}/reject",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/02-tai-khoan-mat-khau.drawio",
+    "page": "ACT-ACC-06",
+    "sources": [
+      "backend/src/main/java/com/supermarket/modules/account/AccountController.java",
+      "backend/src/main/java/com/supermarket/modules/account/AccountService.java",
+      "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+      "backend/src/main/java/com/supermarket/repository/EmployeeRepository.java",
+      "backend/src/main/java/com/supermarket/repository/PasswordRequestRepository.java"
+    ]
+  },
+  {
+    "code": "CAT-01",
+    "module": "03-danh-muc-san-pham",
+    "title": "Xem / thêm / sửa / xoá danh mục",
+    "endpoint": "GET /api/pos/categories; POST/PUT/DELETE /api/management/categories[/{id}]",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/03-danh-muc-san-pham.drawio",
+    "page": "ACT-CAT-01",
+    "sources": [
+      "backend/src/main/java/com/supermarket/modules/catalog/CatalogController.java",
+      "backend/src/main/java/com/supermarket/modules/catalog/CatalogService.java",
+      "backend/src/main/java/com/supermarket/modules/catalog/CatalogViews.java",
+      "backend/src/main/java/com/supermarket/repository/CategoryRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+      "backend/src/main/java/com/supermarket/repository/ProductRepository.java",
+      "backend/src/main/java/com/supermarket/repository/SkuRepository.java",
+      "backend/src/main/java/com/supermarket/repository/SupplierRepository.java"
+    ]
+  },
+  {
+    "code": "CAT-02",
+    "module": "03-danh-muc-san-pham",
+    "title": "Tạo sản phẩm và SKU đầu tiên",
+    "endpoint": "POST /api/management/products",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/03-danh-muc-san-pham.drawio",
+    "page": "ACT-CAT-02",
+    "sources": [
+      "backend/src/main/java/com/supermarket/modules/catalog/CatalogController.java",
+      "backend/src/main/java/com/supermarket/modules/catalog/CatalogService.java",
+      "backend/src/main/java/com/supermarket/modules/catalog/CatalogViews.java",
+      "backend/src/main/java/com/supermarket/repository/CategoryRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+      "backend/src/main/java/com/supermarket/repository/ProductRepository.java",
+      "backend/src/main/java/com/supermarket/repository/SkuRepository.java",
+      "backend/src/main/java/com/supermarket/repository/SupplierRepository.java"
+    ]
+  },
+  {
+    "code": "CAT-03",
+    "module": "03-danh-muc-san-pham",
+    "title": "Sửa sản phẩm / ngừng kinh doanh",
+    "endpoint": "PUT /api/management/products/{id}",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/03-danh-muc-san-pham.drawio",
+    "page": "ACT-CAT-03",
+    "sources": [
+      "backend/src/main/java/com/supermarket/modules/catalog/CatalogController.java",
+      "backend/src/main/java/com/supermarket/modules/catalog/CatalogService.java",
+      "backend/src/main/java/com/supermarket/modules/catalog/CatalogViews.java",
+      "backend/src/main/java/com/supermarket/repository/CategoryRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+      "backend/src/main/java/com/supermarket/repository/ProductRepository.java",
+      "backend/src/main/java/com/supermarket/repository/SkuRepository.java",
+      "backend/src/main/java/com/supermarket/repository/SupplierRepository.java"
+    ]
+  },
+  {
+    "code": "CAT-04",
+    "module": "03-danh-muc-san-pham",
+    "title": "Thêm / sửa SKU và giá bán",
+    "endpoint": "POST /api/management/products/{id}/skus; PUT /api/management/skus/{id}",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/03-danh-muc-san-pham.drawio",
+    "page": "ACT-CAT-04",
+    "sources": [
+      "backend/src/main/java/com/supermarket/modules/catalog/CatalogController.java",
+      "backend/src/main/java/com/supermarket/modules/catalog/CatalogService.java",
+      "backend/src/main/java/com/supermarket/modules/catalog/CatalogViews.java",
+      "backend/src/main/java/com/supermarket/repository/CategoryRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+      "backend/src/main/java/com/supermarket/repository/ProductRepository.java",
+      "backend/src/main/java/com/supermarket/repository/SkuRepository.java",
+      "backend/src/main/java/com/supermarket/repository/SupplierRepository.java"
+    ]
+  },
+  {
+    "code": "STK-01",
+    "module": "04-kho-nhap-hang",
+    "title": "Xem tồn kho & đặt ngưỡng cảnh báo",
+    "endpoint": "GET /api/management/inventory[/low-stock]; PUT /inventory/{id}/min-quantity",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/04-kho-nhap-hang.drawio",
+    "page": "ACT-STK-01",
+    "sources": [
+      "backend/src/main/java/com/supermarket/modules/stock/StockController.java",
+      "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+      "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+      "backend/src/main/java/com/supermarket/repository/ImportLineRepository.java",
+      "backend/src/main/java/com/supermarket/repository/ImportReceiptRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+      "backend/src/main/java/com/supermarket/repository/SkuRepository.java",
+      "backend/src/main/java/com/supermarket/repository/SupplierRepository.java",
+      "backend/src/main/java/com/supermarket/repository/WarehouseRepository.java",
+      "backend/src/main/java/com/supermarket/service/InventoryService.java"
+    ]
+  },
+  {
+    "code": "STK-02",
+    "module": "04-kho-nhap-hang",
+    "title": "Quản lý nhà cung cấp",
+    "endpoint": "GET/POST /api/management/suppliers; PUT /suppliers/{id}",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/04-kho-nhap-hang.drawio",
+    "page": "ACT-STK-02",
+    "sources": [
+      "backend/src/main/java/com/supermarket/modules/stock/StockController.java",
+      "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+      "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+      "backend/src/main/java/com/supermarket/repository/ImportLineRepository.java",
+      "backend/src/main/java/com/supermarket/repository/ImportReceiptRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+      "backend/src/main/java/com/supermarket/repository/SkuRepository.java",
+      "backend/src/main/java/com/supermarket/repository/SupplierRepository.java",
+      "backend/src/main/java/com/supermarket/repository/WarehouseRepository.java",
+      "backend/src/main/java/com/supermarket/service/InventoryService.java"
+    ]
+  },
+  {
+    "code": "STK-03",
+    "module": "04-kho-nhap-hang",
+    "title": "Tạo kho & chọn kho nhận hàng",
+    "endpoint": "GET/POST /api/management/warehouses",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/04-kho-nhap-hang.drawio",
+    "page": "ACT-STK-03",
+    "sources": [
+      "backend/src/main/java/com/supermarket/modules/stock/StockController.java",
+      "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+      "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+      "backend/src/main/java/com/supermarket/repository/ImportLineRepository.java",
+      "backend/src/main/java/com/supermarket/repository/ImportReceiptRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+      "backend/src/main/java/com/supermarket/repository/SkuRepository.java",
+      "backend/src/main/java/com/supermarket/repository/SupplierRepository.java",
+      "backend/src/main/java/com/supermarket/repository/WarehouseRepository.java",
+      "backend/src/main/java/com/supermarket/service/InventoryService.java"
+    ]
+  },
+  {
+    "code": "STK-04",
+    "module": "04-kho-nhap-hang",
+    "title": "Lập phiếu nhập & cộng tồn kho",
+    "endpoint": "POST /api/management/imports",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/04-kho-nhap-hang.drawio",
+    "page": "ACT-STK-04",
+    "sources": [
+      "backend/src/main/java/com/supermarket/modules/stock/StockController.java",
+      "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+      "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+      "backend/src/main/java/com/supermarket/repository/ImportLineRepository.java",
+      "backend/src/main/java/com/supermarket/repository/ImportReceiptRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+      "backend/src/main/java/com/supermarket/repository/SkuRepository.java",
+      "backend/src/main/java/com/supermarket/repository/SupplierRepository.java",
+      "backend/src/main/java/com/supermarket/repository/WarehouseRepository.java",
+      "backend/src/main/java/com/supermarket/service/InventoryService.java"
+    ]
+  },
+  {
+    "code": "POS-01",
+    "module": "05-ban-hang-pos",
+    "title": "Quét mã / tìm hàng / lọc danh mục",
+    "endpoint": "GET /api/pos/skus[?q=...]; GET /skus/by-code/{code}; GET /categories",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/05-ban-hang-pos.drawio",
+    "page": "ACT-POS-01",
+    "sources": [
+      "backend/src/main/java/com/supermarket/modules/catalog/CatalogController.java",
+      "backend/src/main/java/com/supermarket/modules/catalog/CatalogService.java",
+      "backend/src/main/java/com/supermarket/modules/pos/PosController.java",
+      "backend/src/main/java/com/supermarket/modules/pos/PosService.java",
+      "backend/src/main/java/com/supermarket/modules/report/ReportController.java",
+      "backend/src/main/java/com/supermarket/modules/report/ReportService.java",
+      "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+      "backend/src/main/java/com/supermarket/repository/CustomerRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+      "backend/src/main/java/com/supermarket/repository/SkuRepository.java"
+    ]
+  },
+  {
+    "code": "POS-02",
+    "module": "05-ban-hang-pos",
+    "title": "Thao tác giỏ hàng & khách hàng",
+    "endpoint": "Frontend PosView.vue",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/05-ban-hang-pos.drawio",
+    "page": "ACT-POS-02",
+    "sources": [
+      "backend/src/main/java/com/supermarket/modules/catalog/CatalogController.java",
+      "backend/src/main/java/com/supermarket/modules/catalog/CatalogService.java",
+      "backend/src/main/java/com/supermarket/modules/pos/PosController.java",
+      "backend/src/main/java/com/supermarket/modules/pos/PosService.java",
+      "backend/src/main/java/com/supermarket/modules/report/ReportController.java",
+      "backend/src/main/java/com/supermarket/modules/report/ReportService.java",
+      "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+      "backend/src/main/java/com/supermarket/repository/CustomerRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+      "backend/src/main/java/com/supermarket/repository/SkuRepository.java"
+    ]
+  },
+  {
+    "code": "POS-03",
+    "module": "05-ban-hang-pos",
+    "title": "Tạo hoá đơn nháp từ giỏ",
+    "endpoint": "POST /api/pos/invoices",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/05-ban-hang-pos.drawio",
+    "page": "ACT-POS-03",
+    "sources": [
+      "backend/src/main/java/com/supermarket/modules/catalog/CatalogController.java",
+      "backend/src/main/java/com/supermarket/modules/catalog/CatalogService.java",
+      "backend/src/main/java/com/supermarket/modules/pos/PosController.java",
+      "backend/src/main/java/com/supermarket/modules/pos/PosService.java",
+      "backend/src/main/java/com/supermarket/modules/report/ReportController.java",
+      "backend/src/main/java/com/supermarket/modules/report/ReportService.java",
+      "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+      "backend/src/main/java/com/supermarket/repository/CustomerRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+      "backend/src/main/java/com/supermarket/repository/SkuRepository.java"
+    ]
+  },
+  {
+    "code": "PAY-01",
+    "module": "06-hoa-don-thanh-toan",
+    "title": "Thanh toán tiền mặt",
+    "endpoint": "POST /api/pos/invoices/{id}/pay — CASH",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/06-hoa-don-thanh-toan.drawio",
+    "page": "ACT-PAY-01",
+    "sources": [
+      "backend/src/main/java/com/supermarket/modules/pos/PosController.java",
+      "backend/src/main/java/com/supermarket/modules/pos/PosService.java",
+      "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+      "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+      "backend/src/main/java/com/supermarket/repository/PaymentRepository.java",
+      "backend/src/main/java/com/supermarket/service/InventoryService.java"
+    ]
+  },
+  {
+    "code": "PAY-02",
+    "module": "06-hoa-don-thanh-toan",
+    "title": "Thanh toán chuyển khoản VietQR",
+    "endpoint": "POST /api/pos/invoices/{id}/pay — TRANSFER",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/06-hoa-don-thanh-toan.drawio",
+    "page": "ACT-PAY-02",
+    "sources": [
+      "backend/src/main/java/com/supermarket/modules/pos/PosController.java",
+      "backend/src/main/java/com/supermarket/modules/pos/PosService.java",
+      "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+      "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+      "backend/src/main/java/com/supermarket/repository/PaymentRepository.java",
+      "backend/src/main/java/com/supermarket/service/InventoryService.java"
+    ]
+  },
+  {
+    "code": "PAY-03",
+    "module": "06-hoa-don-thanh-toan",
+    "title": "Huỷ hoá đơn nháp",
+    "endpoint": "POST /api/pos/invoices/{id}/cancel",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/06-hoa-don-thanh-toan.drawio",
+    "page": "ACT-PAY-03",
+    "sources": [
+      "backend/src/main/java/com/supermarket/modules/pos/PosController.java",
+      "backend/src/main/java/com/supermarket/modules/pos/PosService.java",
+      "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+      "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+      "backend/src/main/java/com/supermarket/repository/PaymentRepository.java",
+      "backend/src/main/java/com/supermarket/service/InventoryService.java"
+    ]
+  },
+  {
+    "code": "INV-01",
+    "module": "06-hoa-don-thanh-toan",
+    "title": "Lịch sử, mở lại nháp & in hoá đơn",
+    "endpoint": "GET /api/pos/invoices[?limit=50]; GET /invoices/{id}",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/06-hoa-don-thanh-toan.drawio",
+    "page": "ACT-INV-01",
+    "sources": [
+      "backend/src/main/java/com/supermarket/modules/pos/PosController.java",
+      "backend/src/main/java/com/supermarket/modules/pos/PosService.java",
+      "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+      "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+      "backend/src/main/java/com/supermarket/repository/PaymentRepository.java",
+      "backend/src/main/java/com/supermarket/service/InventoryService.java"
+    ]
+  },
+  {
+    "code": "PAY-04",
+    "module": "06-hoa-don-thanh-toan",
+    "title": "Khôi phục sau mất phản hồi thanh toán",
+    "endpoint": "InvoicePayment.vue: pay/cancel -> GET /api/pos/invoices/{id}",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/06-hoa-don-thanh-toan.drawio",
+    "page": "ACT-PAY-04",
+    "sources": [
+      "backend/src/main/java/com/supermarket/modules/pos/PosController.java",
+      "backend/src/main/java/com/supermarket/modules/pos/PosService.java",
+      "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+      "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+      "backend/src/main/java/com/supermarket/repository/PaymentRepository.java",
+      "backend/src/main/java/com/supermarket/service/InventoryService.java"
+    ]
+  },
+  {
+    "code": "RPT-01",
+    "module": "07-bao-cao-du-bao",
+    "title": "Báo cáo doanh thu & top sản phẩm",
+    "endpoint": "GET /api/management/reports/summary?days=14",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/07-bao-cao-du-bao.drawio",
+    "page": "ACT-RPT-01",
+    "sources": [
+      "backend/src/main/java/com/supermarket/modules/report/ReportController.java",
+      "backend/src/main/java/com/supermarket/modules/report/ReportService.java",
+      "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+      "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+      "backend/src/main/java/com/supermarket/repository/SkuRepository.java"
+    ]
+  },
+  {
+    "code": "RPT-02",
+    "module": "07-bao-cao-du-bao",
+    "title": "Dự báo nhu cầu & gợi ý nhập 7 ngày",
+    "endpoint": "GET /api/management/reports/forecast",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/07-bao-cao-du-bao.drawio",
+    "page": "ACT-RPT-02",
+    "sources": [
+      "backend/src/main/java/com/supermarket/modules/report/ReportController.java",
+      "backend/src/main/java/com/supermarket/modules/report/ReportService.java",
+      "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+      "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+      "backend/src/main/java/com/supermarket/repository/SkuRepository.java"
+    ]
+  },
+  {
+    "code": "RPT-03",
+    "module": "07-bao-cao-du-bao",
+    "title": "Gợi ý sản phẩm mua kèm",
+    "endpoint": "GET /api/pos/recommendations?skuIds=...",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/07-bao-cao-du-bao.drawio",
+    "page": "ACT-RPT-03",
+    "sources": [
+      "backend/src/main/java/com/supermarket/modules/report/ReportController.java",
+      "backend/src/main/java/com/supermarket/modules/report/ReportService.java",
+      "backend/src/main/java/com/supermarket/modules/stock/StockService.java",
+      "backend/src/main/java/com/supermarket/repository/InventoryRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InvoiceLineRepository.java",
+      "backend/src/main/java/com/supermarket/repository/InvoiceRepository.java",
+      "backend/src/main/java/com/supermarket/repository/SkuRepository.java"
+    ]
+  },
+  {
+    "code": "AI-01",
+    "module": "08-tro-ly-ai",
+    "title": "Nhận diện sản phẩm bằng ảnh",
+    "endpoint": "GET /api/pos/ai/status; POST /api/pos/ai/recognize-product",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/08-tro-ly-ai.drawio",
+    "page": "ACT-AI-01",
+    "sources": [
+      "backend/src/main/java/com/supermarket/modules/ai/AiController.java",
+      "backend/src/main/java/com/supermarket/modules/ai/AiService.java",
+      "backend/src/main/java/com/supermarket/modules/ai/GeminiClient.java",
+      "backend/src/main/java/com/supermarket/modules/catalog/CatalogService.java",
+      "backend/src/main/java/com/supermarket/modules/report/ReportService.java"
+    ]
+  },
+  {
+    "code": "AI-02",
+    "module": "08-tro-ly-ai",
+    "title": "Hỏi đáp dữ liệu kinh doanh",
+    "endpoint": "POST /api/management/ai/chat",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/08-tro-ly-ai.drawio",
+    "page": "ACT-AI-02",
+    "sources": [
+      "backend/src/main/java/com/supermarket/modules/ai/AiController.java",
+      "backend/src/main/java/com/supermarket/modules/ai/AiService.java",
+      "backend/src/main/java/com/supermarket/modules/ai/GeminiClient.java",
+      "backend/src/main/java/com/supermarket/modules/catalog/CatalogService.java",
+      "backend/src/main/java/com/supermarket/modules/report/ReportService.java"
+    ]
+  },
+  {
+    "code": "OPS-01",
+    "module": "09-cau-hinh-khoi-tao",
+    "title": "Khởi động ứng dụng Windows",
+    "endpoint": "Start-Supermarket.cmd -> scripts/start-supermarket.ps1",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/09-cau-hinh-khoi-tao.drawio",
+    "page": "ACT-OPS-01",
+    "sources": [
+      "Configure-Database.cmd",
+      "Find-Postgres-Password.cmd",
+      "Reset-Admin-Password.cmd",
+      "Start-Supermarket.cmd",
+      "backend/src/main/java/com/supermarket/SecurityConfig.java",
+      "backend/src/main/java/com/supermarket/SupermarketApplication.java",
+      "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+      "backend/src/main/java/com/supermarket/repository/EmployeeRepository.java",
+      "backend/src/main/java/com/supermarket/service/BootstrapAccount.java",
+      "backend/src/main/java/com/supermarket/service/DemoCatalogBootstrap.java",
+      "scripts/activate.ps1",
+      "scripts/environment.ps1",
+      "scripts/find-postgres-password.ps1",
+      "scripts/start-supermarket.ps1"
+    ]
+  },
+  {
+    "code": "OPS-02",
+    "module": "09-cau-hinh-khoi-tao",
+    "title": "Khởi tạo admin & bảo toàn mật khẩu hiện có",
+    "endpoint": "BootstrapAccount: khởi động thông thường",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/09-cau-hinh-khoi-tao.drawio",
+    "page": "ACT-OPS-02",
+    "sources": [
+      "Configure-Database.cmd",
+      "Find-Postgres-Password.cmd",
+      "Reset-Admin-Password.cmd",
+      "Start-Supermarket.cmd",
+      "backend/src/main/java/com/supermarket/SecurityConfig.java",
+      "backend/src/main/java/com/supermarket/SupermarketApplication.java",
+      "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+      "backend/src/main/java/com/supermarket/repository/EmployeeRepository.java",
+      "backend/src/main/java/com/supermarket/service/BootstrapAccount.java",
+      "backend/src/main/java/com/supermarket/service/DemoCatalogBootstrap.java",
+      "scripts/activate.ps1",
+      "scripts/environment.ps1",
+      "scripts/find-postgres-password.ps1",
+      "scripts/start-supermarket.ps1"
+    ]
+  },
+  {
+    "code": "OPS-03",
+    "module": "09-cau-hinh-khoi-tao",
+    "title": "Tìm mật khẩu PostgreSQL đã lưu",
+    "endpoint": "Find-Postgres-Password.cmd -> scripts/find-postgres-password.ps1",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/09-cau-hinh-khoi-tao.drawio",
+    "page": "ACT-OPS-03",
+    "sources": [
+      "Configure-Database.cmd",
+      "Find-Postgres-Password.cmd",
+      "Reset-Admin-Password.cmd",
+      "Start-Supermarket.cmd",
+      "backend/src/main/java/com/supermarket/SecurityConfig.java",
+      "backend/src/main/java/com/supermarket/SupermarketApplication.java",
+      "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+      "backend/src/main/java/com/supermarket/repository/EmployeeRepository.java",
+      "backend/src/main/java/com/supermarket/service/BootstrapAccount.java",
+      "backend/src/main/java/com/supermarket/service/DemoCatalogBootstrap.java",
+      "scripts/activate.ps1",
+      "scripts/environment.ps1",
+      "scripts/find-postgres-password.ps1",
+      "scripts/start-supermarket.ps1"
+    ]
+  },
+  {
+    "code": "OPS-04",
+    "module": "09-cau-hinh-khoi-tao",
+    "title": "Reset mật khẩu admin có chủ đích",
+    "endpoint": "Reset-Admin-Password.cmd -> start-supermarket.ps1 -ResetAdminPassword",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/09-cau-hinh-khoi-tao.drawio",
+    "page": "ACT-OPS-04",
+    "sources": [
+      "Configure-Database.cmd",
+      "Find-Postgres-Password.cmd",
+      "Reset-Admin-Password.cmd",
+      "Start-Supermarket.cmd",
+      "backend/src/main/java/com/supermarket/SecurityConfig.java",
+      "backend/src/main/java/com/supermarket/SupermarketApplication.java",
+      "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+      "backend/src/main/java/com/supermarket/repository/EmployeeRepository.java",
+      "backend/src/main/java/com/supermarket/service/BootstrapAccount.java",
+      "backend/src/main/java/com/supermarket/service/DemoCatalogBootstrap.java",
+      "scripts/activate.ps1",
+      "scripts/environment.ps1",
+      "scripts/find-postgres-password.ps1",
+      "scripts/start-supermarket.ps1"
+    ]
+  },
+  {
+    "code": "OPS-05",
+    "module": "09-cau-hinh-khoi-tao",
+    "title": "Lưu cấu hình kết nối PostgreSQL",
+    "endpoint": "Configure-Database.cmd -> start-supermarket.ps1 -ConfigureDatabase",
+    "drawio": "02-bieu-do-hoat-dong-chi-tiet/09-cau-hinh-khoi-tao.drawio",
+    "page": "ACT-OPS-05",
+    "sources": [
+      "Configure-Database.cmd",
+      "Find-Postgres-Password.cmd",
+      "Reset-Admin-Password.cmd",
+      "Start-Supermarket.cmd",
+      "backend/src/main/java/com/supermarket/SecurityConfig.java",
+      "backend/src/main/java/com/supermarket/SupermarketApplication.java",
+      "backend/src/main/java/com/supermarket/repository/AccountRepository.java",
+      "backend/src/main/java/com/supermarket/repository/EmployeeRepository.java",
+      "backend/src/main/java/com/supermarket/service/BootstrapAccount.java",
+      "backend/src/main/java/com/supermarket/service/DemoCatalogBootstrap.java",
+      "scripts/activate.ps1",
+      "scripts/environment.ps1",
+      "scripts/find-postgres-password.ps1",
+      "scripts/start-supermarket.ps1"
+    ]
+  }
+]

@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1820" height="1992" viewBox="0 0 1820 1992" role="img" aria-label="Biểu đồ lớp · Nhận diện ảnh &amp; trợ lý phân tích AI">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.3"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="51" font-family="Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" fill="#22354b">
+<tspan x="50" dy="0">Biểu đồ lớp · Nhận diện ảnh &amp; trợ lý phân tích AI</tspan>
+</text>
+<text x="50" y="87" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#526478">
+<tspan x="50" dy="0">Tên lớp, thuộc tính, phương thức và phụ thuộc lấy từ Java hiện tại. Nét đứt: uses.</tspan>
+</text>
+<path d="M 530,241.0 L 554,241.0 L 554,277.0 L 650,277.0" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<path d="M 880.0,394 L 880.0,418 L 626,418 L 626,858 L 880.0,858 L 880.0,882" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<path d="M 880.0,394 L 880.0,494" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<path d="M 880.0,394 L 880.0,418 L 626,418 L 626,1426 L 880.0,1426 L 880.0,1450" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<rect x="70" y="160" width="460" height="162" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="70" y="160" width="460" height="58" rx="0" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="300.0" y="182" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="300.0" dy="0">«RestController»</tspan>
+<tspan x="300.0" dy="18">AiController</tspan>
+</text>
+<text x="82" y="238" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="82" dy="0">− service: AiService</tspan>
+</text>
+<path d="M70,248 H530" stroke="#cbd5e1"/>
+<text x="82" y="268" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="82" dy="0">+ status(): AiService.AiStatus</tspan>
+<tspan x="82" dy="18">+ recognize(MultipartFile image): AiService.RecognitionResult</tspan>
+<tspan x="82" dy="18">+ chat(ChatRequest r): AiService.ChatAnswer</tspan>
+</text>
+<rect x="650" y="160" width="460" height="234" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="650" y="160" width="460" height="58" rx="0" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="880.0" y="182" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="880.0" dy="0">«Service»</tspan>
+<tspan x="880.0" dy="18">AiService</tspan>
+</text>
+<text x="662" y="238" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="662" dy="0">− IMAGE_TYPES: Set&lt;String&gt;</tspan>
+<tspan x="662" dy="18">− CODE_PATTERN: Pattern</tspan>
+<tspan x="662" dy="18">− gemini: GeminiClient</tspan>
+<tspan x="662" dy="18">− catalog: CatalogService</tspan>
+<tspan x="662" dy="18">− reports: ReportService</tspan>
+</text>
+<path d="M650,320 H1110" stroke="#cbd5e1"/>
+<text x="662" y="340" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="662" dy="0">+ status(): AiStatus</tspan>
+<tspan x="662" dy="18">+ recognizeProduct(MultipartFile image): RecognitionResult</tspan>
+<tspan x="662" dy="18">+ ask(String question): ChatAnswer</tspan>
+</text>
+<rect x="650" y="494" width="460" height="288" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="650" y="494" width="460" height="58" rx="0" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="880.0" y="516" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="880.0" dy="0">«Component»</tspan>
+<tspan x="880.0" dy="18">GeminiClient</tspan>
+</text>
+<text x="662" y="572" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="662" dy="0">− http: HttpClient</tspan>
+<tspan x="662" dy="18">− json: ObjectMapper</tspan>
+<tspan x="662" dy="18">− apiKey: String</tspan>
+<tspan x="662" dy="18">− model: String</tspan>
+<tspan x="662" dy="18">− baseUrl: String</tspan>
+</text>
+<path d="M650,654 H1110" stroke="#cbd5e1"/>
+<text x="662" y="674" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="662" dy="0">+ isConfigured(): boolean</tspan>
+<tspan x="662" dy="18">+ model(): String</tspan>
+<tspan x="662" dy="18">+ generateText(String systemInstruction, String userPrompt):</tspan>
+<tspan x="662" dy="18">String</tspan>
+<tspan x="662" dy="18">+ generateVision(String prompt, String mimeType, String</tspan>
+<tspan x="662" dy="18">base64Image): String</tspan>
+</text>
+<rect x="650" y="882" width="460" height="468" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="650" y="882" width="460" height="58" rx="0" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="880.0" y="904" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="880.0" dy="0">«Service»</tspan>
+<tspan x="880.0" dy="18">CatalogService</tspan>
+</text>
+<text x="662" y="960" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="662" dy="0">− categories: CategoryRepository</tspan>
+<tspan x="662" dy="18">− products: ProductRepository</tspan>
+<tspan x="662" dy="18">− skus: SkuRepository</tspan>
+<tspan x="662" dy="18">− suppliers: SupplierRepository</tspan>
+<tspan x="662" dy="18">− inventory: InventoryRepository</tspan>
+<tspan x="662" dy="18">− stock: StockService</tspan>
+</text>
+<path d="M650,1060 H1110" stroke="#cbd5e1"/>
+<text x="662" y="1080" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="662" dy="0">+ stockBySku(): Map&lt;Long, Long&gt;</tspan>
+<tspan x="662" dy="18">+ listCategories(): List&lt;CategoryView&gt;</tspan>
+<tspan x="662" dy="18">+ saveCategory(Long id, String name): CategoryView</tspan>
+<tspan x="662" dy="18">+ deleteCategory(long id): void</tspan>
+<tspan x="662" dy="18">+ searchSkus(String q): List&lt;SkuView&gt;</tspan>
+<tspan x="662" dy="18">+ findByCode(String code): SkuView</tspan>
+<tspan x="662" dy="18">+ allActiveSkus(): List&lt;SkuView&gt;</tspan>
+<tspan x="662" dy="18">+ listProducts(): List&lt;ProductView&gt;</tspan>
+<tspan x="662" dy="18">+ createProduct(ProductInput in): void</tspan>
+<tspan x="662" dy="18">+ updateProduct(long id, ProductInput in): void</tspan>
+<tspan x="662" dy="18">+ addSku(long productId, SkuInput in): void</tspan>
+<tspan x="662" dy="18">+ updateSku(long id, SkuInput in): void</tspan>
+<tspan x="662" dy="18">+ listSuppliers(): List&lt;SupplierView&gt;</tspan>
+<tspan x="662" dy="18">+ saveSupplier(Long id, String name, String phone, String</tspan>
+<tspan x="662" dy="18">address): SupplierView</tspan>
+</text>
+<rect x="650" y="1450" width="460" height="252" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="650" y="1450" width="460" height="58" rx="0" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="880.0" y="1472" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="880.0" dy="0">«Service»</tspan>
+<tspan x="880.0" dy="18">ReportService</tspan>
+</text>
+<text x="662" y="1528" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="662" dy="0">− ZONE: ZoneId</tspan>
+<tspan x="662" dy="18">− invoices: InvoiceRepository</tspan>
+<tspan x="662" dy="18">− lines: InvoiceLineRepository</tspan>
+<tspan x="662" dy="18">− skus: SkuRepository</tspan>
+<tspan x="662" dy="18">− stock: StockService</tspan>
+</text>
+<path d="M650,1610 H1110" stroke="#cbd5e1"/>
+<text x="662" y="1630" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="662" dy="0">+ summary(int days): Summary</tspan>
+<tspan x="662" dy="18">+ topProducts(int days, int limit): List&lt;TopProduct&gt;</tspan>
+<tspan x="662" dy="18">+ forecast(): List&lt;ForecastRow&gt;</tspan>
+<tspan x="662" dy="18">+ boughtTogether(List&lt;Long&gt; cartSkuIds): List&lt;TopProduct&gt;</tspan>
+</text>
+<path d="M60,1847 H1744 L1760,1863 V1911 H60 Z M1744,1847 V1863 H1760" fill="#fff5dd" stroke="#64748b" stroke-width="1.2"/>
+<text x="72" y="1874.0" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="72" dy="0">Ảnh, chat, prompt, recognition và snapshot phân tích là dữ liệu tạm; không có bảng AI/chat hoặc lưu ảnh trong phiên bản hiện tại.</tspan>
+<tspan x="72" dy="18">Repository là interface kế thừa JpaRepository; các thao tác CRUD kế thừa không lặp lại trong từng ô.</tspan>
+</text>
+<rect x="552.0" y="261.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="572.0" y="276.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="572.0" dy="0">uses</tspan>
+</text>
+<rect x="606.0" y="622.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="626.0" y="637.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="626.0" dy="0">uses</tspan>
+</text>
+<rect x="860.0" y="428.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="880.0" y="443.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="880.0" dy="0">uses</tspan>
+</text>
+<rect x="606.0" y="906.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="626.0" y="921.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="626.0" dy="0">uses</tspan>
+</text>
+</svg>

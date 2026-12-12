@@ -1,0 +1,207 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-07T00:00:00.000Z" agent="Supermarket documentation generator" version="24.7.17" type="device" compressed="false" pages="2" libraries="general;uml">
+  <diagram id="CLASS-03-danh-muc-san-pham" name="Biểu đồ lớp · Danh mục, sản phẩm &amp; SKU">
+    <mxGraphModel dx="1500" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1820" pageHeight="1590" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Biểu đồ lớp · Danh mục, sản phẩm &amp; SKU" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;strokeColor=none;fillColor=none;align=left;fontSize=23;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="24" width="1720" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Tên lớp, thuộc tính, phương thức và phụ thuộc lấy từ Java hiện tại. Nét đứt: uses." style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;strokeColor=none;fillColor=none;align=left;fontColor=#526478;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="68" width="1720" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogController" value="«RestController»&#10;CatalogController" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf2fb;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="70" y="160" width="460" height="432" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogController-attrs" value="− service: CatalogService" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="CatalogController">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogController-ops" value="+ categories(): List&lt;CategoryView&gt;&#10;+ searchSkus(String q): List&lt;SkuView&gt;&#10;+ byCode(String code): SkuView&#10;+ createCategory(NameRequest r): CategoryView&#10;+ updateCategory(long id, NameRequest r): CategoryView&#10;+ deleteCategory(long id): ResponseEntity&lt;Void&gt;&#10;+ products(): List&lt;ProductView&gt;&#10;+ createProduct(CatalogService.ProductInput r):&#10;ResponseEntity&lt;Void&gt;&#10;+ updateProduct(long id, CatalogService.ProductInput r):&#10;ResponseEntity&lt;Void&gt;&#10;+ addSku(long id, CatalogService.SkuInput r):&#10;ResponseEntity&lt;Void&gt;&#10;+ updateSku(long id, CatalogService.SkuInput r):&#10;ResponseEntity&lt;Void&gt;&#10;+ suppliers(): List&lt;SupplierView&gt;&#10;+ createSupplier(SupplierRequest r): SupplierView&#10;+ updateSupplier(long id, SupplierRequest r): SupplierView" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="CatalogController">
+          <mxGeometry x="0" y="88" width="460" height="344" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogService" value="«Service»&#10;CatalogService" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf2fb;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="650" y="160" width="460" height="468" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogService-attrs" value="− categories: CategoryRepository&#10;− products: ProductRepository&#10;− skus: SkuRepository&#10;− suppliers: SupplierRepository&#10;− inventory: InventoryRepository&#10;− stock: StockService" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="CatalogService">
+          <mxGeometry x="0" y="58" width="460" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogService-ops" value="+ stockBySku(): Map&lt;Long, Long&gt;&#10;+ listCategories(): List&lt;CategoryView&gt;&#10;+ saveCategory(Long id, String name): CategoryView&#10;+ deleteCategory(long id): void&#10;+ searchSkus(String q): List&lt;SkuView&gt;&#10;+ findByCode(String code): SkuView&#10;+ allActiveSkus(): List&lt;SkuView&gt;&#10;+ listProducts(): List&lt;ProductView&gt;&#10;+ createProduct(ProductInput in): void&#10;+ updateProduct(long id, ProductInput in): void&#10;+ addSku(long productId, SkuInput in): void&#10;+ updateSku(long id, SkuInput in): void&#10;+ listSuppliers(): List&lt;SupplierView&gt;&#10;+ saveSupplier(Long id, String name, String phone, String&#10;address): SupplierView" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="CatalogService">
+          <mxGeometry x="0" y="178" width="460" height="290" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogViews" value="«class»&#10;CatalogViews" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf2fb;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="650" y="728" width="460" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogViews-attrs" value=" " style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="CatalogViews">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="CategoryRepository" value="«interface · Spring Data JPA»&#10;CategoryRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf5ee;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="160" width="460" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="CategoryRepository-attrs" value=" " style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="CategoryRepository">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="CategoryRepository-ops" value="+ existsByNameIgnoreCase(String name): boolean" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="CategoryRepository">
+          <mxGeometry x="0" y="88" width="460" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="ProductRepository" value="«interface · Spring Data JPA»&#10;ProductRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf5ee;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="386" width="460" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="ProductRepository-attrs" value=" " style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="ProductRepository">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ProductRepository-ops" value="+ findAllByOrderByNameAsc(): List&lt;Product&gt;" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="ProductRepository">
+          <mxGeometry x="0" y="88" width="460" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="SkuRepository" value="«interface · Spring Data JPA»&#10;SkuRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf5ee;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="612" width="460" height="216" as="geometry" />
+        </mxCell>
+        <mxCell id="SkuRepository-attrs" value=" " style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="SkuRepository">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="SkuRepository-ops" value="+ findById(Long id): Optional&lt;Sku&gt;&#10;+ findByCode(String code): Optional&lt;Sku&gt;&#10;+ existsByCode(String code): boolean&#10;+ findAllByOrderByIdAsc(): List&lt;Sku&gt;&#10;+ search(String q): List&lt;Sku&gt;&#10;+ findAllActive(): List&lt;Sku&gt;" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="SkuRepository">
+          <mxGeometry x="0" y="88" width="460" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="InventoryRepository" value="«interface · Spring Data JPA»&#10;InventoryRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf5ee;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="928" width="460" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="InventoryRepository-attrs" value=" " style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="InventoryRepository">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="InventoryRepository-ops" value="+ findByWarehouseIdAndSkuId(Long warehouseId, Long skuId):&#10;Optional&lt;Inventory&gt;&#10;+ findAllDetailed(): List&lt;Inventory&gt;&#10;+ totalQuantity(Long skuId): long" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="InventoryRepository">
+          <mxGeometry x="0" y="88" width="460" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="SupplierRepository" value="«interface · Spring Data JPA»&#10;SupplierRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf5ee;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="1208" width="460" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="SupplierRepository-attrs" value=" " style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="SupplierRepository">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="note-8" value="Product có Category tuỳ chọn. Sku thuộc đúng một Product. Inventory duy nhất theo (warehouse_id, sku_id).&#10;Repository là interface kế thừa JpaRepository; các thao tác CRUD kế thừa không lặp lại trong từng ô." style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;shape=note;size=16;align=left;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1445" width="1700" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-0" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="CatalogController" target="CatalogService">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="554" y="376.0" />
+              <mxPoint x="554" y="394.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-1" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="CatalogService" target="CategoryRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1134" y="394.0" />
+              <mxPoint x="1134" y="223.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="CatalogService" target="InventoryRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1134" y="394.0" />
+              <mxPoint x="1134" y="1018.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="CatalogService" target="ProductRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1134" y="394.0" />
+              <mxPoint x="1134" y="449.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="CatalogService" target="SkuRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1134" y="394.0" />
+              <mxPoint x="1134" y="720.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-5" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="CatalogService" target="SupplierRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="880.0" y="652" />
+              <mxPoint x="1206" y="652" />
+              <mxPoint x="1206" y="1184" />
+              <mxPoint x="1460.0" y="1184" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="DTO-03-danh-muc-san-pham" name="Biểu đồ lớp DTO · Danh mục, sản phẩm &amp; SKU">
+    <mxGraphModel dx="1500" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1820" pageHeight="1053" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Biểu đồ lớp DTO · Danh mục, sản phẩm &amp; SKU" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;strokeColor=none;fillColor=none;align=left;fontSize=23;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="24" width="1720" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="«record» là Java record lồng trong lớp sở hữu; DTO không đồng nghĩa với bảng dữ liệu." style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;strokeColor=none;fillColor=none;align=left;fontColor=#526478;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="68" width="1720" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogController.NameRequest" value="«record · CatalogController»&#10;NameRequest" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="70" y="160" width="460" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogController.NameRequest-attrs" value="+ name: String" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="CatalogController.NameRequest">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogController.SupplierRequest" value="«record · CatalogController»&#10;SupplierRequest" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="650" y="160" width="460" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogController.SupplierRequest-attrs" value="+ name: String&#10;+ phone: String&#10;+ address: String" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="CatalogController.SupplierRequest">
+          <mxGeometry x="0" y="58" width="460" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogService.SkuInput" value="«record · CatalogService»&#10;SkuInput" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="160" width="460" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogService.SkuInput-attrs" value="+ code: String&#10;+ variant: String&#10;+ unit: String&#10;+ unitPrice: BigDecimal" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="CatalogService.SkuInput">
+          <mxGeometry x="0" y="58" width="460" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogService.ProductInput" value="«record · CatalogService»&#10;ProductInput" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="70" y="317" width="460" height="182" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogService.ProductInput-attrs" value="+ name: String&#10;+ description: String&#10;+ categoryId: Long&#10;+ imageUrl: String&#10;+ active: Boolean&#10;+ skus: List&lt;SkuInput&gt;" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="CatalogService.ProductInput">
+          <mxGeometry x="0" y="58" width="460" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogViews.CategoryView" value="«record · CatalogViews»&#10;CategoryView" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="650" y="353" width="460" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogViews.CategoryView-attrs" value="+ id: Long&#10;+ name: String" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="CatalogViews.CategoryView">
+          <mxGeometry x="0" y="58" width="460" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogViews.SkuView" value="«record · CatalogViews»&#10;SkuView" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="371" width="460" height="254" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogViews.SkuView-attrs" value="+ id: Long&#10;+ code: String&#10;+ productId: Long&#10;+ productName: String&#10;+ variant: String&#10;+ unit: String&#10;+ unitPrice: BigDecimal&#10;+ categoryName: String&#10;+ imageUrl: String&#10;+ stock: long" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="CatalogViews.SkuView">
+          <mxGeometry x="0" y="58" width="460" height="192" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogViews.ProductView" value="«record · CatalogViews»&#10;ProductView" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="650" y="528" width="460" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogViews.ProductView-attrs" value="+ id: Long&#10;+ name: String&#10;+ description: String&#10;+ categoryId: Long&#10;+ categoryName: String&#10;+ imageUrl: String&#10;+ active: boolean&#10;+ skus: List&lt;SkuView&gt;" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="CatalogViews.ProductView">
+          <mxGeometry x="0" y="58" width="460" height="156" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogViews.SupplierView" value="«record · CatalogViews»&#10;SupplierView" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="70" y="564" width="460" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogViews.SupplierView-attrs" value="+ id: Long&#10;+ name: String&#10;+ phone: String&#10;+ address: String" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="CatalogViews.SupplierView">
+          <mxGeometry x="0" y="58" width="460" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogViews.WarehouseView" value="«record · CatalogViews»&#10;WarehouseView" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="690" width="460" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogViews.WarehouseView-attrs" value="+ id: Long&#10;+ code: String&#10;+ name: String" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="CatalogViews.WarehouseView">
+          <mxGeometry x="0" y="58" width="460" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="note-9" value="DTO sử dụng đúng tên/kiểu trường trong mã. Quan hệ tới entity được thể hiện trong sơ đồ miền/JPA; không tự coi DTO là thực thể lưu trữ." style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;shape=note;size=16;align=left;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="923" width="1700" height="64" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

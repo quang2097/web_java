@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1820" height="1624" viewBox="0 0 1820 1624" role="img" aria-label="Biểu đồ lớp · Hoá đơn &amp; thanh toán">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.3"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="51" font-family="Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" fill="#22354b">
+<tspan x="50" dy="0">Biểu đồ lớp · Hoá đơn &amp; thanh toán</tspan>
+</text>
+<text x="50" y="87" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#526478">
+<tspan x="50" dy="0">Tên lớp, thuộc tính, phương thức và phụ thuộc lấy từ Java hiện tại. Nét đứt: uses.</tspan>
+</text>
+<path d="M 530,277.0 L 554,277.0 L 554,376.0 L 650,376.0" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<path d="M 880.0,592 L 880.0,616 L 1206,616 L 1206,1148 L 1460.0,1148 L 1460.0,1172" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<path d="M 1110,376.0 L 1134,376.0 L 1134,982.0 L 1230,982.0" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<path d="M 880.0,592 L 880.0,692" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<path d="M 1110,376.0 L 1134,376.0 L 1134,494.0 L 1230,494.0" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<path d="M 1110,376.0 L 1134,376.0 L 1134,241.0 L 1230,241.0" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<path d="M 1110,376.0 L 1134,376.0 L 1134,729.0 L 1230,729.0" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<path d="M 880.0,592 L 880.0,616 L 626,616 L 626,894 L 880.0,894 L 880.0,918" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<path d="M 1110,755.0 L 1134,755.0 L 1134,982.0 L 1230,982.0" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<path d="M 1110,1116.0 L 1134,1116.0 L 1134,1253.0 L 1230,1253.0" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<path d="M 1110,1116.0 L 1134,1116.0 L 1134,982.0 L 1230,982.0" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<rect x="70" y="160" width="460" height="234" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="70" y="160" width="460" height="58" rx="0" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="300.0" y="182" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="300.0" dy="0">«RestController»</tspan>
+<tspan x="300.0" dy="18">PosController</tspan>
+</text>
+<text x="82" y="238" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="82" dy="0">− service: PosService</tspan>
+</text>
+<path d="M70,248 H530" stroke="#cbd5e1"/>
+<text x="82" y="268" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="82" dy="0">+ create(Jwt jwt, PosService.CreateInvoice r):</tspan>
+<tspan x="82" dy="18">PosService.InvoiceView</tspan>
+<tspan x="82" dy="18">+ pay(long id, PosService.PayRequest r): PosService.InvoiceView</tspan>
+<tspan x="82" dy="18">+ cancel(long id): PosService.InvoiceView</tspan>
+<tspan x="82" dy="18">+ get(long id): PosService.InvoiceView</tspan>
+<tspan x="82" dy="18">+ recent(int limit): List&lt;PosService.InvoiceView&gt;</tspan>
+<tspan x="82" dy="18">+ paymentConfig(): PosService.PaymentConfig</tspan>
+</text>
+<rect x="650" y="160" width="460" height="432" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="650" y="160" width="460" height="58" rx="0" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="880.0" y="182" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="880.0" dy="0">«Service»</tspan>
+<tspan x="880.0" dy="18">PosService</tspan>
+</text>
+<text x="662" y="238" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="662" dy="0">− invoices: InvoiceRepository</tspan>
+<tspan x="662" dy="18">− lines: InvoiceLineRepository</tspan>
+<tspan x="662" dy="18">− payments: PaymentRepository</tspan>
+<tspan x="662" dy="18">− skus: SkuRepository</tspan>
+<tspan x="662" dy="18">− accounts: AccountRepository</tspan>
+<tspan x="662" dy="18">− customers: CustomerRepository</tspan>
+<tspan x="662" dy="18">− inventory: InventoryRepository</tspan>
+<tspan x="662" dy="18">− inventoryService: InventoryService</tspan>
+<tspan x="662" dy="18">− stock: StockService</tspan>
+<tspan x="662" dy="18">− bankId: String</tspan>
+<tspan x="662" dy="18">− accountNo: String</tspan>
+<tspan x="662" dy="18">− accountName: String</tspan>
+</text>
+<path d="M650,446 H1110" stroke="#cbd5e1"/>
+<text x="662" y="466" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="662" dy="0">+ createInvoice(String cashierName, CreateInvoice in):</tspan>
+<tspan x="662" dy="18">InvoiceView</tspan>
+<tspan x="662" dy="18">+ pay(long invoiceId, PayRequest in): InvoiceView</tspan>
+<tspan x="662" dy="18">+ cancel(long invoiceId): InvoiceView</tspan>
+<tspan x="662" dy="18">+ get(long id): InvoiceView</tspan>
+<tspan x="662" dy="18">+ recent(int limit): List&lt;InvoiceView&gt;</tspan>
+<tspan x="662" dy="18">+ paymentConfig(): PaymentConfig</tspan>
+</text>
+<rect x="650" y="692" width="460" height="126" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="650" y="692" width="460" height="58" rx="0" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="880.0" y="714" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="880.0" dy="0">«Service»</tspan>
+<tspan x="880.0" dy="18">InventoryService</tspan>
+</text>
+<text x="662" y="770" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="662" dy="0">− inventory: InventoryRepository</tspan>
+</text>
+<path d="M650,780 H1110" stroke="#cbd5e1"/>
+<text x="662" y="800" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="662" dy="0">+ decreaseStock(long inventoryId, int quantity): void</tspan>
+</text>
+<rect x="650" y="918" width="460" height="396" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="650" y="918" width="460" height="58" rx="0" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="880.0" y="940" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="880.0" dy="0">«Service»</tspan>
+<tspan x="880.0" dy="18">StockService</tspan>
+</text>
+<text x="662" y="996" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="662" dy="0">− warehouses: WarehouseRepository</tspan>
+<tspan x="662" dy="18">− inventory: InventoryRepository</tspan>
+<tspan x="662" dy="18">− skus: SkuRepository</tspan>
+<tspan x="662" dy="18">− suppliers: SupplierRepository</tspan>
+<tspan x="662" dy="18">− receipts: ImportReceiptRepository</tspan>
+<tspan x="662" dy="18">− importLines: ImportLineRepository</tspan>
+<tspan x="662" dy="18">− accounts: AccountRepository</tspan>
+</text>
+<path d="M650,1114 H1110" stroke="#cbd5e1"/>
+<text x="662" y="1134" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="662" dy="0">+ storeWarehouse(): Warehouse</tspan>
+<tspan x="662" dy="18">+ ensureInventoryRow(Sku sku): Inventory</tspan>
+<tspan x="662" dy="18">+ storeInventory(): List&lt;Inventory&gt;</tspan>
+<tspan x="662" dy="18">+ listInventory(): List&lt;InventoryView&gt;</tspan>
+<tspan x="662" dy="18">+ lowStock(): List&lt;InventoryView&gt;</tspan>
+<tspan x="662" dy="18">+ setMinQuantity(long inventoryId, int min): void</tspan>
+<tspan x="662" dy="18">+ listWarehouses(): List&lt;WarehouseView&gt;</tspan>
+<tspan x="662" dy="18">+ createWarehouse(String code, String name): WarehouseView</tspan>
+<tspan x="662" dy="18">+ createImport(String accountName, ImportInput in): ImportView</tspan>
+<tspan x="662" dy="18">+ recentImports(): List&lt;ImportView&gt;</tspan>
+</text>
+<rect x="1230" y="160" width="460" height="162" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="1230" y="160" width="460" height="58" rx="0" fill="#eaf5ee" stroke="#64748b" stroke-width="1.4"/>
+<text x="1460.0" y="182" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="1460.0" dy="0">«interface · Spring Data JPA»</tspan>
+<tspan x="1460.0" dy="18">InvoiceRepository</tspan>
+</text>
+<text x="1242" y="238" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="1242" dy="0"> </tspan>
+</text>
+<path d="M1230,248 H1690" stroke="#cbd5e1"/>
+<text x="1242" y="268" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="1242" dy="0">+ findById(Long id): java.util.Optional&lt;Invoice&gt;</tspan>
+<tspan x="1242" dy="18">+ findPaidBetween(Instant from, Instant to): List&lt;Invoice&gt;</tspan>
+<tspan x="1242" dy="18">+ findRecent(Pageable page): List&lt;Invoice&gt;</tspan>
+</text>
+<rect x="1230" y="422" width="460" height="144" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="1230" y="422" width="460" height="58" rx="0" fill="#eaf5ee" stroke="#64748b" stroke-width="1.4"/>
+<text x="1460.0" y="444" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="1460.0" dy="0">«interface · Spring Data JPA»</tspan>
+<tspan x="1460.0" dy="18">InvoiceLineRepository</tspan>
+</text>
+<text x="1242" y="500" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="1242" dy="0"> </tspan>
+</text>
+<path d="M1230,510 H1690" stroke="#cbd5e1"/>
+<text x="1242" y="530" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="1242" dy="0">+ findByInvoiceIdOrderByIdAsc(Long invoiceId): List&lt;InvoiceLine&gt;</tspan>
+<tspan x="1242" dy="18">+ findPaidBetween(Instant from, Instant to): List&lt;InvoiceLine&gt;</tspan>
+</text>
+<rect x="1230" y="666" width="460" height="126" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="1230" y="666" width="460" height="58" rx="0" fill="#eaf5ee" stroke="#64748b" stroke-width="1.4"/>
+<text x="1460.0" y="688" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="1460.0" dy="0">«interface · Spring Data JPA»</tspan>
+<tspan x="1460.0" dy="18">PaymentRepository</tspan>
+</text>
+<text x="1242" y="744" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="1242" dy="0"> </tspan>
+</text>
+<path d="M1230,754 H1690" stroke="#cbd5e1"/>
+<text x="1242" y="774" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="1242" dy="0">+ findByInvoiceId(Long invoiceId): Optional&lt;Payment&gt;</tspan>
+</text>
+<rect x="1230" y="892" width="460" height="180" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="1230" y="892" width="460" height="58" rx="0" fill="#eaf5ee" stroke="#64748b" stroke-width="1.4"/>
+<text x="1460.0" y="914" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="1460.0" dy="0">«interface · Spring Data JPA»</tspan>
+<tspan x="1460.0" dy="18">InventoryRepository</tspan>
+</text>
+<text x="1242" y="970" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="1242" dy="0"> </tspan>
+</text>
+<path d="M1230,980 H1690" stroke="#cbd5e1"/>
+<text x="1242" y="1000" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="1242" dy="0">+ findByWarehouseIdAndSkuId(Long warehouseId, Long skuId):</tspan>
+<tspan x="1242" dy="18">Optional&lt;Inventory&gt;</tspan>
+<tspan x="1242" dy="18">+ findAllDetailed(): List&lt;Inventory&gt;</tspan>
+<tspan x="1242" dy="18">+ totalQuantity(Long skuId): long</tspan>
+</text>
+<rect x="1230" y="1172" width="460" height="162" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="1230" y="1172" width="460" height="58" rx="0" fill="#eaf5ee" stroke="#64748b" stroke-width="1.4"/>
+<text x="1460.0" y="1194" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="1460.0" dy="0">«interface · Spring Data JPA»</tspan>
+<tspan x="1460.0" dy="18">AccountRepository</tspan>
+</text>
+<text x="1242" y="1250" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="1242" dy="0"> </tspan>
+</text>
+<path d="M1230,1260 H1690" stroke="#cbd5e1"/>
+<text x="1242" y="1280" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="1242" dy="0">+ findById(Long id): Optional&lt;Account&gt;</tspan>
+<tspan x="1242" dy="18">+ findByAccountName(String accountName): Optional&lt;Account&gt;</tspan>
+<tspan x="1242" dy="18">+ findAllByOrderByIdAsc(): List&lt;Account&gt;</tspan>
+</text>
+<path d="M60,1479 H1744 L1760,1495 V1543 H60 Z M1744,1479 V1495 H1760" fill="#fff5dd" stroke="#64748b" stroke-width="1.2"/>
+<text x="72" y="1506.0" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="72" dy="0">Invoice có 0..1 Payment; PAID phải đi qua dịch vụ thanh toán. Snapshot V5 giữ tên, mã, đơn vị và giá lịch sử.</tspan>
+<tspan x="72" dy="18">Repository là interface kế thừa JpaRepository; các thao tác CRUD kế thừa không lặp lại trong từng ô.</tspan>
+</text>
+<rect x="534.0" y="346.5" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="554.0" y="361.5" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="554.0" dy="0">uses</tspan>
+</text>
+<rect x="1186.0" y="830.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="1206.0" y="845.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1206.0" dy="0">uses</tspan>
+</text>
+<rect x="1114.0" y="699.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="1134.0" y="714.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1134.0" dy="0">uses</tspan>
+</text>
+<rect x="860.0" y="626.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="880.0" y="641.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="880.0" dy="0">uses</tspan>
+</text>
+<rect x="1114.0" y="455.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="1134.0" y="470.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1134.0" dy="0">uses</tspan>
+</text>
+<rect x="1114.0" y="256.5" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="1134.0" y="271.5" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1134.0" dy="0">uses</tspan>
+</text>
+<rect x="1114.0" y="572.5" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="1134.0" y="587.5" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1134.0" dy="0">uses</tspan>
+</text>
+<rect x="606.0" y="739.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="626.0" y="754.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="626.0" dy="0">uses</tspan>
+</text>
+<rect x="1114.0" y="888.5" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="1134.0" y="903.5" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1134.0" dy="0">uses</tspan>
+</text>
+<rect x="1114.0" y="1204.5" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="1134.0" y="1219.5" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1134.0" dy="0">uses</tspan>
+</text>
+<rect x="1114.0" y="997.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="1134.0" y="1012.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1134.0" dy="0">uses</tspan>
+</text>
+</svg>

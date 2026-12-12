@@ -1,0 +1,349 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-07T00:00:00.000Z" agent="Supermarket documentation generator" version="24.7.17" type="device" compressed="false" pages="2" libraries="general;uml">
+  <diagram id="CLASS-05-ban-hang-pos" name="Biểu đồ lớp · Bán hàng tại quầy (POS)">
+    <mxGraphModel dx="1500" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1820" pageHeight="1940" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Biểu đồ lớp · Bán hàng tại quầy (POS)" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;strokeColor=none;fillColor=none;align=left;fontSize=23;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="24" width="1720" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Tên lớp, thuộc tính, phương thức và phụ thuộc lấy từ Java hiện tại. Nét đứt: uses." style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;strokeColor=none;fillColor=none;align=left;fontColor=#526478;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="68" width="1720" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogController" value="«RestController»&#10;CatalogController" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf2fb;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="70" y="160" width="460" height="432" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogController-attrs" value="− service: CatalogService" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="CatalogController">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogController-ops" value="+ categories(): List&lt;CategoryView&gt;&#10;+ searchSkus(String q): List&lt;SkuView&gt;&#10;+ byCode(String code): SkuView&#10;+ createCategory(NameRequest r): CategoryView&#10;+ updateCategory(long id, NameRequest r): CategoryView&#10;+ deleteCategory(long id): ResponseEntity&lt;Void&gt;&#10;+ products(): List&lt;ProductView&gt;&#10;+ createProduct(CatalogService.ProductInput r):&#10;ResponseEntity&lt;Void&gt;&#10;+ updateProduct(long id, CatalogService.ProductInput r):&#10;ResponseEntity&lt;Void&gt;&#10;+ addSku(long id, CatalogService.SkuInput r):&#10;ResponseEntity&lt;Void&gt;&#10;+ updateSku(long id, CatalogService.SkuInput r):&#10;ResponseEntity&lt;Void&gt;&#10;+ suppliers(): List&lt;SupplierView&gt;&#10;+ createSupplier(SupplierRequest r): SupplierView&#10;+ updateSupplier(long id, SupplierRequest r): SupplierView" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="CatalogController">
+          <mxGeometry x="0" y="88" width="460" height="344" as="geometry" />
+        </mxCell>
+        <mxCell id="PosController" value="«RestController»&#10;PosController" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf2fb;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="70" y="692" width="460" height="234" as="geometry" />
+        </mxCell>
+        <mxCell id="PosController-attrs" value="− service: PosService" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="PosController">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="PosController-ops" value="+ create(Jwt jwt, PosService.CreateInvoice r):&#10;PosService.InvoiceView&#10;+ pay(long id, PosService.PayRequest r): PosService.InvoiceView&#10;+ cancel(long id): PosService.InvoiceView&#10;+ get(long id): PosService.InvoiceView&#10;+ recent(int limit): List&lt;PosService.InvoiceView&gt;&#10;+ paymentConfig(): PosService.PaymentConfig" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="PosController">
+          <mxGeometry x="0" y="88" width="460" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="ReportController" value="«RestController»&#10;ReportController" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf2fb;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="70" y="1026" width="460" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="ReportController-attrs" value="− service: ReportService" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="ReportController">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ReportController-ops" value="+ summary(int days): ReportService.Summary&#10;+ forecast(): List&lt;ReportService.ForecastRow&gt;&#10;+ recommendations(List&lt;Long&gt; skuIds):&#10;List&lt;ReportService.TopProduct&gt;" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="ReportController">
+          <mxGeometry x="0" y="88" width="460" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogService" value="«Service»&#10;CatalogService" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf2fb;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="650" y="160" width="460" height="468" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogService-attrs" value="− categories: CategoryRepository&#10;− products: ProductRepository&#10;− skus: SkuRepository&#10;− suppliers: SupplierRepository&#10;− inventory: InventoryRepository&#10;− stock: StockService" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="CatalogService">
+          <mxGeometry x="0" y="58" width="460" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogService-ops" value="+ stockBySku(): Map&lt;Long, Long&gt;&#10;+ listCategories(): List&lt;CategoryView&gt;&#10;+ saveCategory(Long id, String name): CategoryView&#10;+ deleteCategory(long id): void&#10;+ searchSkus(String q): List&lt;SkuView&gt;&#10;+ findByCode(String code): SkuView&#10;+ allActiveSkus(): List&lt;SkuView&gt;&#10;+ listProducts(): List&lt;ProductView&gt;&#10;+ createProduct(ProductInput in): void&#10;+ updateProduct(long id, ProductInput in): void&#10;+ addSku(long productId, SkuInput in): void&#10;+ updateSku(long id, SkuInput in): void&#10;+ listSuppliers(): List&lt;SupplierView&gt;&#10;+ saveSupplier(Long id, String name, String phone, String&#10;address): SupplierView" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="CatalogService">
+          <mxGeometry x="0" y="178" width="460" height="290" as="geometry" />
+        </mxCell>
+        <mxCell id="PosService" value="«Service»&#10;PosService" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf2fb;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="650" y="728" width="460" height="432" as="geometry" />
+        </mxCell>
+        <mxCell id="PosService-attrs" value="− invoices: InvoiceRepository&#10;− lines: InvoiceLineRepository&#10;− payments: PaymentRepository&#10;− skus: SkuRepository&#10;− accounts: AccountRepository&#10;− customers: CustomerRepository&#10;− inventory: InventoryRepository&#10;− inventoryService: InventoryService&#10;− stock: StockService&#10;− bankId: String&#10;− accountNo: String&#10;− accountName: String" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="PosService">
+          <mxGeometry x="0" y="58" width="460" height="228" as="geometry" />
+        </mxCell>
+        <mxCell id="PosService-ops" value="+ createInvoice(String cashierName, CreateInvoice in):&#10;InvoiceView&#10;+ pay(long invoiceId, PayRequest in): InvoiceView&#10;+ cancel(long invoiceId): InvoiceView&#10;+ get(long id): InvoiceView&#10;+ recent(int limit): List&lt;InvoiceView&gt;&#10;+ paymentConfig(): PaymentConfig" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="PosService">
+          <mxGeometry x="0" y="286" width="460" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="ReportService" value="«Service»&#10;ReportService" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf2fb;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="650" y="1260" width="460" height="252" as="geometry" />
+        </mxCell>
+        <mxCell id="ReportService-attrs" value="− ZONE: ZoneId&#10;− invoices: InvoiceRepository&#10;− lines: InvoiceLineRepository&#10;− skus: SkuRepository&#10;− stock: StockService" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="ReportService">
+          <mxGeometry x="0" y="58" width="460" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="ReportService-ops" value="+ summary(int days): Summary&#10;+ topProducts(int days, int limit): List&lt;TopProduct&gt;&#10;+ forecast(): List&lt;ForecastRow&gt;&#10;+ boughtTogether(List&lt;Long&gt; cartSkuIds): List&lt;TopProduct&gt;" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="ReportService">
+          <mxGeometry x="0" y="160" width="460" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="SkuRepository" value="«interface · Spring Data JPA»&#10;SkuRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf5ee;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="160" width="460" height="216" as="geometry" />
+        </mxCell>
+        <mxCell id="SkuRepository-attrs" value=" " style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="SkuRepository">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="SkuRepository-ops" value="+ findById(Long id): Optional&lt;Sku&gt;&#10;+ findByCode(String code): Optional&lt;Sku&gt;&#10;+ existsByCode(String code): boolean&#10;+ findAllByOrderByIdAsc(): List&lt;Sku&gt;&#10;+ search(String q): List&lt;Sku&gt;&#10;+ findAllActive(): List&lt;Sku&gt;" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="SkuRepository">
+          <mxGeometry x="0" y="88" width="460" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="InventoryRepository" value="«interface · Spring Data JPA»&#10;InventoryRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf5ee;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="476" width="460" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="InventoryRepository-attrs" value=" " style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="InventoryRepository">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="InventoryRepository-ops" value="+ findByWarehouseIdAndSkuId(Long warehouseId, Long skuId):&#10;Optional&lt;Inventory&gt;&#10;+ findAllDetailed(): List&lt;Inventory&gt;&#10;+ totalQuantity(Long skuId): long" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="InventoryRepository">
+          <mxGeometry x="0" y="88" width="460" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="InvoiceRepository" value="«interface · Spring Data JPA»&#10;InvoiceRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf5ee;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="756" width="460" height="162" as="geometry" />
+        </mxCell>
+        <mxCell id="InvoiceRepository-attrs" value=" " style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="InvoiceRepository">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="InvoiceRepository-ops" value="+ findById(Long id): java.util.Optional&lt;Invoice&gt;&#10;+ findPaidBetween(Instant from, Instant to): List&lt;Invoice&gt;&#10;+ findRecent(Pageable page): List&lt;Invoice&gt;" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="InvoiceRepository">
+          <mxGeometry x="0" y="88" width="460" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="InvoiceLineRepository" value="«interface · Spring Data JPA»&#10;InvoiceLineRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf5ee;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="1018" width="460" height="144" as="geometry" />
+        </mxCell>
+        <mxCell id="InvoiceLineRepository-attrs" value=" " style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="InvoiceLineRepository">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="InvoiceLineRepository-ops" value="+ findByInvoiceIdOrderByIdAsc(Long invoiceId): List&lt;InvoiceLine&gt;&#10;+ findPaidBetween(Instant from, Instant to): List&lt;InvoiceLine&gt;" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="InvoiceLineRepository">
+          <mxGeometry x="0" y="88" width="460" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="CustomerRepository" value="«interface · Spring Data JPA»&#10;CustomerRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf5ee;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="1262" width="460" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="CustomerRepository-attrs" value=" " style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="CustomerRepository">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="CustomerRepository-ops" value="+ findFirstByPhone(String phone): Optional&lt;Customer&gt;" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="CustomerRepository">
+          <mxGeometry x="0" y="88" width="460" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountRepository" value="«interface · Spring Data JPA»&#10;AccountRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf5ee;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="1488" width="460" height="162" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountRepository-attrs" value=" " style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="AccountRepository">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountRepository-ops" value="+ findById(Long id): Optional&lt;Account&gt;&#10;+ findByAccountName(String accountName): Optional&lt;Account&gt;&#10;+ findAllByOrderByIdAsc(): List&lt;Account&gt;" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="AccountRepository">
+          <mxGeometry x="0" y="88" width="460" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="note-12" value="Giỏ hàng không có bảng riêng. Customer chỉ tạo/tìm khi có phone. Tạo DRAFT không giữ chỗ tồn kho.&#10;Repository là interface kế thừa JpaRepository; các thao tác CRUD kế thừa không lặp lại trong từng ô." style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;shape=note;size=16;align=left;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1795" width="1700" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-0" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="CatalogController" target="CatalogService">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="554" y="376.0" />
+              <mxPoint x="554" y="394.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-1" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="CatalogService" target="InventoryRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1134" y="394.0" />
+              <mxPoint x="1134" y="566.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="CatalogService" target="SkuRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1134" y="394.0" />
+              <mxPoint x="1134" y="268.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="PosController" target="PosService">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="554" y="809.0" />
+              <mxPoint x="554" y="944.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="PosService" target="AccountRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1134" y="944.0" />
+              <mxPoint x="1134" y="1569.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-5" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="PosService" target="CustomerRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1134" y="944.0" />
+              <mxPoint x="1134" y="1325.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-6" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="PosService" target="InventoryRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1134" y="944.0" />
+              <mxPoint x="1134" y="566.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-7" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="PosService" target="InvoiceLineRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1134" y="944.0" />
+              <mxPoint x="1134" y="1090.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-8" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="PosService" target="InvoiceRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1134" y="944.0" />
+              <mxPoint x="1134" y="837.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-9" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="PosService" target="SkuRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1134" y="944.0" />
+              <mxPoint x="1134" y="268.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-10" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="ReportController" target="ReportService">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="554" y="1116.0" />
+              <mxPoint x="554" y="1386.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-11" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="ReportService" target="InvoiceLineRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1134" y="1386.0" />
+              <mxPoint x="1134" y="1090.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-12" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="ReportService" target="InvoiceRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1134" y="1386.0" />
+              <mxPoint x="1134" y="837.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-13" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="ReportService" target="SkuRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="880.0" y="1236" />
+              <mxPoint x="1206" y="1236" />
+              <mxPoint x="1206" y="400" />
+              <mxPoint x="1460.0" y="400" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="DTO-05-ban-hang-pos" name="Biểu đồ lớp DTO · Bán hàng tại quầy (POS)">
+    <mxGraphModel dx="1500" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1820" pageHeight="1565" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Biểu đồ lớp DTO · Bán hàng tại quầy (POS)" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;strokeColor=none;fillColor=none;align=left;fontSize=23;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="24" width="1720" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="«record» là Java record lồng trong lớp sở hữu; DTO không đồng nghĩa với bảng dữ liệu." style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;strokeColor=none;fillColor=none;align=left;fontColor=#526478;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="68" width="1720" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogController.NameRequest" value="«record · CatalogController»&#10;NameRequest" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="70" y="160" width="460" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogController.NameRequest-attrs" value="+ name: String" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="CatalogController.NameRequest">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogController.SupplierRequest" value="«record · CatalogController»&#10;SupplierRequest" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="650" y="160" width="460" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogController.SupplierRequest-attrs" value="+ name: String&#10;+ phone: String&#10;+ address: String" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="CatalogController.SupplierRequest">
+          <mxGeometry x="0" y="58" width="460" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogService.SkuInput" value="«record · CatalogService»&#10;SkuInput" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="160" width="460" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogService.SkuInput-attrs" value="+ code: String&#10;+ variant: String&#10;+ unit: String&#10;+ unitPrice: BigDecimal" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="CatalogService.SkuInput">
+          <mxGeometry x="0" y="58" width="460" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogService.ProductInput" value="«record · CatalogService»&#10;ProductInput" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="70" y="317" width="460" height="182" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogService.ProductInput-attrs" value="+ name: String&#10;+ description: String&#10;+ categoryId: Long&#10;+ imageUrl: String&#10;+ active: Boolean&#10;+ skus: List&lt;SkuInput&gt;" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="CatalogService.ProductInput">
+          <mxGeometry x="0" y="58" width="460" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="PosService.CartLine" value="«record · PosService»&#10;CartLine" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="650" y="353" width="460" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="PosService.CartLine-attrs" value="+ skuId: Long&#10;+ quantity: int" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="PosService.CartLine">
+          <mxGeometry x="0" y="58" width="460" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="PosService.CreateInvoice" value="«record · PosService»&#10;CreateInvoice" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="371" width="460" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="PosService.CreateInvoice-attrs" value="+ lines: List&lt;CartLine&gt;&#10;+ customerName: String&#10;+ customerPhone: String" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="PosService.CreateInvoice">
+          <mxGeometry x="0" y="58" width="460" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="PosService.PayRequest" value="«record · PosService»&#10;PayRequest" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="650" y="528" width="460" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="PosService.PayRequest-attrs" value="+ method: Payment.Method&#10;+ received: BigDecimal&#10;+ transferRef: String" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="PosService.PayRequest">
+          <mxGeometry x="0" y="58" width="460" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="PosService.LineView" value="«record · PosService»&#10;LineView" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="70" y="564" width="460" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="PosService.LineView-attrs" value="+ skuId: Long&#10;+ code: String&#10;+ name: String&#10;+ unit: String&#10;+ quantity: int&#10;+ unitPrice: BigDecimal&#10;+ amount: BigDecimal" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="PosService.LineView">
+          <mxGeometry x="0" y="58" width="460" height="138" as="geometry" />
+        </mxCell>
+        <mxCell id="PosService.PaymentView" value="«record · PosService»&#10;PaymentView" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="564" width="460" height="164" as="geometry" />
+        </mxCell>
+        <mxCell id="PosService.PaymentView-attrs" value="+ method: Payment.Method&#10;+ amount: BigDecimal&#10;+ received: BigDecimal&#10;+ changeAmount: BigDecimal&#10;+ transferRef: String" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="PosService.PaymentView">
+          <mxGeometry x="0" y="58" width="460" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="PosService.InvoiceView" value="«record · PosService»&#10;InvoiceView" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="650" y="721" width="460" height="308" as="geometry" />
+        </mxCell>
+        <mxCell id="PosService.InvoiceView-attrs" value="+ id: Long&#10;+ code: String&#10;+ status: Invoice.Status&#10;+ createdAt: Instant&#10;+ paidAt: Instant&#10;+ cashier: String&#10;+ customerName: String&#10;+ customerPhone: String&#10;+ total: BigDecimal&#10;+ lines: List&lt;LineView&gt;&#10;+ payment: PaymentView&#10;+ transferContent: String&#10;+ qrUrl: String" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="PosService.InvoiceView">
+          <mxGeometry x="0" y="58" width="460" height="246" as="geometry" />
+        </mxCell>
+        <mxCell id="PosService.PaymentConfig" value="«record · PosService»&#10;PaymentConfig" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="793" width="460" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="PosService.PaymentConfig-attrs" value="+ qrEnabled: boolean&#10;+ bankId: String&#10;+ accountNo: String&#10;+ accountName: String" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="PosService.PaymentConfig">
+          <mxGeometry x="0" y="58" width="460" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="ReportService.DailyRevenue" value="«record · ReportService»&#10;DailyRevenue" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="70" y="829" width="460" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="ReportService.DailyRevenue-attrs" value="+ date: LocalDate&#10;+ revenue: BigDecimal&#10;+ invoices: long" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="ReportService.DailyRevenue">
+          <mxGeometry x="0" y="58" width="460" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="ReportService.TopProduct" value="«record · ReportService»&#10;TopProduct" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="1004" width="460" height="164" as="geometry" />
+        </mxCell>
+        <mxCell id="ReportService.TopProduct-attrs" value="+ skuId: Long&#10;+ code: String&#10;+ name: String&#10;+ quantity: long&#10;+ revenue: BigDecimal" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="ReportService.TopProduct">
+          <mxGeometry x="0" y="58" width="460" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="ReportService.Summary" value="«record · ReportService»&#10;Summary" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="70" y="1022" width="460" height="272" as="geometry" />
+        </mxCell>
+        <mxCell id="ReportService.Summary-attrs" value="+ todayRevenue: BigDecimal&#10;+ todayInvoices: long&#10;+ weekRevenue: BigDecimal&#10;+ weekInvoices: long&#10;+ monthRevenue: BigDecimal&#10;+ monthInvoices: long&#10;+ totalSkus: long&#10;+ lowStockCount: long&#10;+ daily: List&lt;DailyRevenue&gt;&#10;+ topProducts: List&lt;TopProduct&gt;&#10;+ lowStock: List&lt;StockService.InventoryView&gt;" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="ReportService.Summary">
+          <mxGeometry x="0" y="58" width="460" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="ReportService.ForecastRow" value="«record · ReportService»&#10;ForecastRow" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="650" y="1094" width="460" height="236" as="geometry" />
+        </mxCell>
+        <mxCell id="ReportService.ForecastRow-attrs" value="+ skuId: Long&#10;+ code: String&#10;+ name: String&#10;+ unit: String&#10;+ currentStock: int&#10;+ minQuantity: int&#10;+ weeklySales: List&lt;Integer&gt;&#10;+ forecastNext7Days: double&#10;+ suggestedImport: int" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="ReportService.ForecastRow">
+          <mxGeometry x="0" y="58" width="460" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="note-15" value="DTO sử dụng đúng tên/kiểu trường trong mã. Quan hệ tới entity được thể hiện trong sơ đồ miền/JPA; không tự coi DTO là thực thể lưu trữ." style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;shape=note;size=16;align=left;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1435" width="1700" height="64" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

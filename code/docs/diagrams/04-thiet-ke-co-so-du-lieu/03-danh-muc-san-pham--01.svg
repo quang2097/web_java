@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1750" height="1030" viewBox="0 0 1750 1030" role="img" aria-label="Thiết kế cơ sở dữ liệu · Danh mục, sản phẩm &amp; SKU">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.3"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="51" font-family="Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" fill="#22354b">
+<tspan x="50" dy="0">Thiết kế cơ sở dữ liệu · Danh mục, sản phẩm &amp; SKU</tspan>
+</text>
+<text x="50" y="87" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#526478">
+<tspan x="50" dy="0">Nguồn: Flyway V1–V5 + JPA hiện tại. Quan hệ hiển thị đúng lực lượng và tính tuỳ chọn.</tspan>
+</text>
+<path d="M 510,599.0 L 534,599.0 L 534,563.0 L 620,563.0" fill="none" stroke="#64748b" stroke-width="1.4"/>
+<path d="M 620,251.0 L 596,251.0 L 596,599.0 L 510,599.0" fill="none" stroke="#64748b" stroke-width="1.4"/>
+<path d="M 1170,269.0 L 1146,269.0 L 1146,136 L 534,136 L 534,224.0 L 510,224.0" fill="none" stroke="#64748b" stroke-width="1.4"/>
+<path d="M 1170,269.0 L 1146,269.0 L 1146,251.0 L 1060,251.0" fill="none" stroke="#64748b" stroke-width="1.4"/>
+<rect x="70" y="160" width="440" height="128" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="70" y="160" width="440" height="58" rx="0" fill="#eaf5ee" stroke="#64748b" stroke-width="1.4"/>
+<text x="290.0" y="182" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="290.0" dy="0">«table»</tspan>
+<tspan x="290.0" dy="18">warehouses</tspan>
+</text>
+<text x="82" y="238" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="82" dy="0">id : BIGINT  [PK, NN, IDENTITY]</tspan>
+<tspan x="82" dy="18">code : VARCHAR(32)  [NN, UQ]</tspan>
+<tspan x="82" dy="18">name : VARCHAR(120)  [NN]</tspan>
+</text>
+<rect x="620" y="160" width="440" height="182" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="620" y="160" width="440" height="58" rx="0" fill="#eaf5ee" stroke="#64748b" stroke-width="1.4"/>
+<text x="840.0" y="182" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="840.0" dy="0">«table»</tspan>
+<tspan x="840.0" dy="18">skus</tspan>
+</text>
+<text x="632" y="238" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="632" dy="0">id : BIGINT  [PK, NN, IDENTITY]</tspan>
+<tspan x="632" dy="18">product_id : BIGINT  [FK, NN]</tspan>
+<tspan x="632" dy="18">code : VARCHAR(64)  [NN, UQ]</tspan>
+<tspan x="632" dy="18">variant : VARCHAR(120)  [NN]</tspan>
+<tspan x="632" dy="18">unit : VARCHAR(32)  [NN]</tspan>
+<tspan x="632" dy="18">unit_price : NUMERIC(19,2)  [NN]</tspan>
+</text>
+<rect x="1170" y="160" width="440" height="218" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="1170" y="160" width="440" height="58" rx="0" fill="#eaf5ee" stroke="#64748b" stroke-width="1.4"/>
+<text x="1390.0" y="182" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="1390.0" dy="0">«table»</tspan>
+<tspan x="1390.0" dy="18">inventory</tspan>
+</text>
+<text x="1182" y="238" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="1182" dy="0">id : BIGINT  [PK, NN, IDENTITY]</tspan>
+<tspan x="1182" dy="18">warehouse_id : BIGINT  [FK, NN]</tspan>
+<tspan x="1182" dy="18">sku_id : BIGINT  [FK, NN]</tspan>
+<tspan x="1182" dy="18">quantity : INTEGER  [NN]</tspan>
+<tspan x="1182" dy="18">version : BIGINT  [NN, DEFAULT 0]</tspan>
+<tspan x="1182" dy="18">min_quantity : INTEGER  [NN, DEFAULT 10]</tspan>
+<tspan x="1182" dy="18">CONSTRAINT uq_inventory_location UNIQUE (warehouse_id,</tspan>
+<tspan x="1182" dy="18">sku_id)</tspan>
+</text>
+<rect x="70" y="508" width="440" height="182" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="70" y="508" width="440" height="58" rx="0" fill="#eaf5ee" stroke="#64748b" stroke-width="1.4"/>
+<text x="290.0" y="530" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="290.0" dy="0">«table»</tspan>
+<tspan x="290.0" dy="18">products</tspan>
+</text>
+<text x="82" y="586" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="82" dy="0">id : BIGINT  [PK, NN, IDENTITY]</tspan>
+<tspan x="82" dy="18">name : VARCHAR(160)  [NN]</tspan>
+<tspan x="82" dy="18">description : VARCHAR(1000)  [NULL]</tspan>
+<tspan x="82" dy="18">category_id : BIGINT  [FK]</tspan>
+<tspan x="82" dy="18">image_url : VARCHAR(500)  [NULL]</tspan>
+<tspan x="82" dy="18">active : BOOLEAN  [NN, DEFAULT TRUE]</tspan>
+</text>
+<rect x="620" y="508" width="440" height="110" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="620" y="508" width="440" height="58" rx="0" fill="#eaf5ee" stroke="#64748b" stroke-width="1.4"/>
+<text x="840.0" y="530" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="840.0" dy="0">«table»</tspan>
+<tspan x="840.0" dy="18">categories</tspan>
+</text>
+<text x="632" y="586" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="632" dy="0">id : BIGINT  [PK, NN, IDENTITY]</tspan>
+<tspan x="632" dy="18">name : VARCHAR(120)  [NN, UQ]</tspan>
+</text>
+<path d="M60,850 H1674 L1690,866 V929 H60 Z M1674,850 V866 H1690" fill="#fff5dd" stroke="#64748b" stroke-width="1.2"/>
+<text x="72" y="875.5" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="72" dy="0">Product có Category tuỳ chọn. Sku thuộc đúng một Product. Inventory duy nhất theo (warehouse_id, sku_id).</tspan>
+<tspan x="72" dy="18">PK: khoá chính · FK: khoá ngoại · NN: NOT NULL · UQ: UNIQUE. SQL dùng NUMERIC(19,2); API nhận tiền nguyên VNĐ.</tspan>
+<tspan x="72" dy="18">CHECK: tồn/giá/tổng &gt;=0; quantity dòng &gt;0; enum role/status/method. Cặp Inventory(kho,SKU) và InvoiceLine(hoá đơn,SKU) duy nhất.</tspan>
+</text>
+<rect x="507.45" y="547.0" width="79.1" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="547.0" y="562.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="547.0" dy="0">category_id</tspan>
+</text>
+<rect x="498.76" y="583.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="518.76" y="598.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="518.76" dy="0">0..*</tspan>
+</text>
+<rect x="591.24" y="547.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="611.24" y="562.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="611.24" dy="0">0..1</tspan>
+</text>
+<rect x="559.5" y="440.0" width="73.0" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="596.0" y="455.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="596.0" dy="0">product_id</tspan>
+</text>
+<rect x="576.0" y="238.48" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="596.0" y="253.48" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="596.0" dy="0">0..*</tspan>
+</text>
+<rect x="517.48" y="583.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="537.48" y="598.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="537.48" dy="0">1</tspan>
+</text>
+<rect x="819.9" y="120.0" width="85.19999999999999" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="862.5" y="135.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="862.5" dy="0">warehouse_id</tspan>
+</text>
+<rect x="1126.0" y="224.14" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="1146.0" y="239.14" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1146.0" dy="0">0..*</tspan>
+</text>
+<rect x="514.0" y="179.14" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="534.0" y="194.14" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="534.0" dy="0">1</tspan>
+</text>
+<rect x="1099.7" y="235.0" width="48.599999999999994" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="1124.0" y="250.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1124.0" dy="0">sku_id</tspan>
+</text>
+<rect x="1142.32" y="253.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="1162.32" y="268.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1162.32" dy="0">0..*</tspan>
+</text>
+<rect x="1047.68" y="235.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="1067.68" y="250.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1067.68" dy="0">1</tspan>
+</text>
+</svg>

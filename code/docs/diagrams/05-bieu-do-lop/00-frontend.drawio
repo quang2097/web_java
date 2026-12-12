@@ -1,0 +1,162 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-07T00:00:00.000Z" agent="Supermarket documentation generator" version="24.7.17" type="device" compressed="false" pages="1" libraries="general;uml">
+  <diagram id="CLASS-frontend" name="Biểu đồ lớp / thành phần · Frontend Vue">
+    <mxGraphModel dx="1500" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1740" pageHeight="1460" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Biểu đồ lớp / thành phần · Frontend Vue" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;strokeColor=none;fillColor=none;align=left;fontSize=23;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="24" width="1640" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Các ô «Vue component», «Pinia store», «module JS» thể hiện loại thật; không gọi chúng là Java class." style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;strokeColor=none;fillColor=none;align=left;fontColor=#526478;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="68" width="1640" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="App.vue" value="«Vue component»&#10;App.vue" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf2fb;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="60" y="160" width="450" height="162" as="geometry" />
+        </mxCell>
+        <mxCell id="App.vue-attrs" value="accountName, password, showForgot, busy" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="App.vue">
+          <mxGeometry x="0" y="58" width="450" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="App.vue-ops" value="login()&#10;submitForgotRequest()&#10;logout()" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="App.vue">
+          <mxGeometry x="0" y="88" width="450" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="router/index.js" value="«module JS»&#10;router/index.js" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf2fb;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="620" y="160" width="450" height="144" as="geometry" />
+        </mxCell>
+        <mxCell id="router/index.js-attrs" value="routes: 6 màn hình&#10;roles: metadata mỗi route" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="router/index.js">
+          <mxGeometry x="0" y="58" width="450" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="router/index.js-ops" value="beforeEach(to)" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="router/index.js">
+          <mxGeometry x="0" y="106" width="450" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="stores/auth.js" value="«Pinia store»&#10;stores/auth.js" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf2fb;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="160" width="450" height="162" as="geometry" />
+        </mxCell>
+        <mxCell id="stores/auth.js-attrs" value="user, accessToken, authMessage, expiryTimer" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="stores/auth.js">
+          <mxGeometry x="0" y="58" width="450" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="stores/auth.js-ops" value="setSession(data)&#10;clearSession(message)&#10;isAuthenticated, role, isManagerOrAdmin" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="stores/auth.js">
+          <mxGeometry x="0" y="88" width="450" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="api/http.js" value="«module JS»&#10;api/http.js" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf2fb;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="60" y="422" width="450" height="162" as="geometry" />
+        </mxCell>
+        <mxCell id="api/http.js-attrs" value=" " style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="api/http.js">
+          <mxGeometry x="0" y="58" width="450" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="api/http.js-ops" value="apiFetch(path, options)&#10;formatVnd(value)&#10;formatDateTime(iso)" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="api/http.js">
+          <mxGeometry x="0" y="88" width="450" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="PosView.vue" value="«Vue component»&#10;PosView.vue" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf2fb;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="620" y="404" width="450" height="198" as="geometry" />
+        </mxCell>
+        <mxCell id="PosView.vue-attrs" value="cart, activeInvoice, completedInvoice, aiMatches" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="PosView.vue">
+          <mxGeometry x="0" y="58" width="450" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="PosView.vue-ops" value="scanBarcode()&#10;runSearch()&#10;addSkuToCart()&#10;startCheckout()&#10;recognizeByAi()" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="PosView.vue">
+          <mxGeometry x="0" y="88" width="450" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="InvoicePayment.vue" value="«Vue component»&#10;InvoicePayment.vue" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf2fb;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="422" width="450" height="162" as="geometry" />
+        </mxCell>
+        <mxCell id="InvoicePayment.vue-attrs" value="invoice: prop&#10;method, received, busy, transferConfirmed" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="InvoicePayment.vue">
+          <mxGeometry x="0" y="58" width="450" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="InvoicePayment.vue-ops" value="submit(action)&#10;emit paid / cancelled" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="InvoicePayment.vue">
+          <mxGeometry x="0" y="106" width="450" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="InvoicesView.vue" value="«Vue component»&#10;InvoicesView.vue" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf2fb;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="60" y="684" width="450" height="162" as="geometry" />
+        </mxCell>
+        <mxCell id="InvoicesView.vue-attrs" value="invoices, selected, loading" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="InvoicesView.vue">
+          <mxGeometry x="0" y="58" width="450" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="InvoicesView.vue-ops" value="load()&#10;onInvoiceUpdated(invoice)&#10;printReceipt()" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="InvoicesView.vue">
+          <mxGeometry x="0" y="88" width="450" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogView.vue" value="«Vue component»&#10;CatalogView.vue" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf2fb;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="620" y="702" width="450" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogView.vue-attrs" value="products, categories, form, editProduct" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="CatalogView.vue">
+          <mxGeometry x="0" y="58" width="450" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="CatalogView.vue-ops" value="createProduct()&#10;saveProduct()&#10;saveSku()&#10;mutate()" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="CatalogView.vue">
+          <mxGeometry x="0" y="88" width="450" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="StockView.vue" value="«Vue component»&#10;StockView.vue" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf2fb;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="684" width="450" height="198" as="geometry" />
+        </mxCell>
+        <mxCell id="StockView.vue-attrs" value="inventory, forecast, importForm, suppliers" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="StockView.vue">
+          <mxGeometry x="0" y="58" width="450" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="StockView.vue-ops" value="loadAll()&#10;submitImport()&#10;saveThreshold()&#10;createWarehouse()&#10;createSupplier()" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="StockView.vue">
+          <mxGeometry x="0" y="88" width="450" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="ReportsView.vue" value="«Vue component»&#10;ReportsView.vue" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf2fb;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="60" y="946" width="450" height="162" as="geometry" />
+        </mxCell>
+        <mxCell id="ReportsView.vue-attrs" value="summary, chartInstance, messages" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="ReportsView.vue">
+          <mxGeometry x="0" y="58" width="450" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ReportsView.vue-ops" value="loadSummary()&#10;renderChart()&#10;askAi()" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="ReportsView.vue">
+          <mxGeometry x="0" y="88" width="450" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountsView.vue" value="«Vue component»&#10;AccountsView.vue" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf2fb;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="620" y="982" width="450" height="198" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountsView.vue-attrs" value="pwdForm, accForm, accounts, requests" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="AccountsView.vue">
+          <mxGeometry x="0" y="58" width="450" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountsView.vue-ops" value="submitChangePassword()&#10;createAccount()&#10;toggleEnabled()&#10;approveRequest()&#10;rejectRequest()" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="AccountsView.vue">
+          <mxGeometry x="0" y="88" width="450" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="note-11" value="Các view gọi apiFetch; các view quản lý kiểm tra role qua router/backend. Chart.js được tạo/huỷ trong ReportsView. Không lưu JWT hoặc giỏ hàng trong localStorage." style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;shape=note;size=16;align=left;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1325" width="1620" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-0" value="RouterView" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="App.vue" target="router/index.js">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="534" y="241.0" />
+              <mxPoint x="534" y="232.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-1" value="session" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="App.vue" target="stores/auth.js">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="534" y="241.0" />
+              <mxPoint x="534" y="328" />
+              <mxPoint x="1156" y="328" />
+              <mxPoint x="1156" y="241.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2" value="JWT / 401" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="api/http.js" target="stores/auth.js">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="534" y="503.0" />
+              <mxPoint x="534" y="328" />
+              <mxPoint x="1156" y="328" />
+              <mxPoint x="1156" y="241.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" value="DRAFT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="PosView.vue" target="InvoicePayment.vue">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4" value="mở lại DRAFT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="InvoicesView.vue" target="InvoicePayment.vue">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="534" y="765.0" />
+              <mxPoint x="534" y="626" />
+              <mxPoint x="1156" y="626" />
+              <mxPoint x="1156" y="503.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

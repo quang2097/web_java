@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1760" viewBox="0 0 1500 1760" role="img" aria-label="Biểu đồ hoạt động chi tiết · Thanh toán tiền mặt">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.3"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="51" font-family="Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" fill="#22354b">
+<tspan x="50" dy="0">Biểu đồ hoạt động chi tiết · Thanh toán tiền mặt</tspan>
+</text>
+<text x="50" y="87" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#526478">
+<tspan x="50" dy="0">PAY-01  |  POST /api/pos/invoices/{id}/pay — CASH</tspan>
+</text>
+<rect x="40" y="130" width="330" height="1450" rx="0" fill="white" stroke="#cbd5e1" stroke-width="1.4"/>
+<rect x="40" y="130" width="330" height="38" rx="0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="205.0" y="154" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="205.0" dy="0">Người dùng / Vue / launcher</tspan>
+</text>
+<rect x="370" y="130" width="330" height="1450" rx="0" fill="white" stroke="#cbd5e1" stroke-width="1.4"/>
+<rect x="370" y="130" width="330" height="38" rx="0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="535.0" y="154" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="535.0" dy="0">Ứng dụng Spring Boot</tspan>
+</text>
+<rect x="700" y="130" width="330" height="1450" rx="0" fill="white" stroke="#cbd5e1" stroke-width="1.4"/>
+<rect x="700" y="130" width="330" height="38" rx="0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="865.0" y="154" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="865.0" dy="0">PostgreSQL / tích hợp ngoài</tspan>
+</text>
+<path d="M 202.0,214 L 202.0,237.0 L 205.0,237.0 L 205.0,260" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 205.0,336 L 205.0,378.0 L 865.0,378.0 L 865.0,420" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 865.0,496 L 865.0,538.0 L 535.0,538.0 L 535.0,580" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 645.0,636.0 L 862.5,636.0 L 862.5,616.0 L 1080,616.0" fill="none" stroke="#ae5757" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 1420,616.0 L 1427.5,616.0 L 1427.5,627.0 L 1435,627.0" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 535.0,692 L 535.0,740" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 645.0,796.0 L 862.5,796.0 L 862.5,776.0 L 1080,776.0" fill="none" stroke="#ae5757" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 1420,776.0 L 1427.5,776.0 L 1427.5,787.0 L 1435,787.0" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 535.0,852 L 535.0,876.0 L 865.0,876.0 L 865.0,900" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 865.0,976 L 865.0,1018.0 L 535.0,1018.0 L 535.0,1060" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 645.0,1116.0 L 862.5,1116.0 L 862.5,1096.0 L 1080,1096.0" fill="none" stroke="#ae5757" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 1420,1096.0 L 1427.5,1096.0 L 1427.5,1107.0 L 1435,1107.0" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 535.0,1172 L 535.0,1196.0 L 865.0,1196.0 L 865.0,1220" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 865.0,1296 L 865.0,1338.0 L 205.0,1338.0 L 205.0,1380" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 205.0,1456 L 205.0,1508.0 L 204.0,1508.0 L 204.0,1560" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<circle cx="202.0" cy="202.0" r="12.0" fill="#22354b"/>
+<rect x="66.0" y="260" width="278" height="76" rx="12" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="205.0" y="293.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="205.0" dy="0">Nhập tiền khách đưa; xem tiền</tspan>
+<tspan x="205.0" dy="18">thừa; xác nhận đã thu</tspan>
+</text>
+<rect x="726.0" y="420" width="278" height="76" rx="12" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="865.0" y="453.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="865.0" dy="0">Đọc Invoice và Payment nếu đã</tspan>
+<tspan x="865.0" dy="18">thanh toán</tspan>
+</text>
+<polygon points="535.0,580 645.0,636.0 535.0,692 425.0,636.0" fill="#fff5dd" stroke="#64748b" stroke-width="1.4"/>
+<text x="535.0" y="631.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="535.0" dy="0">Hoá đơn đang</tspan>
+<tspan x="535.0" dy="18">DRAFT?</tspan>
+</text>
+<rect x="1080" y="578" width="340" height="76" rx="12" fill="#fceced" stroke="#64748b" stroke-width="1.4"/>
+<text x="1250.0" y="611.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1250.0" dy="0">PAID cùng method/received: trả kết quả cũ;</tspan>
+<tspan x="1250.0" dy="18">khác thông tin hoặc CANCELLED: 409</tspan>
+</text>
+<circle cx="1447.0" cy="627.0" r="12.0" fill="#22354b"/>
+<circle cx="1447.0" cy="627.0" r="7.0" fill="none" stroke="white" stroke-width="2"/>
+<polygon points="535.0,740 645.0,796.0 535.0,852 425.0,796.0" fill="#fff5dd" stroke="#64748b" stroke-width="1.4"/>
+<text x="535.0" y="782.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="535.0" dy="0">received là số</tspan>
+<tspan x="535.0" dy="18">nguyên &gt;= tổng</tspan>
+<tspan x="535.0" dy="18">hoá đơn?</tspan>
+</text>
+<rect x="1080" y="738" width="340" height="76" rx="12" fill="#fceced" stroke="#64748b" stroke-width="1.4"/>
+<text x="1250.0" y="771.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1250.0" dy="0">HTTP 400; chưa đủ tiền / dữ liệu không hợp</tspan>
+<tspan x="1250.0" dy="18">lệ</tspan>
+</text>
+<circle cx="1447.0" cy="787.0" r="12.0" fill="#22354b"/>
+<circle cx="1447.0" cy="787.0" r="7.0" fill="none" stroke="white" stroke-width="2"/>
+<rect x="726.0" y="900" width="278" height="76" rx="12" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="865.0" y="933.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="865.0" dy="0">Lặp từng InvoiceLine: kiểm tra</tspan>
+<tspan x="865.0" dy="18">active và trừ tồn kho chính</tspan>
+</text>
+<polygon points="535.0,1060 645.0,1116.0 535.0,1172 425.0,1116.0" fill="#fff5dd" stroke="#64748b" stroke-width="1.4"/>
+<text x="535.0" y="1111.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="535.0" dy="0">Đủ hàng và không</tspan>
+<tspan x="535.0" dy="18">xung đột version?</tspan>
+</text>
+<rect x="1080" y="1058" width="340" height="76" rx="12" fill="#fceced" stroke="#64748b" stroke-width="1.4"/>
+<text x="1250.0" y="1091.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1250.0" dy="0">HTTP 409; rollback mọi dòng kho và thanh</tspan>
+<tspan x="1250.0" dy="18">toán</tspan>
+</text>
+<circle cx="1447.0" cy="1107.0" r="12.0" fill="#22354b"/>
+<circle cx="1447.0" cy="1107.0" r="7.0" fill="none" stroke="white" stroke-width="2"/>
+<rect x="726.0" y="1220" width="278" height="76" rx="12" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="865.0" y="1253.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="865.0" dy="0">Lưu Payment CASH, tiền nhận/thừa;</tspan>
+<tspan x="865.0" dy="18">Invoice=PAID, paidAt; commit</tspan>
+</text>
+<rect x="66.0" y="1380" width="278" height="76" rx="12" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="205.0" y="1413.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="205.0" dy="0">Xoá giỏ; hiển thị phiếu thanh toán</tspan>
+<tspan x="205.0" dy="18">và nút in</tspan>
+</text>
+<circle cx="204.0" cy="1574.0" r="14.0" fill="#22354b"/>
+<circle cx="204.0" cy="1574.0" r="9.0" fill="none" stroke="white" stroke-width="2"/>
+<path d="M60,1620 H1424 L1440,1636 V1684 H60 Z M1424,1620 V1636 H1440" fill="#fff5dd" stroke="#64748b" stroke-width="1.2"/>
+<text x="72" y="1647.0" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="72" dy="0">Một giao dịch bao phủ toàn bộ kho + payment + invoice. Không trừ kho lần hai khi retry giống nhau.</tspan>
+<tspan x="72" dy="18">Ký hiệu: chấm đặc = bắt đầu; vòng kép = kết thúc; hình thoi = điều kiện; mũi tên = luồng điều khiển. Nhánh “khác” có thể là kết quả hợp lệ thay thế.</tspan>
+</text>
+<rect x="819.9" y="610.0" width="85.19999999999999" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="862.5" y="625.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="862.5" dy="0">Không / khác</tspan>
+</text>
+<rect x="495.45" y="700.0" width="79.1" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="535.0" y="715.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="535.0" dy="0">Có / hợp lệ</tspan>
+</text>
+<rect x="819.9" y="770.0" width="85.19999999999999" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="862.5" y="785.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="862.5" dy="0">Không / khác</tspan>
+</text>
+<rect x="660.45" y="860.0" width="79.1" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="700.0" y="875.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="700.0" dy="0">Có / hợp lệ</tspan>
+</text>
+<rect x="819.9" y="1090.0" width="85.19999999999999" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="862.5" y="1105.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="862.5" dy="0">Không / khác</tspan>
+</text>
+<rect x="660.45" y="1180.0" width="79.1" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="700.0" y="1195.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="700.0" dy="0">Có / hợp lệ</tspan>
+</text>
+</svg>

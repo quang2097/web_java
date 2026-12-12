@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="928" viewBox="0 0 1000 928" role="img" aria-label="Biểu đồ miền · Tài khoản &amp; mật khẩu">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.3"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="51" font-family="Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" fill="#22354b">
+<tspan x="50" dy="0">Biểu đồ miền · Tài khoản &amp; mật khẩu</tspan>
+</text>
+<text x="50" y="87" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#526478">
+<tspan x="50" dy="0">Nguồn: Flyway V1–V5 + JPA hiện tại. Quan hệ hiển thị đúng lực lượng và tính tuỳ chọn.</tspan>
+</text>
+<path d="M 520,239.0 L 496,239.0 L 496,221.0 L 410,221.0" fill="none" stroke="#64748b" stroke-width="1.4"/>
+<path d="M 410,518.0 L 434,518.0 L 434,239.0 L 520,239.0" fill="none" stroke="#64748b" stroke-width="1.4"/>
+<path d="M 410,518.0 L 434,518.0 L 434,239.0 L 520,239.0" fill="none" stroke="#64748b" stroke-width="1.4"/>
+<rect x="70" y="160" width="340" height="122" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="70" y="160" width="340" height="70" rx="0" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="240.0" y="182" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="240.0" dy="0">«khái niệm miền»</tspan>
+<tspan x="240.0" dy="18">Nhân viên</tspan>
+<tspan x="240.0" dy="18">(Employee)</tspan>
+</text>
+<text x="82" y="250" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="82" dy="0">mã nhân viên</tspan>
+<tspan x="82" dy="18">họ và tên</tspan>
+</text>
+<rect x="520" y="160" width="340" height="158" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="520" y="160" width="340" height="70" rx="0" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="690.0" y="182" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="690.0" dy="0">«khái niệm miền»</tspan>
+<tspan x="690.0" dy="18">Tài khoản</tspan>
+<tspan x="690.0" dy="18">(Account)</tspan>
+</text>
+<text x="532" y="250" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="532" dy="0">tên đăng nhập</tspan>
+<tspan x="532" dy="18">mật khẩu đã băm</tspan>
+<tspan x="532" dy="18">vai trò</tspan>
+<tspan x="532" dy="18">trạng thái hoạt động</tspan>
+</text>
+<rect x="70" y="448" width="340" height="140" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="70" y="448" width="340" height="70" rx="0" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="240.0" y="470" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="240.0" dy="0">«khái niệm miền»</tspan>
+<tspan x="240.0" dy="18">Yêu cầu cấp lại mật khẩu</tspan>
+<tspan x="240.0" dy="18">(PasswordRequest)</tspan>
+</text>
+<text x="82" y="538" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="82" dy="0">thông tin nhân viên xác minh</tspan>
+<tspan x="82" dy="18">PENDING | APPROVED | REJECTED</tspan>
+<tspan x="82" dy="18">lý do, thời điểm tạo / xử lý</tspan>
+</text>
+<path d="M60,748 H924 L940,764 V845 H60 Z M924,748 V764 H940" fill="#fff5dd" stroke="#64748b" stroke-width="1.2"/>
+<text x="72" y="773.5" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="72" dy="0">PasswordRequest.account là tài khoản cần đặt lại; handledBy là tài khoản duyệt/từ chối, có thể trống khi PENDING.</tspan>
+<tspan x="72" dy="18">Lực lượng ở đầu nối: 1 = bắt buộc một; 0..1 = tuỳ chọn một; 0..* = không hoặc nhiều. Association không suy diễn kế</tspan>
+<tspan x="72" dy="18">thừa/composition ngoài code.</tspan>
+<tspan x="72" dy="18">Vai trò là giá trị enum của Account, không phải ba lớp con. Báo cáo, dự báo, giỏ và AI không tạo bảng riêng.</tspan>
+</text>
+<rect x="440.55" y="205.0" width="66.9" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="474.0" y="220.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="474.0" dy="0">nhân viên</tspan>
+</text>
+<rect x="492.32000000000005" y="223.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="512.32" y="238.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="512.32" dy="0">0..1</tspan>
+</text>
+<rect x="397.68" y="205.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="417.68" y="220.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="417.68" dy="0">1</tspan>
+</text>
+<rect x="394.45" y="331.5" width="79.1" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="434.0" y="346.5" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="434.0" dy="0">yêu cầu cho</tspan>
+</text>
+<rect x="413.34" y="502.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="433.34" y="517.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="433.34" dy="0">0..*</tspan>
+</text>
+<rect x="476.65999999999997" y="223.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="496.65999999999997" y="238.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="496.65999999999997" dy="0">1</tspan>
+</text>
+<rect x="412.75" y="331.5" width="42.5" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="434.0" y="346.5" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="434.0" dy="0">xử lý</tspan>
+</text>
+<rect x="413.34" y="502.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="433.34" y="517.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="433.34" dy="0">0..*</tspan>
+</text>
+<rect x="476.65999999999997" y="223.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="496.65999999999997" y="238.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="496.65999999999997" dy="0">0..1</tspan>
+</text>
+</svg>

@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1920" viewBox="0 0 1500 1920" role="img" aria-label="Biểu đồ hoạt động chi tiết · Nhận diện sản phẩm bằng ảnh">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.3"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="51" font-family="Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" fill="#22354b">
+<tspan x="50" dy="0">Biểu đồ hoạt động chi tiết · Nhận diện sản phẩm bằng ảnh</tspan>
+</text>
+<text x="50" y="87" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#526478">
+<tspan x="50" dy="0">AI-01  |  GET /api/pos/ai/status; POST /api/pos/ai/recognize-product</tspan>
+</text>
+<rect x="40" y="130" width="330" height="1610" rx="0" fill="white" stroke="#cbd5e1" stroke-width="1.4"/>
+<rect x="40" y="130" width="330" height="38" rx="0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="205.0" y="154" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="205.0" dy="0">Người dùng / Vue / launcher</tspan>
+</text>
+<rect x="370" y="130" width="330" height="1610" rx="0" fill="white" stroke="#cbd5e1" stroke-width="1.4"/>
+<rect x="370" y="130" width="330" height="38" rx="0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="535.0" y="154" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="535.0" dy="0">Ứng dụng Spring Boot</tspan>
+</text>
+<rect x="700" y="130" width="330" height="1610" rx="0" fill="white" stroke="#cbd5e1" stroke-width="1.4"/>
+<rect x="700" y="130" width="330" height="38" rx="0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="865.0" y="154" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="865.0" dy="0">PostgreSQL / tích hợp ngoài</tspan>
+</text>
+<path d="M 202.0,214 L 202.0,237.0 L 205.0,237.0 L 205.0,260" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 205.0,336 L 205.0,378.0 L 535.0,378.0 L 535.0,420" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 645.0,476.0 L 862.5,476.0 L 862.5,456.0 L 1080,456.0" fill="none" stroke="#ae5757" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 1420,456.0 L 1427.5,456.0 L 1427.5,467.0 L 1435,467.0" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 535.0,532 L 535.0,556.0 L 865.0,556.0 L 865.0,580" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 865.0,656 L 865.0,698.0 L 535.0,698.0 L 535.0,740" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 645.0,796.0 L 862.5,796.0 L 862.5,776.0 L 1080,776.0" fill="none" stroke="#ae5757" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 1420,776.0 L 1427.5,776.0 L 1427.5,787.0 L 1435,787.0" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 535.0,852 L 535.0,900" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 535.0,976 L 535.0,1018.0 L 865.0,1018.0 L 865.0,1060" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 865.0,1136 L 865.0,1178.0 L 535.0,1178.0 L 535.0,1220" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 645.0,1276.0 L 862.5,1276.0 L 862.5,1256.0 L 1080,1256.0" fill="none" stroke="#ae5757" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 1420,1256.0 L 1427.5,1256.0 L 1427.5,1267.0 L 1435,1267.0" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 535.0,1332 L 535.0,1380" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 535.0,1456 L 535.0,1498.0 L 205.0,1498.0 L 205.0,1540" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 205.0,1616 L 205.0,1668.0 L 204.0,1668.0 L 204.0,1720" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<circle cx="202.0" cy="202.0" r="12.0" fill="#22354b"/>
+<rect x="66.0" y="260" width="278" height="76" rx="12" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="205.0" y="293.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="205.0" dy="0">Đọc trạng thái AI; chọn ảnh</tspan>
+<tspan x="205.0" dy="18">JPEG/PNG/WEBP &lt;=5MB</tspan>
+</text>
+<polygon points="535.0,420 645.0,476.0 535.0,532 425.0,476.0" fill="#fff5dd" stroke="#64748b" stroke-width="1.4"/>
+<text x="535.0" y="462.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="535.0" dy="0">Có API key và ảnh</tspan>
+<tspan x="535.0" dy="18">đúng loại/kích</tspan>
+<tspan x="535.0" dy="18">thước?</tspan>
+</text>
+<rect x="1080" y="418" width="340" height="76" rx="12" fill="#fceced" stroke="#64748b" stroke-width="1.4"/>
+<text x="1250.0" y="451.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1250.0" dy="0">UI tắt khi chưa cấu hình; API 400/413/503</tspan>
+<tspan x="1250.0" dy="18">khi không dùng được</tspan>
+</text>
+<circle cx="1447.0" cy="467.0" r="12.0" fill="#22354b"/>
+<circle cx="1447.0" cy="467.0" r="7.0" fill="none" stroke="white" stroke-width="2"/>
+<rect x="726.0" y="580" width="278" height="76" rx="12" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="865.0" y="613.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="865.0" dy="0">Đọc danh mục SKU active kèm tồn</tspan>
+<tspan x="865.0" dy="18">kho bán hàng</tspan>
+</text>
+<polygon points="535.0,740 645.0,796.0 535.0,852 425.0,796.0" fill="#fff5dd" stroke="#64748b" stroke-width="1.4"/>
+<text x="535.0" y="800.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="535.0" dy="0">Danh mục có SKU?</tspan>
+</text>
+<rect x="1080" y="738" width="340" height="76" rx="12" fill="#fceced" stroke="#64748b" stroke-width="1.4"/>
+<text x="1250.0" y="771.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1250.0" dy="0">Trả matches rỗng và thông báo chưa có sản</tspan>
+<tspan x="1250.0" dy="18">phẩm</tspan>
+</text>
+<circle cx="1447.0" cy="787.0" r="12.0" fill="#22354b"/>
+<circle cx="1447.0" cy="787.0" r="7.0" fill="none" stroke="white" stroke-width="2"/>
+<rect x="396.0" y="900" width="278" height="76" rx="12" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="535.0" y="942.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="535.0" dy="0">Tạo prompt danh mục và Base64 ảnh</tspan>
+</text>
+<rect x="726.0" y="1060" width="278" height="76" rx="12" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="865.0" y="1093.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="865.0" dy="0">Gemini generateContent với</tspan>
+<tspan x="865.0" dy="18">inline_data; timeout 25 giây</tspan>
+</text>
+<polygon points="535.0,1220 645.0,1276.0 535.0,1332 425.0,1276.0" fill="#fff5dd" stroke="#64748b" stroke-width="1.4"/>
+<text x="535.0" y="1271.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="535.0" dy="0">Có phản hồi văn</tspan>
+<tspan x="535.0" dy="18">bản hợp lệ?</tspan>
+</text>
+<rect x="1080" y="1218" width="340" height="76" rx="12" fill="#fceced" stroke="#64748b" stroke-width="1.4"/>
+<text x="1250.0" y="1251.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1250.0" dy="0">HTTP 502; báo thử lại, không tự chọn sản</tspan>
+<tspan x="1250.0" dy="18">phẩm</tspan>
+</text>
+<circle cx="1447.0" cy="1267.0" r="12.0" fill="#22354b"/>
+<circle cx="1447.0" cy="1267.0" r="7.0" fill="none" stroke="white" stroke-width="2"/>
+<rect x="396.0" y="1380" width="278" height="76" rx="12" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="535.0" y="1413.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="535.0" dy="0">Đọc mã CODE dòng đầu; đối chiếu</tspan>
+<tspan x="535.0" dy="18">danh mục; tối đa 3 SKU duy nhất</tspan>
+</text>
+<rect x="66.0" y="1540" width="278" height="76" rx="12" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="205.0" y="1573.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="205.0" dy="0">Hiển thị ứng viên và giải thích;</tspan>
+<tspan x="205.0" dy="18">thu ngân chọn SKU để thêm giỏ</tspan>
+</text>
+<circle cx="204.0" cy="1734.0" r="14.0" fill="#22354b"/>
+<circle cx="204.0" cy="1734.0" r="9.0" fill="none" stroke="white" stroke-width="2"/>
+<path d="M60,1780 H1424 L1440,1796 V1844 H60 Z M1424,1780 V1796 H1440" fill="#fff5dd" stroke="#64748b" stroke-width="1.2"/>
+<text x="72" y="1807.0" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="72" dy="0">Chỉ đối chiếu SKU đang có; không tự tạo sản phẩm mới. Không lưu ảnh hoặc kết quả vào CSDL.</tspan>
+<tspan x="72" dy="18">Ký hiệu: chấm đặc = bắt đầu; vòng kép = kết thúc; hình thoi = điều kiện; mũi tên = luồng điều khiển. Nhánh “khác” có thể là kết quả hợp lệ thay thế.</tspan>
+</text>
+<rect x="819.9" y="450.0" width="85.19999999999999" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="862.5" y="465.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="862.5" dy="0">Không / khác</tspan>
+</text>
+<rect x="660.45" y="540.0" width="79.1" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="700.0" y="555.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="700.0" dy="0">Có / hợp lệ</tspan>
+</text>
+<rect x="819.9" y="770.0" width="85.19999999999999" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="862.5" y="785.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="862.5" dy="0">Không / khác</tspan>
+</text>
+<rect x="495.45" y="860.0" width="79.1" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="535.0" y="875.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="535.0" dy="0">Có / hợp lệ</tspan>
+</text>
+<rect x="819.9" y="1250.0" width="85.19999999999999" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="862.5" y="1265.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="862.5" dy="0">Không / khác</tspan>
+</text>
+<rect x="495.45" y="1340.0" width="79.1" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="535.0" y="1355.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="535.0" dy="0">Có / hợp lệ</tspan>
+</text>
+</svg>

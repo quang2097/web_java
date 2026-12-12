@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1820" height="541" viewBox="0 0 1820 541" role="img" aria-label="Biểu đồ lớp DTO · Xác thực &amp; phiên đăng nhập">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.3"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="51" font-family="Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" fill="#22354b">
+<tspan x="50" dy="0">Biểu đồ lớp DTO · Xác thực &amp; phiên đăng nhập</tspan>
+</text>
+<text x="50" y="87" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#526478">
+<tspan x="50" dy="0">«record» là Java record lồng trong lớp sở hữu; DTO không đồng nghĩa với bảng dữ liệu.</tspan>
+</text>
+<rect x="70" y="160" width="460" height="110" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="70" y="160" width="460" height="58" rx="0" fill="#fff5dd" stroke="#64748b" stroke-width="1.4"/>
+<text x="300.0" y="182" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="300.0" dy="0">«record · AuthController»</tspan>
+<tspan x="300.0" dy="18">LoginRequest</tspan>
+</text>
+<text x="82" y="238" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="82" dy="0">+ accountName: String</tspan>
+<tspan x="82" dy="18">+ password: String</tspan>
+</text>
+<rect x="650" y="160" width="460" height="128" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="650" y="160" width="460" height="58" rx="0" fill="#fff5dd" stroke="#64748b" stroke-width="1.4"/>
+<text x="880.0" y="182" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="880.0" dy="0">«record · AuthService»</tspan>
+<tspan x="880.0" dy="18">UserResponse</tspan>
+</text>
+<text x="662" y="238" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="662" dy="0">+ accountName: String</tspan>
+<tspan x="662" dy="18">+ fullName: String</tspan>
+<tspan x="662" dy="18">+ roles: List&lt;String&gt;</tspan>
+</text>
+<rect x="1230" y="160" width="460" height="146" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="1230" y="160" width="460" height="58" rx="0" fill="#fff5dd" stroke="#64748b" stroke-width="1.4"/>
+<text x="1460.0" y="182" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="1460.0" dy="0">«record · AuthService»</tspan>
+<tspan x="1460.0" dy="18">LoginResponse</tspan>
+</text>
+<text x="1242" y="238" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="1242" dy="0">+ accessToken: String</tspan>
+<tspan x="1242" dy="18">+ tokenType: String</tspan>
+<tspan x="1242" dy="18">+ expiresIn: long</tspan>
+<tspan x="1242" dy="18">+ user: UserResponse</tspan>
+</text>
+<path d="M60,411 H1744 L1760,427 V475 H60 Z M1744,411 V427 H1760" fill="#fff5dd" stroke="#64748b" stroke-width="1.2"/>
+<text x="72" y="447.0" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="72" dy="0">DTO sử dụng đúng tên/kiểu trường trong mã. Quan hệ tới entity được thể hiện trong sơ đồ miền/JPA; không tự coi DTO là thực thể lưu trữ.</tspan>
+</text>
+</svg>

@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1820" height="1053" viewBox="0 0 1820 1053" role="img" aria-label="Biểu đồ lớp DTO · Danh mục, sản phẩm &amp; SKU">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.3"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="51" font-family="Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" fill="#22354b">
+<tspan x="50" dy="0">Biểu đồ lớp DTO · Danh mục, sản phẩm &amp; SKU</tspan>
+</text>
+<text x="50" y="87" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#526478">
+<tspan x="50" dy="0">«record» là Java record lồng trong lớp sở hữu; DTO không đồng nghĩa với bảng dữ liệu.</tspan>
+</text>
+<rect x="70" y="160" width="460" height="92" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="70" y="160" width="460" height="58" rx="0" fill="#fff5dd" stroke="#64748b" stroke-width="1.4"/>
+<text x="300.0" y="182" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="300.0" dy="0">«record · CatalogController»</tspan>
+<tspan x="300.0" dy="18">NameRequest</tspan>
+</text>
+<text x="82" y="238" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="82" dy="0">+ name: String</tspan>
+</text>
+<rect x="650" y="160" width="460" height="128" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="650" y="160" width="460" height="58" rx="0" fill="#fff5dd" stroke="#64748b" stroke-width="1.4"/>
+<text x="880.0" y="182" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="880.0" dy="0">«record · CatalogController»</tspan>
+<tspan x="880.0" dy="18">SupplierRequest</tspan>
+</text>
+<text x="662" y="238" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="662" dy="0">+ name: String</tspan>
+<tspan x="662" dy="18">+ phone: String</tspan>
+<tspan x="662" dy="18">+ address: String</tspan>
+</text>
+<rect x="1230" y="160" width="460" height="146" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="1230" y="160" width="460" height="58" rx="0" fill="#fff5dd" stroke="#64748b" stroke-width="1.4"/>
+<text x="1460.0" y="182" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="1460.0" dy="0">«record · CatalogService»</tspan>
+<tspan x="1460.0" dy="18">SkuInput</tspan>
+</text>
+<text x="1242" y="238" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="1242" dy="0">+ code: String</tspan>
+<tspan x="1242" dy="18">+ variant: String</tspan>
+<tspan x="1242" dy="18">+ unit: String</tspan>
+<tspan x="1242" dy="18">+ unitPrice: BigDecimal</tspan>
+</text>
+<rect x="70" y="317" width="460" height="182" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="70" y="317" width="460" height="58" rx="0" fill="#fff5dd" stroke="#64748b" stroke-width="1.4"/>
+<text x="300.0" y="339" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="300.0" dy="0">«record · CatalogService»</tspan>
+<tspan x="300.0" dy="18">ProductInput</tspan>
+</text>
+<text x="82" y="395" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="82" dy="0">+ name: String</tspan>
+<tspan x="82" dy="18">+ description: String</tspan>
+<tspan x="82" dy="18">+ categoryId: Long</tspan>
+<tspan x="82" dy="18">+ imageUrl: String</tspan>
+<tspan x="82" dy="18">+ active: Boolean</tspan>
+<tspan x="82" dy="18">+ skus: List&lt;SkuInput&gt;</tspan>
+</text>
+<rect x="650" y="353" width="460" height="110" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="650" y="353" width="460" height="58" rx="0" fill="#fff5dd" stroke="#64748b" stroke-width="1.4"/>
+<text x="880.0" y="375" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="880.0" dy="0">«record · CatalogViews»</tspan>
+<tspan x="880.0" dy="18">CategoryView</tspan>
+</text>
+<text x="662" y="431" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="662" dy="0">+ id: Long</tspan>
+<tspan x="662" dy="18">+ name: String</tspan>
+</text>
+<rect x="1230" y="371" width="460" height="254" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="1230" y="371" width="460" height="58" rx="0" fill="#fff5dd" stroke="#64748b" stroke-width="1.4"/>
+<text x="1460.0" y="393" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="1460.0" dy="0">«record · CatalogViews»</tspan>
+<tspan x="1460.0" dy="18">SkuView</tspan>
+</text>
+<text x="1242" y="449" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="1242" dy="0">+ id: Long</tspan>
+<tspan x="1242" dy="18">+ code: String</tspan>
+<tspan x="1242" dy="18">+ productId: Long</tspan>
+<tspan x="1242" dy="18">+ productName: String</tspan>
+<tspan x="1242" dy="18">+ variant: String</tspan>
+<tspan x="1242" dy="18">+ unit: String</tspan>
+<tspan x="1242" dy="18">+ unitPrice: BigDecimal</tspan>
+<tspan x="1242" dy="18">+ categoryName: String</tspan>
+<tspan x="1242" dy="18">+ imageUrl: String</tspan>
+<tspan x="1242" dy="18">+ stock: long</tspan>
+</text>
+<rect x="650" y="528" width="460" height="218" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="650" y="528" width="460" height="58" rx="0" fill="#fff5dd" stroke="#64748b" stroke-width="1.4"/>
+<text x="880.0" y="550" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="880.0" dy="0">«record · CatalogViews»</tspan>
+<tspan x="880.0" dy="18">ProductView</tspan>
+</text>
+<text x="662" y="606" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="662" dy="0">+ id: Long</tspan>
+<tspan x="662" dy="18">+ name: String</tspan>
+<tspan x="662" dy="18">+ description: String</tspan>
+<tspan x="662" dy="18">+ categoryId: Long</tspan>
+<tspan x="662" dy="18">+ categoryName: String</tspan>
+<tspan x="662" dy="18">+ imageUrl: String</tspan>
+<tspan x="662" dy="18">+ active: boolean</tspan>
+<tspan x="662" dy="18">+ skus: List&lt;SkuView&gt;</tspan>
+</text>
+<rect x="70" y="564" width="460" height="146" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="70" y="564" width="460" height="58" rx="0" fill="#fff5dd" stroke="#64748b" stroke-width="1.4"/>
+<text x="300.0" y="586" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="300.0" dy="0">«record · CatalogViews»</tspan>
+<tspan x="300.0" dy="18">SupplierView</tspan>
+</text>
+<text x="82" y="642" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="82" dy="0">+ id: Long</tspan>
+<tspan x="82" dy="18">+ name: String</tspan>
+<tspan x="82" dy="18">+ phone: String</tspan>
+<tspan x="82" dy="18">+ address: String</tspan>
+</text>
+<rect x="1230" y="690" width="460" height="128" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="1230" y="690" width="460" height="58" rx="0" fill="#fff5dd" stroke="#64748b" stroke-width="1.4"/>
+<text x="1460.0" y="712" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="1460.0" dy="0">«record · CatalogViews»</tspan>
+<tspan x="1460.0" dy="18">WarehouseView</tspan>
+</text>
+<text x="1242" y="768" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="1242" dy="0">+ id: Long</tspan>
+<tspan x="1242" dy="18">+ code: String</tspan>
+<tspan x="1242" dy="18">+ name: String</tspan>
+</text>
+<path d="M60,923 H1744 L1760,939 V987 H60 Z M1744,923 V939 H1760" fill="#fff5dd" stroke="#64748b" stroke-width="1.2"/>
+<text x="72" y="959.0" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="72" dy="0">DTO sử dụng đúng tên/kiểu trường trong mã. Quan hệ tới entity được thể hiện trong sơ đồ miền/JPA; không tự coi DTO là thực thể lưu trữ.</tspan>
+</text>
+</svg>

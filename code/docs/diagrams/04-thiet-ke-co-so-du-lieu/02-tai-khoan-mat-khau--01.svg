@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1084" viewBox="0 0 1200 1084" role="img" aria-label="Thiết kế cơ sở dữ liệu · Tài khoản &amp; mật khẩu">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.3"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="51" font-family="Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" fill="#22354b">
+<tspan x="50" dy="0">Thiết kế cơ sở dữ liệu · Tài khoản &amp; mật khẩu</tspan>
+</text>
+<text x="50" y="87" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#526478">
+<tspan x="50" dy="0">Nguồn: Flyway V1–V5 + JPA hiện tại. Quan hệ hiển thị đúng lực lượng và tính tuỳ chọn.</tspan>
+</text>
+<path d="M 620,260.0 L 596,260.0 L 596,224.0 L 510,224.0" fill="none" stroke="#64748b" stroke-width="1.4"/>
+<path d="M 510,617.0 L 534,617.0 L 534,260.0 L 620,260.0" fill="none" stroke="#64748b" stroke-width="1.4"/>
+<path d="M 510,617.0 L 534,617.0 L 534,260.0 L 620,260.0" fill="none" stroke="#64748b" stroke-width="1.4"/>
+<rect x="70" y="160" width="440" height="128" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="70" y="160" width="440" height="58" rx="0" fill="#eaf5ee" stroke="#64748b" stroke-width="1.4"/>
+<text x="290.0" y="182" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="290.0" dy="0">«table»</tspan>
+<tspan x="290.0" dy="18">employees</tspan>
+</text>
+<text x="82" y="238" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="82" dy="0">id : BIGINT  [PK, NN, IDENTITY]</tspan>
+<tspan x="82" dy="18">employee_code : VARCHAR(32)  [NN, UQ]</tspan>
+<tspan x="82" dy="18">full_name : VARCHAR(120)  [NN]</tspan>
+</text>
+<rect x="620" y="160" width="440" height="200" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="620" y="160" width="440" height="58" rx="0" fill="#eaf5ee" stroke="#64748b" stroke-width="1.4"/>
+<text x="840.0" y="182" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="840.0" dy="0">«table»</tspan>
+<tspan x="840.0" dy="18">accounts</tspan>
+</text>
+<text x="632" y="238" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="632" dy="0">id : BIGINT  [PK, NN, IDENTITY]</tspan>
+<tspan x="632" dy="18">account_name : VARCHAR(64)  [NN, UQ]</tspan>
+<tspan x="632" dy="18">password_hash : VARCHAR(100)  [NN]</tspan>
+<tspan x="632" dy="18">role : VARCHAR(20)  [NN]</tspan>
+<tspan x="632" dy="18">enabled : BOOLEAN  [NN, DEFAULT TRUE]</tspan>
+<tspan x="632" dy="18">employee_id : BIGINT  [FK, NN, UQ]</tspan>
+<tspan x="632" dy="18">version : BIGINT  [NN, DEFAULT 0]</tspan>
+</text>
+<rect x="70" y="490" width="440" height="254" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="70" y="490" width="440" height="58" rx="0" fill="#eaf5ee" stroke="#64748b" stroke-width="1.4"/>
+<text x="290.0" y="512" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="290.0" dy="0">«table»</tspan>
+<tspan x="290.0" dy="18">password_requests</tspan>
+</text>
+<text x="82" y="568" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="82" dy="0">id : BIGINT  [PK, NN, IDENTITY]</tspan>
+<tspan x="82" dy="18">account_id : BIGINT  [FK, NN]</tspan>
+<tspan x="82" dy="18">full_name : VARCHAR(120)  [NN]</tspan>
+<tspan x="82" dy="18">employee_code : VARCHAR(32)  [NN]</tspan>
+<tspan x="82" dy="18">reason : VARCHAR(500)  [NULL]</tspan>
+<tspan x="82" dy="18">status : VARCHAR(20)  [NN]</tspan>
+<tspan x="82" dy="18">handled_by : BIGINT  [FK]</tspan>
+<tspan x="82" dy="18">created_at : TIMESTAMP WITH TIME ZONE  [NN]</tspan>
+<tspan x="82" dy="18">handled_at : TIMESTAMP WITH TIME ZONE  [NULL]</tspan>
+<tspan x="82" dy="18">version : BIGINT  [NN, DEFAULT 0]</tspan>
+</text>
+<path d="M60,904 H1124 L1140,920 V983 H60 Z M1124,904 V920 H1140" fill="#fff5dd" stroke="#64748b" stroke-width="1.2"/>
+<text x="72" y="929.5" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="72" dy="0">PasswordRequest.account là tài khoản cần đặt lại; handledBy là tài khoản duyệt/từ chối, có thể trống khi PENDING.</tspan>
+<tspan x="72" dy="18">PK: khoá chính · FK: khoá ngoại · NN: NOT NULL · UQ: UNIQUE. SQL dùng NUMERIC(19,2); API nhận tiền nguyên VNĐ.</tspan>
+<tspan x="72" dy="18">CHECK: tồn/giá/tổng &gt;=0; quantity dòng &gt;0; enum role/status/method. Cặp Inventory(kho,SKU) và InvoiceLine(hoá đơn,SKU) duy nhất.</tspan>
+</text>
+<rect x="543.45" y="208.0" width="79.1" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="583.0" y="223.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="583.0" dy="0">employee_id</tspan>
+</text>
+<rect x="591.24" y="244.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="611.24" y="259.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="611.24" dy="0">0..1</tspan>
+</text>
+<rect x="498.76" y="208.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="518.76" y="223.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="518.76" dy="0">1</tspan>
+</text>
+<rect x="497.5" y="391.5" width="73.0" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="534.0" y="406.5" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="534.0" dy="0">account_id</tspan>
+</text>
+<rect x="514.0" y="596.98" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="534.0" y="611.98" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="534.0" dy="0">0..*</tspan>
+</text>
+<rect x="571.98" y="244.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="591.98" y="259.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="591.98" dy="0">1</tspan>
+</text>
+<rect x="497.5" y="391.5" width="73.0" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="534.0" y="406.5" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="534.0" dy="0">handled_by</tspan>
+</text>
+<rect x="514.0" y="596.98" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="534.0" y="611.98" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="534.0" dy="0">0..*</tspan>
+</text>
+<rect x="571.98" y="244.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="591.98" y="259.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="591.98" dy="0">0..1</tspan>
+</text>
+</svg>

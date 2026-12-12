@@ -1,0 +1,156 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-07T00:00:00.000Z" agent="Supermarket documentation generator" version="24.7.17" type="device" compressed="false" pages="2" libraries="general;uml">
+  <diagram id="CLASS-02-tai-khoan-mat-khau" name="Biểu đồ lớp · Tài khoản &amp; mật khẩu">
+    <mxGraphModel dx="1500" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1820" pageHeight="1136" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Biểu đồ lớp · Tài khoản &amp; mật khẩu" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;strokeColor=none;fillColor=none;align=left;fontSize=23;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="24" width="1720" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Tên lớp, thuộc tính, phương thức và phụ thuộc lấy từ Java hiện tại. Nét đứt: uses." style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;strokeColor=none;fillColor=none;align=left;fontColor=#526478;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="68" width="1720" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountController" value="«RestController»&#10;AccountController" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf2fb;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="70" y="160" width="460" height="342" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountController-attrs" value="− service: AccountService" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="AccountController">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountController-ops" value="+ changePassword(Jwt jwt, ChangePasswordRequest r):&#10;ResponseEntity&lt;Void&gt;&#10;+ forgotPassword(ForgotPasswordRequest r):&#10;ResponseEntity&lt;java.util.Map&lt;String, String&gt;&gt;&#10;+ requests(Jwt jwt): List&lt;AccountService.RequestView&gt;&#10;+ approve(Jwt jwt, long id, HandleRequest r):&#10;AccountService.RequestView&#10;+ reject(Jwt jwt, long id): AccountService.RequestView&#10;+ accounts(Jwt jwt): List&lt;AccountService.AccountView&gt;&#10;+ create(Jwt jwt, CreateAccountRequest r):&#10;AccountService.AccountView&#10;+ enabled(Jwt jwt, long id, EnabledRequest r):&#10;AccountService.AccountView" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="AccountController">
+          <mxGeometry x="0" y="88" width="460" height="254" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountService" value="«Service»&#10;AccountService" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf2fb;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="650" y="160" width="460" height="396" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountService-attrs" value="− accounts: AccountRepository&#10;− employees: EmployeeRepository&#10;− requests: PasswordRequestRepository&#10;− encoder: PasswordEncoder" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="AccountService">
+          <mxGeometry x="0" y="58" width="460" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountService-ops" value="+ changePassword(String accountName, String currentPassword,&#10;String newPassword, String confirmPassword): void&#10;+ createPasswordRequest(String accountName, String fullName,&#10;String employeeCode, String reason): void&#10;+ listRequests(String actorName): List&lt;RequestView&gt;&#10;+ handleRequest(String actorName, long id, boolean approve,&#10;String newPassword): RequestView&#10;+ listAccounts(String actorName): List&lt;AccountView&gt;&#10;+ createAccount(String actorName, String accountName, String&#10;password, String fullName, String employeeCode, Role role):&#10;AccountView&#10;+ setEnabled(String actorName, long id, boolean enabled):&#10;AccountView" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="AccountService">
+          <mxGeometry x="0" y="142" width="460" height="254" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountRepository" value="«interface · Spring Data JPA»&#10;AccountRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf5ee;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="160" width="460" height="162" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountRepository-attrs" value=" " style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="AccountRepository">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountRepository-ops" value="+ findById(Long id): Optional&lt;Account&gt;&#10;+ findByAccountName(String accountName): Optional&lt;Account&gt;&#10;+ findAllByOrderByIdAsc(): List&lt;Account&gt;" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="AccountRepository">
+          <mxGeometry x="0" y="88" width="460" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="EmployeeRepository" value="«interface · Spring Data JPA»&#10;EmployeeRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf5ee;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="422" width="460" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="EmployeeRepository-attrs" value=" " style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="EmployeeRepository">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="EmployeeRepository-ops" value="+ existsByEmployeeCode(String employeeCode): boolean" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="EmployeeRepository">
+          <mxGeometry x="0" y="88" width="460" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="PasswordRequestRepository" value="«interface · Spring Data JPA»&#10;PasswordRequestRepository" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#eaf5ee;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="648" width="460" height="198" as="geometry" />
+        </mxCell>
+        <mxCell id="PasswordRequestRepository-attrs" value=" " style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="PasswordRequestRepository">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="PasswordRequestRepository-ops" value="+ findAllForReview(): List&lt;PasswordRequest&gt;&#10;+ findWithDetailsById(Long id):&#10;java.util.Optional&lt;PasswordRequest&gt;&#10;+ existsByAccountIdAndStatus(Long accountId,&#10;com.supermarket.domain.PasswordRequest.Status status): boolean" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=#cbd5e1;fillColor=none;" vertex="1" parent="PasswordRequestRepository">
+          <mxGeometry x="0" y="88" width="460" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="note-5" value="PasswordRequest.account là tài khoản cần đặt lại; handledBy là tài khoản duyệt/từ chối, có thể trống khi PENDING.&#10;Repository là interface kế thừa JpaRepository; các thao tác CRUD kế thừa không lặp lại trong từng ô." style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;shape=note;size=16;align=left;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="991" width="1700" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-0" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="AccountController" target="AccountService">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="554" y="331.0" />
+              <mxPoint x="554" y="358.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-1" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="AccountService" target="AccountRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1134" y="358.0" />
+              <mxPoint x="1134" y="241.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="AccountService" target="EmployeeRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1134" y="358.0" />
+              <mxPoint x="1134" y="485.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontColor=#22354b;strokeColor=#64748b;strokeWidth=1.4;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="AccountService" target="PasswordRequestRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1134" y="358.0" />
+              <mxPoint x="1134" y="747.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="DTO-02-tai-khoan-mat-khau" name="Biểu đồ lớp DTO · Tài khoản &amp; mật khẩu">
+    <mxGraphModel dx="1500" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1820" pageHeight="999" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Biểu đồ lớp DTO · Tài khoản &amp; mật khẩu" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;strokeColor=none;fillColor=none;align=left;fontSize=23;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="24" width="1720" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="«record» là Java record lồng trong lớp sở hữu; DTO không đồng nghĩa với bảng dữ liệu." style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;strokeColor=none;fillColor=none;align=left;fontColor=#526478;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="68" width="1720" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountController.ChangePasswordRequest" value="«record · AccountController»&#10;ChangePasswordRequest" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="70" y="160" width="460" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountController.ChangePasswordRequest-attrs" value="+ currentPassword: String&#10;+ newPassword: String&#10;+ confirmPassword: String" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="AccountController.ChangePasswordRequest">
+          <mxGeometry x="0" y="58" width="460" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountController.ForgotPasswordRequest" value="«record · AccountController»&#10;ForgotPasswordRequest" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="650" y="160" width="460" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountController.ForgotPasswordRequest-attrs" value="+ accountName: String&#10;+ fullName: String&#10;+ employeeCode: String&#10;+ reason: String" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="AccountController.ForgotPasswordRequest">
+          <mxGeometry x="0" y="58" width="460" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountController.HandleRequest" value="«record · AccountController»&#10;HandleRequest" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="160" width="460" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountController.HandleRequest-attrs" value="+ newPassword: String" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="AccountController.HandleRequest">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountController.CreateAccountRequest" value="«record · AccountController»&#10;CreateAccountRequest" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="317" width="460" height="164" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountController.CreateAccountRequest-attrs" value="+ accountName: String&#10;+ password: String&#10;+ fullName: String&#10;+ employeeCode: String&#10;+ role: Role" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="AccountController.CreateAccountRequest">
+          <mxGeometry x="0" y="58" width="460" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountController.EnabledRequest" value="«record · AccountController»&#10;EnabledRequest" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="70" y="353" width="460" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountController.EnabledRequest-attrs" value="+ enabled: Boolean" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="AccountController.EnabledRequest">
+          <mxGeometry x="0" y="58" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountService.AccountView" value="«record · AccountService»&#10;AccountView" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="650" y="371" width="460" height="182" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountService.AccountView-attrs" value="+ id: Long&#10;+ accountName: String&#10;+ fullName: String&#10;+ employeeCode: String&#10;+ role: Role&#10;+ enabled: boolean" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="AccountService.AccountView">
+          <mxGeometry x="0" y="58" width="460" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountService.RequestView" value="«record · AccountService»&#10;RequestView" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;swimlane;horizontal=1;startSize=58;collapsible=0;fontStyle=1;align=center;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="70" y="510" width="460" height="254" as="geometry" />
+        </mxCell>
+        <mxCell id="AccountService.RequestView-attrs" value="+ id: Long&#10;+ accountName: String&#10;+ role: Role&#10;+ fullName: String&#10;+ employeeCode: String&#10;+ reason: String&#10;+ status: PasswordRequest.Status&#10;+ handledBy: String&#10;+ createdAt: Instant&#10;+ handledAt: Instant" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;text;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=12;strokeColor=none;fillColor=none;" vertex="1" parent="AccountService.RequestView">
+          <mxGeometry x="0" y="58" width="460" height="192" as="geometry" />
+        </mxCell>
+        <mxCell id="note-7" value="DTO sử dụng đúng tên/kiểu trường trong mã. Quan hệ tới entity được thể hiện trong sơ đồ miền/JPA; không tự coi DTO là thực thể lưu trữ." style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#22354b;strokeWidth=1.4;strokeColor=#64748b;fillColor=#fff5dd;spacing=10;shape=note;size=16;align=left;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="869" width="1700" height="64" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

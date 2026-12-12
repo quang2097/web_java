@@ -1,0 +1,246 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1750" height="1342" viewBox="0 0 1750 1342" role="img" aria-label="Thiết kế cơ sở dữ liệu · Hoá đơn &amp; thanh toán">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.3"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="51" font-family="Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" fill="#22354b">
+<tspan x="50" dy="0">Thiết kế cơ sở dữ liệu · Hoá đơn &amp; thanh toán</tspan>
+</text>
+<text x="50" y="87" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#526478">
+<tspan x="50" dy="0">Nguồn: Flyway V1–V5 + JPA hiện tại. Quan hệ hiển thị đúng lực lượng và tính tuỳ chọn.</tspan>
+</text>
+<path d="M 1060,509.0 L 1084,509.0 L 1084,857.0 L 1170,857.0" fill="none" stroke="#64748b" stroke-width="1.4"/>
+<path d="M 1170,527.0 L 1146,527.0 L 1146,224.0 L 1060,224.0" fill="none" stroke="#64748b" stroke-width="1.4"/>
+<path d="M 1170,527.0 L 1146,527.0 L 1146,509.0 L 1060,509.0" fill="none" stroke="#64748b" stroke-width="1.4"/>
+<path d="M 290.0,418 L 290.0,288" fill="none" stroke="#64748b" stroke-width="1.4"/>
+<path d="M 510,527.0 L 534,527.0 L 534,312 L 1146,312 L 1146,224.0 L 1170,224.0" fill="none" stroke="#64748b" stroke-width="1.4"/>
+<path d="M 620,884.0 L 596,884.0 L 596,527.0 L 510,527.0" fill="none" stroke="#64748b" stroke-width="1.4"/>
+<path d="M 840.0,766 L 840.0,600" fill="none" stroke="#64748b" stroke-width="1.4"/>
+<path d="M 290.0,766 L 290.0,636" fill="none" stroke="#64748b" stroke-width="1.4"/>
+<rect x="70" y="160" width="440" height="128" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="70" y="160" width="440" height="58" rx="0" fill="#eaf5ee" stroke="#64748b" stroke-width="1.4"/>
+<text x="290.0" y="182" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="290.0" dy="0">«table»</tspan>
+<tspan x="290.0" dy="18">employees</tspan>
+</text>
+<text x="82" y="238" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="82" dy="0">id : BIGINT  [PK, NN, IDENTITY]</tspan>
+<tspan x="82" dy="18">employee_code : VARCHAR(32)  [NN, UQ]</tspan>
+<tspan x="82" dy="18">full_name : VARCHAR(120)  [NN]</tspan>
+</text>
+<rect x="620" y="160" width="440" height="128" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="620" y="160" width="440" height="58" rx="0" fill="#eaf5ee" stroke="#64748b" stroke-width="1.4"/>
+<text x="840.0" y="182" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="840.0" dy="0">«table»</tspan>
+<tspan x="840.0" dy="18">warehouses</tspan>
+</text>
+<text x="632" y="238" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="632" dy="0">id : BIGINT  [PK, NN, IDENTITY]</tspan>
+<tspan x="632" dy="18">code : VARCHAR(32)  [NN, UQ]</tspan>
+<tspan x="632" dy="18">name : VARCHAR(120)  [NN]</tspan>
+</text>
+<rect x="1170" y="160" width="440" height="128" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="1170" y="160" width="440" height="58" rx="0" fill="#eaf5ee" stroke="#64748b" stroke-width="1.4"/>
+<text x="1390.0" y="182" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="1390.0" dy="0">«table»</tspan>
+<tspan x="1390.0" dy="18">customers</tspan>
+</text>
+<text x="1182" y="238" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="1182" dy="0">id : BIGINT  [PK, NN, IDENTITY]</tspan>
+<tspan x="1182" dy="18">full_name : VARCHAR(120)  [NN]</tspan>
+<tspan x="1182" dy="18">phone : VARCHAR(32)  [NULL]</tspan>
+</text>
+<rect x="70" y="418" width="440" height="218" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="70" y="418" width="440" height="58" rx="0" fill="#eaf5ee" stroke="#64748b" stroke-width="1.4"/>
+<text x="290.0" y="440" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="290.0" dy="0">«table»</tspan>
+<tspan x="290.0" dy="18">invoices</tspan>
+</text>
+<text x="82" y="496" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="82" dy="0">id : BIGINT  [PK, NN, IDENTITY]</tspan>
+<tspan x="82" dy="18">employee_id : BIGINT  [FK, NN]</tspan>
+<tspan x="82" dy="18">customer_id : BIGINT  [FK]</tspan>
+<tspan x="82" dy="18">created_at : TIMESTAMP WITH TIME ZONE  [NN]</tspan>
+<tspan x="82" dy="18">status : VARCHAR(20)  [NN]</tspan>
+<tspan x="82" dy="18">version : BIGINT  [NN, DEFAULT 0]</tspan>
+<tspan x="82" dy="18">total : NUMERIC(19,2)  [NN, DEFAULT 0]</tspan>
+<tspan x="82" dy="18">paid_at : TIMESTAMP WITH TIME ZONE  [NULL]</tspan>
+</text>
+<rect x="620" y="418" width="440" height="182" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="620" y="418" width="440" height="58" rx="0" fill="#eaf5ee" stroke="#64748b" stroke-width="1.4"/>
+<text x="840.0" y="440" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="840.0" dy="0">«table»</tspan>
+<tspan x="840.0" dy="18">skus</tspan>
+</text>
+<text x="632" y="496" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="632" dy="0">id : BIGINT  [PK, NN, IDENTITY]</tspan>
+<tspan x="632" dy="18">product_id : BIGINT  [FK, NN]</tspan>
+<tspan x="632" dy="18">code : VARCHAR(64)  [NN, UQ]</tspan>
+<tspan x="632" dy="18">variant : VARCHAR(120)  [NN]</tspan>
+<tspan x="632" dy="18">unit : VARCHAR(32)  [NN]</tspan>
+<tspan x="632" dy="18">unit_price : NUMERIC(19,2)  [NN]</tspan>
+</text>
+<rect x="1170" y="418" width="440" height="218" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="1170" y="418" width="440" height="58" rx="0" fill="#eaf5ee" stroke="#64748b" stroke-width="1.4"/>
+<text x="1390.0" y="440" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="1390.0" dy="0">«table»</tspan>
+<tspan x="1390.0" dy="18">inventory</tspan>
+</text>
+<text x="1182" y="496" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="1182" dy="0">id : BIGINT  [PK, NN, IDENTITY]</tspan>
+<tspan x="1182" dy="18">warehouse_id : BIGINT  [FK, NN]</tspan>
+<tspan x="1182" dy="18">sku_id : BIGINT  [FK, NN]</tspan>
+<tspan x="1182" dy="18">quantity : INTEGER  [NN]</tspan>
+<tspan x="1182" dy="18">version : BIGINT  [NN, DEFAULT 0]</tspan>
+<tspan x="1182" dy="18">min_quantity : INTEGER  [NN, DEFAULT 10]</tspan>
+<tspan x="1182" dy="18">CONSTRAINT uq_inventory_location UNIQUE (warehouse_id,</tspan>
+<tspan x="1182" dy="18">sku_id)</tspan>
+</text>
+<rect x="70" y="766" width="440" height="218" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="70" y="766" width="440" height="58" rx="0" fill="#eaf5ee" stroke="#64748b" stroke-width="1.4"/>
+<text x="290.0" y="788" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="290.0" dy="0">«table»</tspan>
+<tspan x="290.0" dy="18">payments</tspan>
+</text>
+<text x="82" y="844" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="82" dy="0">id : BIGINT  [PK, NN, IDENTITY]</tspan>
+<tspan x="82" dy="18">invoice_id : BIGINT  [FK, NN, UQ]</tspan>
+<tspan x="82" dy="18">method : VARCHAR(20)  [NN]</tspan>
+<tspan x="82" dy="18">amount : NUMERIC(19,2)  [NN]</tspan>
+<tspan x="82" dy="18">received : NUMERIC(19,2)  [NN]</tspan>
+<tspan x="82" dy="18">change_amount : NUMERIC(19,2)  [NN, DEFAULT 0]</tspan>
+<tspan x="82" dy="18">transfer_ref : VARCHAR(64)  [NULL]</tspan>
+<tspan x="82" dy="18">created_at : TIMESTAMP WITH TIME ZONE  [NN]</tspan>
+</text>
+<rect x="620" y="766" width="440" height="236" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="620" y="766" width="440" height="58" rx="0" fill="#eaf5ee" stroke="#64748b" stroke-width="1.4"/>
+<text x="840.0" y="788" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="840.0" dy="0">«table»</tspan>
+<tspan x="840.0" dy="18">invoice_lines</tspan>
+</text>
+<text x="632" y="844" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="632" dy="0">id : BIGINT  [PK, NN, IDENTITY]</tspan>
+<tspan x="632" dy="18">invoice_id : BIGINT  [FK, NN]</tspan>
+<tspan x="632" dy="18">sku_id : BIGINT  [FK, NN]</tspan>
+<tspan x="632" dy="18">quantity : INTEGER  [NN]</tspan>
+<tspan x="632" dy="18">unit_price : NUMERIC(19,2)  [NN]</tspan>
+<tspan x="632" dy="18">sku_code : VARCHAR(64)  [NULL]</tspan>
+<tspan x="632" dy="18">item_name : VARCHAR(281)  [NULL]</tspan>
+<tspan x="632" dy="18">item_unit : VARCHAR(32)  [NULL]</tspan>
+<tspan x="632" dy="18">CONSTRAINT uq_invoice_sku UNIQUE (invoice_id, sku_id)</tspan>
+</text>
+<rect x="1170" y="766" width="440" height="182" rx="0" fill="white" stroke="#64748b" stroke-width="1.4"/>
+<rect x="1170" y="766" width="440" height="58" rx="0" fill="#eaf5ee" stroke="#64748b" stroke-width="1.4"/>
+<text x="1390.0" y="788" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="1390.0" dy="0">«table»</tspan>
+<tspan x="1390.0" dy="18">products</tspan>
+</text>
+<text x="1182" y="844" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="1182" dy="0">id : BIGINT  [PK, NN, IDENTITY]</tspan>
+<tspan x="1182" dy="18">name : VARCHAR(160)  [NN]</tspan>
+<tspan x="1182" dy="18">description : VARCHAR(1000)  [NULL]</tspan>
+<tspan x="1182" dy="18">category_id : BIGINT  [FK]</tspan>
+<tspan x="1182" dy="18">image_url : VARCHAR(500)  [NULL]</tspan>
+<tspan x="1182" dy="18">active : BOOLEAN  [NN, DEFAULT TRUE]</tspan>
+</text>
+<path d="M60,1162 H1674 L1690,1178 V1241 H60 Z M1674,1162 V1178 H1690" fill="#fff5dd" stroke="#64748b" stroke-width="1.2"/>
+<text x="72" y="1187.5" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="72" dy="0">Invoice có 0..1 Payment; PAID phải đi qua dịch vụ thanh toán. Snapshot V5 giữ tên, mã, đơn vị và giá lịch sử.</tspan>
+<tspan x="72" dy="18">PK: khoá chính · FK: khoá ngoại · NN: NOT NULL · UQ: UNIQUE. SQL dùng NUMERIC(19,2); API nhận tiền nguyên VNĐ.</tspan>
+<tspan x="72" dy="18">CHECK: tồn/giá/tổng &gt;=0; quantity dòng &gt;0; enum role/status/method. Cặp Inventory(kho,SKU) và InvoiceLine(hoá đơn,SKU) duy nhất.</tspan>
+</text>
+<rect x="1047.5" y="698.0" width="73.0" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="1084.0" y="713.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1084.0" dy="0">product_id</tspan>
+</text>
+<rect x="1064.0" y="496.48" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="1084.0" y="511.48" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1084.0" dy="0">0..*</tspan>
+</text>
+<rect x="1122.52" y="841.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="1142.52" y="856.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1142.52" dy="0">1</tspan>
+</text>
+<rect x="1103.4" y="328.5" width="85.19999999999999" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="1146.0" y="343.5" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1146.0" dy="0">warehouse_id</tspan>
+</text>
+<rect x="1126.0" y="510.22" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="1146.0" y="525.22" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1146.0" dy="0">0..*</tspan>
+</text>
+<rect x="1064.78" y="208.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="1084.78" y="223.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1084.78" dy="0">1</tspan>
+</text>
+<rect x="1099.7" y="493.0" width="48.599999999999994" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="1124.0" y="508.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1124.0" dy="0">sku_id</tspan>
+</text>
+<rect x="1142.32" y="511.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="1162.32" y="526.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1162.32" dy="0">0..*</tspan>
+</text>
+<rect x="1047.68" y="493.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="1067.68" y="508.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1067.68" dy="0">1</tspan>
+</text>
+<rect x="250.45" y="337.0" width="79.1" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="290.0" y="352.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="290.0" dy="0">employee_id</tspan>
+</text>
+<rect x="270.0" y="394.2" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="290.0" y="409.2" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="290.0" dy="0">0..*</tspan>
+</text>
+<rect x="270.0" y="279.8" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="290.0" y="294.8" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="290.0" dy="0">1</tspan>
+</text>
+<rect x="736.95" y="296.0" width="79.1" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="776.5" y="311.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="776.5" dy="0">customer_id</tspan>
+</text>
+<rect x="514.0" y="477.22" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="534.0" y="492.22" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="534.0" dy="0">0..*</tspan>
+</text>
+<rect x="1126.0" y="241.7800000000001" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="1146.0" y="256.7800000000001" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="1146.0" dy="0">0..1</tspan>
+</text>
+<rect x="559.5" y="658.5" width="73.0" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="596.0" y="673.5" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="596.0" dy="0">invoice_id</tspan>
+</text>
+<rect x="576.0" y="863.98" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="596.0" y="878.98" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="596.0" dy="0">0..*</tspan>
+</text>
+<rect x="518.02" y="511.0" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="538.02" y="526.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="538.02" dy="0">1</tspan>
+</text>
+<rect x="815.7" y="667.0" width="48.599999999999994" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="840.0" y="682.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="840.0" dy="0">sku_id</tspan>
+</text>
+<rect x="820.0" y="740.04" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="840.0" y="755.04" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="840.0" dy="0">0..*</tspan>
+</text>
+<rect x="820.0" y="593.96" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="840.0" y="608.96" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="840.0" dy="0">1</tspan>
+</text>
+<rect x="253.5" y="685.0" width="73.0" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="290.0" y="700.0" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="290.0" dy="0">invoice_id</tspan>
+</text>
+<rect x="270.0" y="742.2" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="290.0" y="757.2" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="290.0" dy="0">0..1</tspan>
+</text>
+<rect x="270.0" y="627.8" width="40" height="22" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="290.0" y="642.8" font-family="Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="290.0" dy="0">1</tspan>
+</text>
+</svg>

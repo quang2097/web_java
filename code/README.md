@@ -4,6 +4,8 @@ Vue 3 + Vite frontend, Java 17+ Spring Boot REST backend, Spring Security JWT, S
 
 See [architecture and requirement coverage](docs/architecture.md) for the ER diagram, role permissions and concurrency design, and [feature audit](docs/feature-audit.md) for the completed polish and operational limits.
 
+Editable draw.io documentation is available in [docs/diagrams](docs/diagrams/README.md): 52 files / 86 pages covering general and detailed activities, domain models, database design and class diagrams. Open the [visual index](docs/diagrams/index.html) for SVG/PNG previews, or use [API coverage](docs/diagrams/api-coverage.csv) to find diagrams for each implemented endpoint.
+
 ## Prerequisites
 
 - JDK 17+ and Maven 3.6.3+.

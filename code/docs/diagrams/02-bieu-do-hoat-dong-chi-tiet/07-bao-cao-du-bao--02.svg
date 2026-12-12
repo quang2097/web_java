@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1600" viewBox="0 0 1500 1600" role="img" aria-label="Biểu đồ hoạt động chi tiết · Dự báo nhu cầu &amp; gợi ý nhập 7 ngày">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#64748b" stroke-width="1.3"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="51" font-family="Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" fill="#22354b">
+<tspan x="50" dy="0">Biểu đồ hoạt động chi tiết · Dự báo nhu cầu &amp; gợi ý nhập 7 ngày</tspan>
+</text>
+<text x="50" y="87" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#526478">
+<tspan x="50" dy="0">RPT-02  |  GET /api/management/reports/forecast</tspan>
+</text>
+<rect x="40" y="130" width="330" height="1290" rx="0" fill="white" stroke="#cbd5e1" stroke-width="1.4"/>
+<rect x="40" y="130" width="330" height="38" rx="0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="205.0" y="154" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="205.0" dy="0">Người dùng / Vue / launcher</tspan>
+</text>
+<rect x="370" y="130" width="330" height="1290" rx="0" fill="white" stroke="#cbd5e1" stroke-width="1.4"/>
+<rect x="370" y="130" width="330" height="38" rx="0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="535.0" y="154" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="535.0" dy="0">Ứng dụng Spring Boot</tspan>
+</text>
+<rect x="700" y="130" width="330" height="1290" rx="0" fill="white" stroke="#cbd5e1" stroke-width="1.4"/>
+<rect x="700" y="130" width="330" height="38" rx="0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="865.0" y="154" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#22354b">
+<tspan x="865.0" dy="0">PostgreSQL / tích hợp ngoài</tspan>
+</text>
+<path d="M 202.0,214 L 202.0,237.0 L 205.0,237.0 L 205.0,260" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 205.0,336 L 205.0,378.0 L 865.0,378.0 L 865.0,420" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 865.0,498 L 865.0,539.0 L 535.0,539.0 L 535.0,580" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 535.0,656 L 535.0,740" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 535.0,816 L 535.0,900" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 535.0,976 L 535.0,1060" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 535.0,1138 L 535.0,1179.0 L 205.0,1179.0 L 205.0,1220" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 205.0,1296 L 205.0,1348.0 L 204.0,1348.0 L 204.0,1400" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<circle cx="202.0" cy="202.0" r="12.0" fill="#22354b"/>
+<rect x="66.0" y="260" width="278" height="76" rx="12" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="205.0" y="293.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="205.0" dy="0">Mở Kho &amp; Nhập hàng / yêu cầu phân</tspan>
+<tspan x="205.0" dy="18">tích tồn kho</tspan>
+</text>
+<rect x="726.0" y="420" width="278" height="78" rx="12" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="865.0" y="445.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="865.0" dy="0">Đọc dòng PAID trong 28 ngày gần</tspan>
+<tspan x="865.0" dy="18">nhất và tồn SKU active ở kho đầu</tspan>
+<tspan x="865.0" dy="18">tiên</tspan>
+</text>
+<rect x="396.0" y="580" width="278" height="76" rx="12" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="535.0" y="613.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="535.0" dy="0">Chia lượng bán thành W1..W4; W1 là</tspan>
+<tspan x="535.0" dy="18">7 ngày gần nhất</tspan>
+</text>
+<rect x="396.0" y="740" width="278" height="76" rx="12" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="535.0" y="773.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="535.0" dy="0">Forecast = 0,4W1 + 0,3W2 + 0,2W3 +</tspan>
+<tspan x="535.0" dy="18">0,1W4; làm tròn 1 chữ số</tspan>
+</text>
+<rect x="396.0" y="900" width="278" height="76" rx="12" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="535.0" y="933.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="535.0" dy="0">Target = ceil(forecast × 1,2) +</tspan>
+<tspan x="535.0" dy="18">minQuantity</tspan>
+</text>
+<rect x="396.0" y="1060" width="278" height="78" rx="12" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="535.0" y="1085.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="535.0" dy="0">Suggested = max(0, target -</tspan>
+<tspan x="535.0" dy="18">currentStock); sắp giảm dần ưu</tspan>
+<tspan x="535.0" dy="18">tiên nhập</tspan>
+</text>
+<rect x="66.0" y="1220" width="278" height="76" rx="12" fill="#eaf2fb" stroke="#64748b" stroke-width="1.4"/>
+<text x="205.0" y="1253.0" font-family="Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#22354b">
+<tspan x="205.0" dy="0">Xem dự báo; đưa SKU vào phiếu và</tspan>
+<tspan x="205.0" dy="18">tự nhập giá vốn thực tế</tspan>
+</text>
+<circle cx="204.0" cy="1414.0" r="14.0" fill="#22354b"/>
+<circle cx="204.0" cy="1414.0" r="9.0" fill="none" stroke="white" stroke-width="2"/>
+<path d="M60,1460 H1424 L1440,1476 V1524 H60 Z M1424,1460 V1476 H1440" fill="#fff5dd" stroke="#64748b" stroke-width="1.2"/>
+<text x="72" y="1487.0" font-family="Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#22354b">
+<tspan x="72" dy="0">Dùng cửa sổ 7×24 giờ tính lùi từ Instant.now; dự báo tính khi gọi API, không lưu bảng riêng.</tspan>
+<tspan x="72" dy="18">Ký hiệu: chấm đặc = bắt đầu; vòng kép = kết thúc; hình thoi = điều kiện; mũi tên = luồng điều khiển. Nhánh “khác” có thể là kết quả hợp lệ thay thế.</tspan>
+</text>
+</svg>
