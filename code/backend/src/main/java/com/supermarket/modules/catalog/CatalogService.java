@@ -88,8 +88,11 @@ public class CatalogService {
         return SkuView.of(s, qty);
     }
     @Transactional(readOnly = true)
-    public List<SkuView> allActiveSkus() {
-        var stockMap = stockBySku();
+    public List<SkuView> allActiveSkus() { return allActiveSkus(null); }
+
+    @Transactional(readOnly = true)
+    public List<SkuView> allActiveSkus(Long warehouseId) {
+        var stockMap = stockBySku(warehouseId);
         return skus.findAllActive().stream().map(s -> SkuView.of(s, stockMap.getOrDefault(s.id, 0L))).toList();
     }
 

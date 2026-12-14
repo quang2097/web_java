@@ -35,9 +35,10 @@ async function reloadReports() {
   errorMsg.value = '';
   try {
     const whParam = warehouseId.value ? `&warehouseId=${warehouseId.value}` : '';
+    const fcParam = warehouseId.value ? `?warehouseId=${warehouseId.value}` : '';
     const [sumRes, fcRes] = await Promise.all([
       apiFetch(`/api/management/reports/summary?days=${days.value}${whParam}`),
-      apiFetch('/api/management/reports/forecast'),
+      apiFetch(`/api/management/reports/forecast${fcParam}`),
     ]);
     summary.value = sumRes;
     forecast.value = Array.isArray(fcRes) ? fcRes : [];

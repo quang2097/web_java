@@ -23,20 +23,26 @@ public class AiController {
         this.sseHub = sseHub;
     }
 
-    public record ChatRequest(@NotBlank @Size(max = 1000) String question) {}
+    public record ChatRequest(
+            @NotBlank @Size(max = 1000) String question,
+            List<CloudAiClient.ChatTurn> history) {}
 
     @GetMapping("/api/pos/ai/status")
     public AiService.AiStatus status() { return service.status(); }
 
-    /** Thu ngân gửi ảnh chụp sản phẩm để nhận diện khi không quét được mã vạch. */
+    /** Thu ngân gửi ảnh chụp sản phẩm để nhận diện khi không quét được mã vạch (lọc đúng tồn kệ chi nhánh). */
     @PostMapping("/api/pos/ai/recognize-product")
-    public AiService.RecognitionResult recognize(@RequestParam("image") MultipartFile image) {
-        return service.recognizeProduct(image);
+    public AiService.RecognitionResult recognize(
+            @RequestParam("image") MultipartFile image,
+            @RequestParam(required = false) Long warehouseId) {
+        return service.recognizeProduct(image, warehouseId);
     }
 
     /** Quản lý hỏi trợ lý về doanh thu, tồn kho, dự báo nhập hàng và gợi ý điều chuyển chi nhánh. */
     @PostMapping("/api/management/ai/chat")
-    public AiService.ChatAnswer chat(@Valid @RequestBody ChatRequest r) { return service.ask(r.question()); }
+    public AiService.ChatAnswer chat(@Valid @RequestBody ChatRequest r) {
+        return service.ask(r.question(), r.history());
+    }
 
     // ---- Luồng SSE thời gian thực (vé sseTicket dùng 1 lần, sống 30 giây - TDD 3.1 & 4.3) ----
 

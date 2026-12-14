@@ -21,16 +21,22 @@ public class OllamaClient {
     private final ObjectMapper json;
     private final String baseUrl;
     private final String visionModel;
+    private final String chatModel;
     private final boolean enabled;
+    private final Duration timeout;
 
     public OllamaClient(ObjectMapper json,
                         @Value("${app.ai.ollama-base-url:http://localhost:11434}") String baseUrl,
                         @Value("${app.ai.ollama-vision-model:qwen2.5vl:3b}") String visionModel,
+                        @Value("${app.ai.ollama-chat-model:qwen2.5:3b}") String chatModel,
+                        @Value("${app.ai.ollama-timeout-seconds:75}") long timeoutSeconds,
                         @Value("${app.ai.ollama-enabled:true}") boolean enabled) {
         this.json = json;
         this.baseUrl = (baseUrl == null || baseUrl.isBlank() ? "http://localhost:11434" : baseUrl.trim())
                 .replaceAll("/+$", "");
         this.visionModel = visionModel == null || visionModel.isBlank() ? "qwen2.5vl:3b" : visionModel.trim();
+        this.chatModel = chatModel == null || chatModel.isBlank() ? this.visionModel : chatModel.trim();
+        this.timeout = Duration.ofSeconds(Math.max(10L, timeoutSeconds));
         this.enabled = enabled;
     }
 
@@ -81,7 +87,7 @@ public class OllamaClient {
             body.put("messages", List.of(message));
 
             var req = HttpRequest.newBuilder(URI.create(baseUrl + "/api/chat"))
-                    .timeout(Duration.ofSeconds(30))
+                    .timeout(timeout)
                     .header("Content-Type", "application/json")
                     .POST(HttpRequest.BodyPublishers.ofString(json.writeValueAsString(body)))
                     .build();
@@ -92,6 +98,66 @@ public class OllamaClient {
             String content = root.path("message").path("content").asText("").trim();
             if (content.isEmpty()) return Optional.empty();
             return Optional.of(stripCodeFence(content));
+        } catch (Exception e) {
+            return Optional.empty();
+        }
+    }
+
+    /** Nhận diện ảnh sản phẩm tại POS qua Ollama nội bộ khi không dùng Cloud API. */
+    public Optional<String> generateVision(String prompt, byte[] imageBytes) {
+        if (!enabled || imageBytes == null || imageBytes.length == 0 || !isReachable()) return Optional.empty();
+        try {
+            String base64 = Base64.getEncoder().encodeToString(imageBytes);
+            var message = new LinkedHashMap<String, Object>();
+            message.put("role", "user");
+            message.put("content", prompt);
+            message.put("images", List.of(base64));
+
+            var body = new LinkedHashMap<String, Object>();
+            body.put("model", visionModel);
+            body.put("stream", false);
+            body.put("options", Map.of("temperature", 0.1));
+            body.put("messages", List.of(message));
+
+            var req = HttpRequest.newBuilder(URI.create(baseUrl + "/api/chat"))
+                    .timeout(timeout)
+                    .header("Content-Type", "application/json")
+                    .POST(HttpRequest.BodyPublishers.ofString(json.writeValueAsString(body)))
+                    .build();
+            var res = http.send(req, HttpResponse.BodyHandlers.ofString());
+            if (res.statusCode() < 200 || res.statusCode() >= 300) return Optional.empty();
+            String content = json.readTree(res.body()).path("message").path("content").asText("").trim();
+            return content.isEmpty() ? Optional.empty() : Optional.of(content);
+        } catch (Exception e) {
+            return Optional.empty();
+        }
+    }
+
+    /** Trả lời hỏi đáp số liệu qua Ollama nội bộ khi máy không cấu hình Cloud API. */
+    public Optional<String> generateChat(String systemInstruction, String userPrompt) {
+        if (!enabled || !isReachable()) return Optional.empty();
+        try {
+            var msgs = new ArrayList<Map<String, Object>>(2);
+            if (systemInstruction != null && !systemInstruction.isBlank()) {
+                msgs.add(Map.of("role", "system", "content", systemInstruction));
+            }
+            msgs.add(Map.of("role", "user", "content", userPrompt));
+
+            var body = new LinkedHashMap<String, Object>();
+            body.put("model", chatModel);
+            body.put("stream", false);
+            body.put("options", Map.of("temperature", 0.2));
+            body.put("messages", msgs);
+
+            var req = HttpRequest.newBuilder(URI.create(baseUrl + "/api/chat"))
+                    .timeout(timeout)
+                    .header("Content-Type", "application/json")
+                    .POST(HttpRequest.BodyPublishers.ofString(json.writeValueAsString(body)))
+                    .build();
+            var res = http.send(req, HttpResponse.BodyHandlers.ofString());
+            if (res.statusCode() < 200 || res.statusCode() >= 300) return Optional.empty();
+            String content = json.readTree(res.body()).path("message").path("content").asText("").trim();
+            return content.isEmpty() ? Optional.empty() : Optional.of(content);
         } catch (Exception e) {
             return Optional.empty();
         }

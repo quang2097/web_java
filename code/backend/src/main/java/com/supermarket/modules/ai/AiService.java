@@ -8,6 +8,7 @@ import java.text.NumberFormat;
 import java.util.*;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -15,38 +16,60 @@ import org.springframework.web.multipart.MultipartFile;
 public class AiService {
     private static final Set<String> IMAGE_TYPES = Set.of("image/jpeg", "image/png", "image/webp");
     private static final Pattern CODE_PATTERN = Pattern.compile("[A-Za-z0-9_-]{3,64}");
-    private final GeminiClient gemini;
+    private static final int MAX_VISION_CATALOG_ITEMS = 160;
+
+    private final CloudAiClient cloudAi;
     private final OllamaClient ollama;
     private final CatalogService catalog;
     private final ReportService reports;
 
-    public AiService(GeminiClient gemini, OllamaClient ollama, CatalogService catalog, ReportService reports) {
-        this.gemini = gemini;
+    public AiService(CloudAiClient cloudAi, OllamaClient ollama, CatalogService catalog, ReportService reports) {
+        this.cloudAi = cloudAi;
         this.ollama = ollama;
         this.catalog = catalog;
         this.reports = reports;
     }
 
-    public record AiStatus(boolean geminiConfigured, String model, boolean ollamaReachable, String ollamaVisionModel) {}
-    public record RecognitionResult(List<SkuView> matches, String rawExplanation) {}
+    public record AiStatus(
+            boolean cloudConfigured,
+            List<String> activeProviders,
+            String chatModel,
+            String visionModel,
+            boolean ollamaReachable,
+            String ollamaVisionModel) {}
+
+    public record RecognitionResult(List<SkuView> matches, String rawExplanation, String provider) {}
     public record ChatAnswer(String answer, String mode) {}
 
     public AiStatus status() {
-        return new AiStatus(gemini.isConfigured(), gemini.model(), ollama.isReachable(), ollama.visionModel());
+        return new AiStatus(
+                cloudAi.hasChat() || cloudAi.hasVision(),
+                cloudAi.activeProviders(),
+                cloudAi.primaryChatModel(),
+                cloudAi.primaryVisionModel(),
+                ollama.isReachable(),
+                ollama.visionModel());
     }
 
     /**
-     * AI-1 (ca sử dụng "Nhận diện mã hàng"): khi mã vạch bị mờ/rách hoặc hàng tươi sống không có mã,
-     * thu ngân chụp ảnh sản phẩm -> Gemini Vision đối chiếu với danh mục đang bán và trả về tối đa 3 SKU phù hợp nhất.
+     * AI-1 (Nhận diện sản phẩm tại quầy POS): khi mã vạch bị rách/mờ hoặc hàng tươi sống không dán tem,
+     * thu ngân chụp ảnh -> Mistral Pixtral (hoặc Groq Vision / Ollama nội bộ) đối chiếu danh mục của đúng chi nhánh đang bán.
      */
-    public RecognitionResult recognizeProduct(MultipartFile image) {
-        if (image == null || image.isEmpty()) throw ApiException.badRequest("Vui lòng chọn hoặc chụp một ảnh sản phẩm.");
+    public RecognitionResult recognizeProduct(MultipartFile image, Long warehouseId) {
+        if (image == null || image.isEmpty()) {
+            throw ApiException.badRequest("Vui lòng chọn hoặc chụp một ảnh sản phẩm.");
+        }
         String type = Optional.ofNullable(image.getContentType()).orElse("").toLowerCase(Locale.ROOT);
-        if (!IMAGE_TYPES.contains(type)) throw ApiException.badRequest("Chỉ hỗ trợ ảnh JPEG, PNG hoặc WEBP.");
-        var active = catalog.allActiveSkus();
-        if (active.isEmpty()) return new RecognitionResult(List.of(), "Chưa có sản phẩm nào trong hệ thống.");
+        if (!IMAGE_TYPES.contains(type)) {
+            throw ApiException.badRequest("Chỉ hỗ trợ ảnh JPEG, PNG hoặc WEBP.");
+        }
+        var active = catalog.allActiveSkus(warehouseId);
+        if (active.isEmpty()) {
+            return new RecognitionResult(List.of(), "Chưa có sản phẩm nào trong hệ thống.", "NONE");
+        }
 
         var catalogLines = active.stream()
+                .limit(MAX_VISION_CATALOG_ITEMS)
                 .map(s -> s.code() + " | " + s.displayName() + " | " + (s.categoryName() == null ? "" : s.categoryName()))
                 .collect(Collectors.joining("\n"));
         var prompt = """
@@ -56,46 +79,100 @@ public class AiService {
                 Dòng thứ hai: giải thích ngắn gọn bằng tiếng Việt bạn nhìn thấy gì trong ảnh.
                 Danh sách mặt hàng (CODE | Tên | Danh mục):
                 """ + catalogLines;
-        String base64;
-        try { base64 = Base64.getEncoder().encodeToString(image.getBytes()); }
-        catch (Exception e) { throw ApiException.badRequest("Không đọc được file ảnh."); }
 
-        String reply = gemini.generateVision(prompt, type, base64);
+        byte[] bytes;
+        try {
+            bytes = image.getBytes();
+        } catch (Exception e) {
+            throw ApiException.badRequest("Không đọc được file ảnh.");
+        }
+
+        String reply = null;
+        String provider = null;
+        ApiException cloudError = null;
+
+        if (cloudAi.hasVision()) {
+            try {
+                var cloudReply = cloudAi.generateVision(prompt, type, bytes, false);
+                reply = cloudReply.text();
+                provider = cloudReply.provider();
+            } catch (ApiException e) {
+                cloudError = e;
+            }
+        }
+
+        if (reply == null) {
+            var localVision = ollama.generateVision(prompt, bytes);
+            if (localVision.isPresent()) {
+                reply = localVision.get();
+                provider = "OLLAMA";
+            }
+        }
+
+        if (reply == null) {
+            if (cloudError != null) throw cloudError;
+            throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE,
+                    "Ảnh không có mã vạch đọc trực tiếp được và chưa bật AI nhận diện hình ảnh. "
+                            + "Hãy cấu hình MISTRAL_API_KEY trong code/.env (hoặc bật Ollama qwen2.5vl:3b).");
+        }
+
         var lines = reply.split("\\R", 2);
-        var byCode = active.stream().collect(Collectors.toMap(s -> s.code().toUpperCase(Locale.ROOT), s -> s, (a, b) -> a));
+        var byCode = active.stream().collect(Collectors.toMap(
+                s -> s.code().toUpperCase(Locale.ROOT), s -> s, (a, b) -> a));
         var matches = new ArrayList<SkuView>();
         var m = CODE_PATTERN.matcher(lines[0]);
         while (m.find() && matches.size() < 3) {
-            var sku = byCode.get(m.group().toUpperCase(Locale.ROOT));
+            var token = m.group().toUpperCase(Locale.ROOT);
+            if ("NONE".equals(token)) break;
+            var sku = byCode.get(token);
             if (sku != null && !matches.contains(sku)) matches.add(sku);
         }
         String explanation = lines.length > 1 ? lines[1].trim() : reply;
-        return new RecognitionResult(matches, explanation);
+        return new RecognitionResult(matches, explanation, provider);
     }
 
     /**
      * AI-2 & AI-3: Trợ lý hỏi đáp số liệu kinh doanh, dự báo nhập hàng và gợi ý điều chuyển kho giữa chi nhánh.
-     * Số liệu lấy từ ReportService (Java tính sẵn, AI không bao giờ chạy SQL trực tiếp).
+     * Chuỗi tự động chuyển đổi: Groq (<1s) -> Mistral -> Ollama nội bộ -> Bộ phân tích Java LOCAL (không bao giờ sập).
      */
     public ChatAnswer ask(String question) {
-        if (question == null || question.isBlank()) throw ApiException.badRequest("Vui lòng nhập câu hỏi.");
+        return ask(question, List.of());
+    }
+
+    public ChatAnswer ask(String question, List<CloudAiClient.ChatTurn> history) {
+        if (question == null || question.isBlank()) {
+            throw ApiException.badRequest("Vui lòng nhập câu hỏi.");
+        }
         var s = reports.summary(14);
         var fc = reports.forecast();
         var transfers = reports.transferSuggestions();
         var context = buildDataSnapshot(s, fc, transfers);
-        if (gemini.isConfigured()) {
-            var sys = """
-                    Bạn là trợ lý phân tích dữ liệu của Hệ thống Chuỗi Siêu thị Market Chain.
-                    CHỈ sử dụng số liệu trong phần DỮ LIỆU HỆ THỐNG dưới đây; không tự bịa số.
-                    Trả lời ngắn gọn, rõ ràng bằng tiếng Việt, định dạng tiền tệ VNĐ dễ đọc, đưa ra gợi ý hành động cụ thể cho Quản lý.
-                    DỮ LIỆU HỆ THỐNG:
-                    """ + context;
+
+        var sys = """
+                Bạn là trợ lý phân tích dữ liệu của Hệ thống Chuỗi Siêu thị Market Chain.
+                CHỈ sử dụng số liệu trong phần DỮ LIỆU HỆ THỐNG dưới đây; không tự bịa số.
+                Trả lời ngắn gọn, rõ ràng bằng tiếng Việt, định dạng tiền tệ VNĐ dễ đọc, đưa ra gợi ý hành động cụ thể cho Quản lý.
+                DỮ LIỆU HỆ THỐNG:
+                """ + context;
+
+        if (cloudAi.hasChat()) {
             try {
-                return new ChatAnswer(gemini.generateText(sys, question.trim()), "GEMINI");
+                var reply = cloudAi.generateChat(sys, history, question.trim());
+                return new ChatAnswer(reply.text(), reply.provider());
             } catch (ApiException e) {
+                var ollamaFallback = ollama.generateChat(sys, question.trim());
+                if (ollamaFallback.isPresent()) {
+                    return new ChatAnswer(ollamaFallback.get(), "OLLAMA");
+                }
                 return new ChatAnswer(localAnswer(question, s, fc, transfers)
-                        + "\n\n[Lưu ý từ Gemini API: " + e.getMessage() + "]", "LOCAL");
+                        + "\n\n[Đã tự động chuyển sang bộ phân tích nội bộ do kênh Cloud AI bận: " + e.getMessage() + "]",
+                        "LOCAL");
             }
+        }
+
+        var ollamaReply = ollama.generateChat(sys, question.trim());
+        if (ollamaReply.isPresent()) {
+            return new ChatAnswer(ollamaReply.get(), "OLLAMA");
         }
         return new ChatAnswer(localAnswer(question, s, fc, transfers), "LOCAL");
     }
@@ -118,8 +195,8 @@ public class AiService {
         sb.append("\n- Sắp hết hàng (").append(s.lowStockCount()).append(" mặt hàng): ");
         s.lowStock().forEach(i -> sb.append("[").append(i.warehouseCode()).append("] ").append(i.productName()).append(" ").append(i.variant())
                 .append(" còn ").append(i.quantity()).append(" ").append(i.unit()).append(" (ngưỡng ").append(i.minQuantity()).append("); "));
-        sb.append("\n- Dự báo 7 ngày tới & gợi ý nhập: ");
-        fc.stream().limit(12).forEach(r -> sb.append(r.name()).append(": tồn ").append(r.currentStock())
+        sb.append("\n- Dự báo 7 ngày tới & gợi ý nhập (gộp toàn chuỗi): ");
+        fc.stream().limit(12).forEach(r -> sb.append(r.name()).append(" [").append(r.code()).append("]: tồn ").append(r.currentStock())
                 .append(", bán 4 tuần ").append(r.weeklySales()).append(", dự báo 7 ngày=").append(r.forecastNext7Days())
                 .append(", nên nhập=").append(r.suggestedImport()).append(" ").append(r.unit()).append("; "));
         if (!transfers.isEmpty()) {
@@ -168,7 +245,7 @@ public class AiService {
                         .append(": ").append(p.quantity()).append(" SP (").append(vnd(p.revenue())).append(")\n"));
             }
         }
-        sb.append("\n(Đang dùng bộ phân tích nội bộ. Đặt biến môi trường GEMINI_API_KEY để bật trả lời tự nhiên.)");
+        sb.append("\n(Đang dùng bộ phân tích nội bộ. Điền GROQ_API_KEY hoặc MISTRAL_API_KEY trong code/.env để bật trả lời tự nhiên tốc độ cao.)");
         return sb.toString();
     }
 }

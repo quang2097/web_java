@@ -1,5 +1,5 @@
 <script setup>
-import { nextTick, ref, watch } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import { apiFetch, isImeComposing } from '../api/http';
 import { useAuthStore } from '../stores/auth';
 import { useWorkspaceStore } from '../stores/workspace';
@@ -11,12 +11,33 @@ const drawerRef = ref(null);
 const feedRef = ref(null);
 const question = ref('');
 const busy = ref(false);
+const aiStatus = ref(null);
 const messages = ref([
   {
     role: 'assistant',
     text: 'Chào Quản lý! Bạn có thể hỏi nhanh doanh thu hôm nay, gợi ý điều chuyển kho giữa các chi nhánh hoặc dự báo nhập hàng 7 ngày tới.',
+    mode: null,
   },
 ]);
+
+const engineBadge = computed(() => {
+  const st = aiStatus.value;
+  if (!st) return 'Tự động';
+  if (Array.isArray(st.activeProviders) && st.activeProviders.length > 0) {
+    return st.activeProviders.join(' + ');
+  }
+  if (st.ollamaReachable) return 'OLLAMA LAN';
+  return 'NỘI BỘ (LOCAL)';
+});
+
+async function refreshAiStatus() {
+  if (!auth.isAuthenticated) return;
+  try {
+    aiStatus.value = await apiFetch('/api/pos/ai/status');
+  } catch {
+    aiStatus.value = null;
+  }
+}
 
 watch(
   () => workspace.aiDrawerOpen,
@@ -25,6 +46,7 @@ watch(
     const el = drawerRef.value;
     if (!el) return;
     if (open && auth.isManagerOrAdmin) {
+      refreshAiStatus();
       if (typeof el.showPopover === 'function') {
         try {
           if (!el.matches(':popover-open')) el.showPopover();
@@ -51,6 +73,12 @@ async function ask(presetText) {
   if (busy.value) return;
   const q = (presetText ?? question.value).trim();
   if (!q) return;
+
+  const history = messages.value
+    .slice(1)
+    .slice(-6)
+    .map((m) => ({ role: m.role, text: m.text }));
+
   messages.value.push({ role: 'user', text: q });
   if (!presetText) question.value = '';
   busy.value = true;
@@ -60,7 +88,7 @@ async function ask(presetText) {
   try {
     const res = await apiFetch('/api/management/ai/chat', {
       method: 'POST',
-      body: { question: q },
+      body: { question: q, history },
     });
     messages.value.push({
       role: 'assistant',
@@ -71,6 +99,7 @@ async function ask(presetText) {
     messages.value.push({
       role: 'assistant',
       text: err.message || 'Không kết nối được trợ lý phân tích.',
+      mode: 'ERROR',
     });
   } finally {
     busy.value = false;
@@ -100,7 +129,10 @@ function onInputKeydown(event) {
   >
     <div class="ai-head">
       <div>
-        <h2 id="ai-drawer-title">Trợ lý số liệu cửa hàng</h2>
+        <div class="ai-title-row">
+          <h2 id="ai-drawer-title">Trợ lý số liệu cửa hàng</h2>
+          <span class="ai-engine-pill">{{ engineBadge }}</span>
+        </div>
         <span>Tra cứu doanh thu, dự báo 7 ngày và điều chuyển kho nội bộ</span>
       </div>
       <button type="button" class="ai-close" @click="workspace.aiDrawerOpen = false">
@@ -120,12 +152,15 @@ function onInputKeydown(event) {
       </button>
     </div>
 
-    <div ref="feedRef" class="ai-feed">
+    <div ref="feedRef" class="ai-feed" role="log" aria-live="polite">
       <div
         v-for="(m, idx) in messages"
         :key="idx"
         :class="['ai-msg', m.role === 'user' ? 'ai-user' : 'ai-bot']"
       >
+        <div v-if="m.role === 'assistant' && m.mode && m.mode !== 'ERROR'" class="ai-mode-tag">
+          Nguồn: {{ m.mode }}
+        </div>
         <div class="ai-text">{{ m.text }}</div>
       </div>
     </div>
@@ -174,10 +209,28 @@ function onInputKeydown(event) {
   justify-content: space-between;
   gap: 10px;
 }
+.ai-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
 .ai-head h2 {
   margin: 0;
   font-size: 14px;
   font-weight: 700;
+}
+.ai-engine-pill {
+  display: inline-block !important;
+  margin-top: 0 !important;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(96, 165, 250, 0.24);
+  border: 1px solid rgba(147, 197, 253, 0.45);
+  color: #e0f2fe !important;
+  font-size: 10.5px !important;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 .ai-head span {
   display: block;
@@ -229,6 +282,14 @@ function onInputKeydown(event) {
   font-size: 13px;
   line-height: 1.55;
   max-width: 92%;
+}
+.ai-mode-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--mc-primary);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 .ai-text {
   white-space: pre-wrap;
