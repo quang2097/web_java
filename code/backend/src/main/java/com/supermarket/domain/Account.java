@@ -10,5 +10,10 @@ public class Account {
     @Column(nullable = false) public boolean enabled = true;
     @OneToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "employee_id", nullable = false, unique = true) public Employee employee;
+    /**
+     * BCrypt của mã PIN 4 số mở khóa màn hình. Chỉ ghi qua AccountRepository.updatePinHash
+     * (cập nhật hàng loạt, không tăng version) để JWT đang dùng không bị vô hiệu.
+     */
+    @Column(name = "pin_hash", length = 100) public String pinHash;
     @Version public long version;
 }

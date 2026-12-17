@@ -20,10 +20,16 @@ public class CatalogController {
     public List<CategoryView> categories() { return service.listCategories(); }
 
     @GetMapping("/api/pos/skus")
-    public List<SkuView> searchSkus(@RequestParam(defaultValue = "") String q) { return service.searchSkus(q); }
+    public List<SkuView> searchSkus(@RequestParam(defaultValue = "") String q,
+                                    @RequestParam(required = false) Long warehouseId) {
+        return service.searchSkus(q, warehouseId);
+    }
 
     @GetMapping("/api/pos/skus/by-code/{code}")
-    public SkuView byCode(@PathVariable String code) { return service.findByCode(code); }
+    public SkuView byCode(@PathVariable String code,
+                          @RequestParam(required = false) Long warehouseId) {
+        return service.findByCode(code, warehouseId);
+    }
 
     // ---- Quản lý (MANAGER, ADMIN) ----
     @PostMapping("/api/management/categories")

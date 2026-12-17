@@ -10,4 +10,6 @@ public class Sku {
     @Column(nullable = false, length = 120) public String variant;
     @Column(nullable = false, length = 32) public String unit;
     @Column(name = "unit_price", nullable = false, precision = 19, scale = 2) public BigDecimal unitPrice;
+    /** Thuế suất GTGT (%): 0, 8 hoặc 10. Giá bán đã gồm VAT. */
+    @Column(name = "vat_rate", nullable = false) public int vatRate = 8;
 }

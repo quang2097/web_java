@@ -7,3 +7,10 @@ frontend/node_modules/
 frontend/dist/
 frontend/.npm-cache/
 .tools/
+# Ảnh phiếu giao hàng thật: chỉ giữ thư mục, không đẩy dữ liệu lên git
+incoming-receipts/*
+!incoming-receipts/.gitkeep
+processed-receipts/*
+!processed-receipts/.gitkeep
+failed-receipts/*
+!failed-receipts/.gitkeep

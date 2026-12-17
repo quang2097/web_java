@@ -14,5 +14,20 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+  # SMTP giả lập cho Email OTP: gửi qua cổng 1025, xem thư tại http://localhost:8025
+  mailhog:
+    image: mailhog/mailhog
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+  # AI đọc ảnh phiếu giao hàng (không bắt buộc): docker compose --profile ai up -d
+  ollama:
+    image: ollama/ollama
+    profiles: ["ai"]
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
 volumes:
   postgres_data:
+  ollama_data:
