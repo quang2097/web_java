@@ -21,7 +21,9 @@ public class ReportController {
     }
 
     @GetMapping("/api/management/reports/forecast")
-    public List<ReportService.ForecastRow> forecast() { return service.forecast(); }
+    public List<ReportService.ForecastRow> forecast(@RequestParam(required = false) Long warehouseId) {
+        return service.forecast(warehouseId);
+    }
 
     @GetMapping("/api/management/reports/transfer-suggestions")
     public List<ReportService.TransferSuggestion> transferSuggestions() {

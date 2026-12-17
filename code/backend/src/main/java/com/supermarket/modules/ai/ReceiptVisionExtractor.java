@@ -17,12 +17,16 @@ import java.util.stream.Collectors;
 import org.springframework.stereotype.Component;
 
 /**
- * Chuỗi nhận diện phiếu giao hàng 3 lớp (TDD 5.4):
- * 1. Ollama nội bộ (qwen2.5vl:3b) -> 2. Tesseract OCR CLI (nếu máy có cài) -> 3. HeuristicReceiptParser thuần Java.
+ * Chuỗi nhận diện phiếu giao hàng 4 lớp ổn định:
+ * 1. Ollama nội bộ (qwen2.5vl:3b, nếu đang chạy LAN) ->
+ * 2. Mistral Pixtral / Groq Vision (chuẩn JSON, có hàng đợi chống 429) ->
+ * 3. Tesseract OCR CLI (ưu tiên gói ngôn ngữ vie+eng) ->
+ * 4. HeuristicReceiptParser thuần Java.
  */
 @Component
 public class ReceiptVisionExtractor {
     public static final String ENGINE_OLLAMA = "OLLAMA_QWEN_VL";
+    public static final String ENGINE_MISTRAL = "MISTRAL_PIXTRAL";
     public static final String ENGINE_TESSERACT = "TESSERACT_OCR";
     public static final String ENGINE_HEURISTIC = "LOCAL_HEURISTIC";
 
@@ -33,11 +37,13 @@ public class ReceiptVisionExtractor {
     private static final Pattern PRINTABLE_RUN = Pattern.compile("[\\p{L}\\p{N}|:._,/\\- ]{6,}");
 
     private final OllamaClient ollama;
+    private final CloudAiClient cloudAi;
     private final ObjectMapper json;
     private volatile Boolean tesseractAvailable;
 
-    public ReceiptVisionExtractor(OllamaClient ollama, ObjectMapper json) {
+    public ReceiptVisionExtractor(OllamaClient ollama, CloudAiClient cloudAi, ObjectMapper json) {
         this.ollama = ollama;
+        this.cloudAi = cloudAi;
         this.json = json;
     }
 
@@ -50,7 +56,7 @@ public class ReceiptVisionExtractor {
                 .map(s -> s.code + " | " + (s.product.name + " " + s.variant).trim() + " | " + s.unit)
                 .collect(Collectors.joining("\n"));
 
-        // Lớp 1: Ollama Qwen2.5-VL nội bộ
+        // Lớp 1: Ollama Qwen2.5-VL nội bộ (nếu máy chủ có bật Ollama trong mạng LAN)
         var ollamaRaw = ollama.extractReceiptJson(bytes, catalogHint);
         if (ollamaRaw.isPresent()) {
             var parsed = parseJsonOutput(ENGINE_OLLAMA, ollamaRaw.get());
@@ -59,7 +65,33 @@ public class ReceiptVisionExtractor {
             }
         }
 
-        // Lớp 2: Tesseract OCR CLI (nếu môi trường có cài sẵn tesseract)
+        // Lớp 2: Mistral Pixtral / Groq Vision (chuẩn JSON, ổn định, không cần chạy model nặng trên máy)
+        if (cloudAi.hasVision()) {
+            try {
+                String prompt = """
+                        Bạn là bộ đọc phiếu giao hàng nhập kho siêu thị Việt Nam.
+                        Hãy đọc ảnh phiếu giao hàng và CHỈ trả về JSON hợp lệ theo đúng cấu trúc:
+                        {
+                          "supplierName": "Tên nhà cung cấp trên phiếu hoặc chuỗi rỗng",
+                          "lines": [
+                            { "code": "Mã vạch nếu có hoặc rỗng", "rawName": "Tên mặt hàng trên phiếu", "quantity": 10, "unitCost": 26000 }
+                          ]
+                        }
+                        Đơn giá unitCost là số nguyên VNĐ không có dấu chấm/phẩy phân cách nghìn.
+                        Danh mục tham chiếu của siêu thị:
+                        """ + catalogHint;
+                String mime = detectMimeType(originalFileName);
+                var cloudReply = cloudAi.generateVision(prompt, mime, bytes, true);
+                var parsed = parseJsonOutput(cloudReply.provider(), cloudReply.text());
+                if (parsed.isPresent() && !parsed.get().lines().isEmpty()) {
+                    return parsed.get();
+                }
+            } catch (Exception ignored) {
+                // Tự động chuyển tiếp xuống lớp OCR / Heuristic nếu mất mạng
+            }
+        }
+
+        // Lớp 3: Tesseract OCR CLI (ưu tiên vie+eng cho hóa đơn tiếng Việt, tự hạ về eng nếu thiếu gói vie)
         var ocrText = runTesseractIfAvailable(imageFile);
         if (ocrText.isPresent()) {
             var parsed = parseStructuredText(ENGINE_TESSERACT, ocrText.get(), originalFileName, catalogSkus, suppliers);
@@ -68,8 +100,16 @@ public class ReceiptVisionExtractor {
             }
         }
 
-        // Lớp 3: HeuristicReceiptParser thuần Java (đọc text nhúng/tên tệp hoặc sinh dòng gợi ý nháp an toàn)
+        // Lớp 4: HeuristicReceiptParser thuần Java (đọc text nhúng/tên tệp hoặc sinh dòng gợi ý nháp an toàn)
         return parseHeuristic(originalFileName, bytes, catalogSkus, suppliers);
+    }
+
+    private static String detectMimeType(String fileName) {
+        if (fileName == null) return "image/jpeg";
+        String lower = fileName.toLowerCase(Locale.ROOT);
+        if (lower.endsWith(".png")) return "image/png";
+        if (lower.endsWith(".webp")) return "image/webp";
+        return "image/jpeg";
     }
 
     private Optional<ExtractedReceipt> parseJsonOutput(String engine, String rawJson) {
@@ -99,11 +139,18 @@ public class ReceiptVisionExtractor {
     private Optional<String> runTesseractIfAvailable(Path imageFile) {
         if (imageFile == null) return Optional.empty();
         if (Boolean.FALSE.equals(tesseractAvailable)) return Optional.empty();
+        var vieResult = runTesseractWithLang(imageFile, "vie+eng");
+        if (vieResult.isPresent()) return vieResult;
+        if (Boolean.FALSE.equals(tesseractAvailable)) return Optional.empty();
+        return runTesseractWithLang(imageFile, "eng");
+    }
+
+    private Optional<String> runTesseractWithLang(Path imageFile, String lang) {
         try {
-            var pb = new ProcessBuilder("tesseract", imageFile.toAbsolutePath().toString(), "stdout", "-l", "eng");
+            var pb = new ProcessBuilder("tesseract", imageFile.toAbsolutePath().toString(), "stdout", "-l", lang);
             pb.redirectErrorStream(false);
             var proc = pb.start();
-            boolean finished = proc.waitFor(8, TimeUnit.SECONDS);
+            boolean finished = proc.waitFor(10, TimeUnit.SECONDS);
             if (!finished) {
                 proc.destroyForcibly();
                 return Optional.empty();
@@ -145,7 +192,7 @@ public class ReceiptVisionExtractor {
             fallbackLines.add(new ExtractedLine(null,
                     "Mặt hàng trên ảnh " + fileName + " (gợi ý: " + first.product.name + ")", 10, estCost));
         }
-        String note = "Ollama Qwen2.5-VL chưa bật; đã tạo phiếu nháp tự động để Quản lý đối chiếu ảnh và xác nhận trước khi duyệt.";
+        String note = "Chưa cấu hình MISTRAL_API_KEY hoặc bật Ollama Qwen2.5-VL; đã tạo phiếu nháp để Quản lý đối chiếu ảnh và xác nhận trước khi duyệt.";
         return new ExtractedReceipt(ENGINE_HEURISTIC, supplier, fallbackLines, note);
     }
 

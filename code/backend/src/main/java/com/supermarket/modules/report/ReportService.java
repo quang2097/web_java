@@ -109,29 +109,47 @@ public class ReportService {
                 .toList();
     }
 
-    /** Dự báo nhu cầu 7 ngày tới theo trung bình động có trọng số 4 tuần gần nhất. */
+    /** Dự báo nhu cầu 7 ngày tới theo trung bình động có trọng số 4 tuần gần nhất (gộp chuẩn theo SKU và phạm vi kho). */
     @Transactional(readOnly = true)
-    public List<ForecastRow> forecast() {
+    public List<ForecastRow> forecast() { return forecast(null); }
+
+    @Transactional(readOnly = true)
+    public List<ForecastRow> forecast(Long warehouseId) {
         var now = Instant.now();
         var w = new Instant[]{now, now.minus(Duration.ofDays(7)), now.minus(Duration.ofDays(14)),
                 now.minus(Duration.ofDays(21)), now.minus(Duration.ofDays(28))};
         var paidLines = lines.findPaidBetween(w[4], w[0]);
         var sales = new HashMap<Long, int[]>();
         for (var l : paidLines) {
+            if (warehouseId != null && (l.invoice.warehouse == null || !warehouseId.equals(l.invoice.warehouse.id))) {
+                continue;
+            }
             var t = l.invoice.paidAt;
             int idx = !t.isBefore(w[1]) ? 0 : !t.isBefore(w[2]) ? 1 : !t.isBefore(w[3]) ? 2 : 3;
             sales.computeIfAbsent(l.sku.id, k -> new int[4])[idx] += l.quantity;
         }
+
+        // Gộp tồn kho và ngưỡng tối thiểu theo từng mã SKU trong phạm vi đang xem (tránh nhân bản dòng khi chuỗi có nhiều kho)
+        record AggStock(Long skuId, String code, String name, String unit, int quantity, int minQuantity) {}
+        var grouped = new LinkedHashMap<Long, AggStock>();
+        for (var inv : stock.listInventory(warehouseId)) {
+            String fullName = (inv.productName() + " " + inv.variant()).trim();
+            grouped.compute(inv.skuId(), (k, prev) -> prev == null
+                    ? new AggStock(inv.skuId(), inv.code(), fullName, inv.unit(), inv.quantity(), inv.minQuantity())
+                    : new AggStock(prev.skuId, prev.code, prev.name, prev.unit,
+                            prev.quantity + inv.quantity(), prev.minQuantity + inv.minQuantity()));
+        }
+
         var weights = new double[]{0.4, 0.3, 0.2, 0.1};
-        return stock.listInventory().stream().map(inv -> {
-            var s = sales.getOrDefault(inv.skuId(), new int[4]);
+        return grouped.values().stream().map(agg -> {
+            var s = sales.getOrDefault(agg.skuId(), new int[4]);
             double fc = 0;
             for (int i = 0; i < 4; i++) fc += weights[i] * s[i];
             fc = BigDecimal.valueOf(fc).setScale(1, RoundingMode.HALF_UP).doubleValue();
-            int target = (int) Math.ceil(fc * 1.2) + inv.minQuantity();
-            int suggest = Math.max(0, target - inv.quantity());
-            return new ForecastRow(inv.skuId(), inv.code(), (inv.productName() + " " + inv.variant()).trim(),
-                    inv.unit(), inv.quantity(), inv.minQuantity(), List.of(s[0], s[1], s[2], s[3]), fc, suggest);
+            int target = (int) Math.ceil(fc * 1.2) + agg.minQuantity();
+            int suggest = Math.max(0, target - agg.quantity());
+            return new ForecastRow(agg.skuId(), agg.code(), agg.name(), agg.unit(),
+                    agg.quantity(), agg.minQuantity(), List.of(s[0], s[1], s[2], s[3]), fc, suggest);
         }).sorted(Comparator.comparingInt(ForecastRow::suggestedImport).reversed()
                 .thenComparing(Comparator.comparingDouble(ForecastRow::forecastNext7Days).reversed())).toList();
     }

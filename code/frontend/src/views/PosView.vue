@@ -258,7 +258,61 @@ async function addRecommendedSku(rec) {
   }
 }
 
-// Nhận diện ảnh sản phẩm khi tem mã vạch rách/mờ
+// Nhận diện ảnh sản phẩm:
+// Bước 1: Quét mã vạch cục bộ ngay trên trình duyệt (BarcodeDetector - <30ms, offline, không tốn API).
+// Bước 2: Nếu ảnh không có mã vạch (tem rách nát / hàng tươi sống), nén ảnh <= 860px rồi gửi lên Mistral Pixtral / Ollama.
+async function detectBarcodeLocally(file) {
+  if (typeof window === 'undefined' || !('BarcodeDetector' in window) || typeof createImageBitmap !== 'function') {
+    return null;
+  }
+  let bitmap = null;
+  try {
+    let detector;
+    try {
+      detector = new window.BarcodeDetector({
+        formats: ['ean_13', 'ean_8', 'code_128', 'code_39', 'upc_a', 'upc_e', 'qr_code'],
+      });
+    } catch {
+      detector = new window.BarcodeDetector();
+    }
+    bitmap = await createImageBitmap(file);
+    const barcodes = await detector.detect(bitmap);
+    const hit = Array.isArray(barcodes) ? barcodes.find((b) => b?.rawValue?.trim()) : null;
+    return hit ? hit.rawValue.trim() : null;
+  } catch {
+    return null;
+  } finally {
+    if (bitmap && typeof bitmap.close === 'function') bitmap.close();
+  }
+}
+
+async function compressImageForAi(file, maxEdge = 860, quality = 0.82) {
+  if (typeof document === 'undefined' || typeof createImageBitmap !== 'function') return file;
+  if (file.size <= 160 * 1024) return file;
+  let bitmap = null;
+  try {
+    bitmap = await createImageBitmap(file);
+    const { width, height } = bitmap;
+    const scale = Math.min(1, maxEdge / Math.max(width, height, 1));
+    const targetW = Math.max(1, Math.round(width * scale));
+    const targetH = Math.max(1, Math.round(height * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = targetW;
+    canvas.height = targetH;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return file;
+    ctx.drawImage(bitmap, 0, 0, targetW, targetH);
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality));
+    if (!blob || blob.size >= file.size) return file;
+    const baseName = (file.name || 'capture').replace(/\.[^.]+$/, '');
+    return new File([blob], `${baseName}.jpg`, { type: 'image/jpeg' });
+  } catch {
+    return file;
+  } finally {
+    if (bitmap && typeof bitmap.close === 'function') bitmap.close();
+  }
+}
+
 async function onRecognizeImage(event) {
   const file = event.target.files?.[0];
   event.target.value = '';
@@ -266,13 +320,39 @@ async function onRecognizeImage(event) {
   aiRecognizing.value = true;
   aiExplain.value = '';
   try {
+    const detectedCode = await detectBarcodeLocally(file);
+    if (detectedCode) {
+      const whParam = activeWarehouseId.value ? `?warehouseId=${activeWarehouseId.value}` : '';
+      try {
+        const exact = await apiFetch(`/api/pos/skus/by-code/${encodeURIComponent(detectedCode)}${whParam}`);
+        if (exact) {
+          skus.value = [exact];
+          aiExplain.value = `Đã giải mã trực tiếp mã vạch ${detectedCode} ngay trên trình duyệt (không cần gọi AI).`;
+          if (Number(exact.stock ?? 0) > 0) {
+            addSkuToCart(exact);
+            setNotice(`Đã quét mã ${detectedCode} và thêm "${exact.productName}" vào giỏ.`);
+          } else {
+            setNotice(`Đã nhận mã ${detectedCode} ("${exact.productName}") nhưng tồn kệ chi nhánh đang bằng 0.`, true);
+          }
+          return;
+        }
+      } catch {
+        // Mã vạch trên ảnh không nằm trong danh mục -> tiếp tục nhận diện hình ảnh qua AI
+      }
+    }
+
+    const optimizedFile = await compressImageForAi(file);
     const fd = new FormData();
-    fd.append('image', file);
+    fd.append('image', optimizedFile);
+    if (activeWarehouseId.value) {
+      fd.append('warehouseId', String(activeWarehouseId.value));
+    }
     const res = await apiFetch('/api/pos/ai/recognize-product', { method: 'POST', body: fd });
-    aiExplain.value = res?.rawExplanation || '';
+    const providerTag = res?.provider ? ` [${res.provider}]` : '';
+    aiExplain.value = (res?.rawExplanation || '') + providerTag;
     if (Array.isArray(res?.matches) && res.matches.length > 0) {
       skus.value = res.matches;
-      setNotice(`Đã tìm thấy ${res.matches.length} sản phẩm tương ứng từ ảnh chụp.`);
+      setNotice(`Đã tìm thấy ${res.matches.length} sản phẩm tương ứng từ ảnh chụp${providerTag}.`);
     } else {
       setNotice(res?.rawExplanation || 'Không tìm thấy mặt hàng khớp ảnh.', true);
     }
@@ -683,7 +763,7 @@ async function afterInvoiceSettled(paidInvoice) {
               <p>Nhập mã vạch nhấn Enter để thêm thẳng vào giỏ, hoặc tìm theo tên mặt hàng.</p>
             </div>
             <label class="mc-btn mc-btn-sm">
-              <span>{{ aiRecognizing ? 'Đang nhận diện...' : 'Nhận diện qua ảnh' }}</span>
+              <span>{{ aiRecognizing ? 'Đang quét ảnh...' : 'Quét ảnh / Tem mờ' }}</span>
               <input
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
