@@ -56,6 +56,8 @@ The old `.tools/last-startup.log` is a legacy file and may remain occupied by an
 | Password authentication failed | Run `Configure-Database.cmd`; use the PostgreSQL role and server password, not website credentials or a pgAdmin master password. |
 | Database supermarket does not exist | Create a database named `supermarket` in pgAdmin, owned by the configured PostgreSQL role. This was already done on this machine. |
 | Connection refused | Check that your installed PostgreSQL service is running on port 5432. |
+| Found more than one migration with version | Old migration files remain in `backend/target` from an earlier build. The launcher now runs Maven `clean` before starting; restart with `Start-Supermarket.cmd`. |
+| Migration checksum mismatch for migration version 5 | Keep the original `V5__invoice_snapshots_and_request_version.sql`; the chain/shift/loyalty changes belong in `V6__chain_shift_loyalty_ai.sql`. Restart with the corrected migrations. |
 | Docker engine / named pipe error | Use the normal local launcher. Docker is unnecessary for the current setup. |
 | Maven not recognized | Use the launcher, or activate the portable toolchain using the command below. |
 

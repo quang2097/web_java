@@ -7,7 +7,7 @@
 
 > [!IMPORTANT]
 > **Nguyên tắc kế thừa bắt buộc trên nhánh `demo`:**
-> 1. Tuyệt đối **không chỉnh sửa** 4 tệp migration đã áp dụng (`V1__supermarket.sql` đến `V4__password_requests.sql`). Toàn bộ bảng và cột mở rộng phải viết từ `V5__chain_shift_loyalty_ai.sql` trở đi và khớp 100% với thực thể JPA (`spring.jpa.hibernate.ddl-auto=validate`).
+> 1. Tuyệt đối **không chỉnh sửa** 5 tệp migration đã áp dụng (`V1__supermarket.sql` đến `V5__invoice_snapshots_and_request_version.sql`). Toàn bộ bảng và cột mở rộng phải viết từ `V6__chain_shift_loyalty_ai.sql` trở đi và khớp 100% với thực thể JPA (`spring.jpa.hibernate.ddl-auto=validate`).
 > 2. **Bảo toàn 100%** các bài kiểm thử tự động đang chạy xanh trên nhánh `demo` (`JwtAuthenticationTest`, `InventoryConcurrencyTest`, `SupermarketWorkflowTest`).
 > 3. Giữ từ khóa `Supermarket` trong thẻ `<title>` của `frontend/index.html` (`Market Chain Supermarket`) để không phá vỡ cơ chế kiểm tra cổng `8080` của script `scripts/start-supermarket.ps1`.
 
@@ -49,7 +49,7 @@ flowchart TB
   end
 
   subgraph Infra["Hạ tầng Nội bộ (Local / Docker Compose)"]
-    PG[("PostgreSQL 17 (Migrations V1 - V5)")]
+    PG[("PostgreSQL 17 (Migrations V1 - V6)")]
     Scanner["Thư mục incoming-receipts/ (Ảnh phiếu giao hàng)"]
     Ollama["Ollama Container (qwen2.5vl:3b - Cổng 11434)"]
     MailHog["MailHog SMTP / Web UI (Cổng 1025 / 8025)"]
@@ -80,7 +80,7 @@ code/
 │       │   ├── application.properties                   [EXTEND] Cấu hình ca 12h, SMTP, Webhook HMAC, Ollama, WatchDir
 │       │   └── db/migration/
 │       │       ├── V1..V4__*.sql                        [EXISTING - KHÔNG SỬA]
-│       │       └── V5__chain_shift_loyalty_ai.sql       [NEW] Toàn bộ bảng & cột mở rộng
+│       │       └── V6__chain_shift_loyalty_ai.sql       [NEW] Toàn bộ bảng & cột mở rộng
 │       └── java/com/supermarket/
 │           ├── SecurityConfig.java                      [EXTEND] Mở permitAll cho logo, refresh, OTP, webhook, SSE
 │           ├── AuthController.java                      [EXTEND] Thêm /refresh, /unlock-pin, /set-pin
@@ -133,7 +133,7 @@ erDiagram
     RECEIPT_INGESTIONS o|--o| IMPORT_RECEIPTS : "approves_into"
 ```
 
-### 2.2. Đặc tả Migration `V5__chain_shift_loyalty_ai.sql`
+### 2.2. Đặc tả Migration `V6__chain_shift_loyalty_ai.sql`
 
 Toàn bộ câu lệnh dưới đây dùng cú pháp SQL chuẩn chạy đồng nhất trên cả **PostgreSQL 17** và **H2 (`MODE=PostgreSQL`)**:
 
@@ -561,17 +561,17 @@ Bên cạnh 3 bộ test sẵn có phải tiếp tục chạy xanh (`JwtAuthentic
 
 ```mermaid
 flowchart LR
-  P1["Chặng 1: Migration V5 + Auth Ca 12h + PIN + OTP + Audit Log"] --> P2["Chặng 2: Đa Kho + Điều chuyển + Ca POS + Hội viên/VAT + Webhook QR"]
+  P1["Chặng 1: Migration V6 + Auth Ca 12h + PIN + OTP + Audit Log"] --> P2["Chặng 2: Đa Kho + Điều chuyển + Ca POS + Hội viên/VAT + Webhook QR"]
   P2 --> P3["Chặng 3: WatchService + Ollama/Fallback + SSE + Báo cáo CSV"]
   P3 --> P4["Chặng 4: Ráp Giao diện Vue 3 Phong cách A (8 màn hình) & Chạy Full Test"]
 ```
 
 ### 7.4. Nhật ký Triển khai
 
-**Chặng 1 (đã xong trên nhánh `demo`)**: Migration `V5`, phiên ca 12h + `/api/auth/refresh`, PIN khóa màn hình, Email OTP, module Audit. Các điểm chốt khi viết code, khác hoặc chi tiết hơn bản thiết kế ở trên:
+**Chặng 1 (đã xong trên nhánh `demo`)**: Migration `V6`, phiên ca 12h + `/api/auth/refresh`, PIN khóa màn hình, Email OTP, module Audit. Các điểm chốt khi viết code, khác hoặc chi tiết hơn bản thiết kế ở trên:
 
 1. `shift_sessions.account_id` và `password_otps.account_id` dùng `ON DELETE CASCADE`, `receipt_ingestions.handled_by` dùng `ON DELETE SET NULL`. Lý do: các test cũ gọi `accounts.deleteAll()` trong `@BeforeEach`, nếu không có cascade thì khóa ngoại chặn xóa ngay sau lần đăng nhập đầu tiên.
-2. Trước khi thêm `uq_customer_phone`, `V5` bỏ SĐT ở các bản ghi khách trùng (giữ bản ghi có `id` nhỏ nhất) để migration không vỡ trên CSDL thật đã có dữ liệu.
+2. Trước khi thêm `uq_customer_phone`, `V6` bỏ SĐT ở các bản ghi khách trùng (giữ bản ghi có `id` nhỏ nhất) để migration không vỡ trên CSDL thật đã có dữ liệu.
 3. `shift_sessions.token_hash` lưu SHA-256 (hex) của phần bí mật 32 byte ngẫu nhiên trong cookie `MC_SHIFT=<id>.<secret>`, so sánh bằng `MessageDigest.isEqual`. Không dùng BCrypt vì bí mật đã đủ entropy và `/refresh` được gọi định kỳ.
 4. `PUT /api/auth/pin` ghi `pin_hash` qua câu `UPDATE` hàng loạt (`AccountRepository.updatePinHash`) nên `accounts.version` không tăng, JWT và phiên ca đang dùng vẫn hợp lệ. Bộ đếm sai PIN giữ trong RAM theo tài khoản; sai 5 lần thì thu hồi JWT hiện tại và mọi phiên ca, trả `401` kèm `forceLogout: true`.
 5. Endpoint bổ sung `PUT /api/management/accounts/{id}/profile {email, warehouseId}` để gán email nhận OTP và kho trực thuộc cho tài khoản đã có (theo luật `canManage` hiện hành). `POST /api/management/accounts` nhận thêm `email`, `warehouseId`, `pinCode` (đều không bắt buộc).

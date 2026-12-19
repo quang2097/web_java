@@ -1,4 +1,4 @@
--- V5: chuỗi đa kho, phiên ca 12h + PIN, Email OTP, ca thu ngân, hội viên, VAT, QR webhook,
+-- V6: chuỗi đa kho, phiên ca 12h + PIN, Email OTP, ca thu ngân, hội viên, VAT, QR webhook,
 -- điều chuyển kho, nhập kho AI không chạm và audit log.
 -- Cú pháp chạy được trên cả PostgreSQL 17 và H2 (MODE=PostgreSQL).
 
