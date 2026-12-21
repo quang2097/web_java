@@ -81,6 +81,11 @@ public class PosShiftService {
         }
         if (wh.type != Warehouse.Type.RETAIL)
             throw ApiException.badRequest("Chỉ được mở ca thu ngân tại cửa hàng bán lẻ (RETAIL), không mở tại kho tổng.");
+        // Thu ngân đã được phân công cửa hàng thì chỉ được mở ca tại đúng cửa hàng đó.
+        if (actor.role == Role.STAFF && actor.employee.defaultWarehouse != null
+                && !actor.employee.defaultWarehouse.id.equals(wh.id))
+            throw ApiException.forbidden("Bạn chỉ được mở ca tại cửa hàng được phân công: "
+                    + actor.employee.defaultWarehouse.code + ".");
 
         var s = new PosShift();
         s.code = "CA-TMP-" + UUID.randomUUID().toString().substring(0, 8);

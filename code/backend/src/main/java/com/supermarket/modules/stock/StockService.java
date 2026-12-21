@@ -174,6 +174,7 @@ public class StockService {
         receipts.save(r);
         var total = BigDecimal.ZERO;
         for (var li : in.lines()) {
+            if (li == null || li.skuId() == null) throw ApiException.badRequest("Chọn mặt hàng cho từng dòng phiếu nhập.");
             if (li.quantity() <= 0) throw ApiException.badRequest("Số lượng nhập phải lớn hơn 0.");
             if (li.unitCost() == null || li.unitCost().signum() < 0) throw ApiException.badRequest("Giá nhập không hợp lệ.");
             var sku = skus.findById(li.skuId()).orElseThrow(() -> ApiException.badRequest("Mặt hàng không hợp lệ."));
