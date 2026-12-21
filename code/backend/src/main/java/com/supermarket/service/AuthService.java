@@ -53,6 +53,11 @@ public class AuthService {
     private final long shiftLifetime;
     private final boolean cookieSecure;
     private final ConcurrentHashMap<String, Integer> pinFailures = new ConcurrentHashMap<>();
+    /** Chống dò mật khẩu: đếm số lần đăng nhập sai theo tên tài khoản (kể cả tên không tồn tại). */
+    private record LoginFailures(int count, Instant lockedUntil) {}
+    private final ConcurrentHashMap<String, LoginFailures> loginFailures = new ConcurrentHashMap<>();
+    private final int maxLoginFailures;
+    private final Duration loginLockDuration;
 
     public AuthService(AuthenticationManager authentication, AccountRepository accounts,
                        RevokedTokenRepository revoked, ShiftSessionRepository shiftSessions,
@@ -61,7 +66,11 @@ public class AuthService {
                        @Value("${app.jwt.issuer}") String issuer,
                        @Value("${app.jwt.lifetime-seconds}") long lifetime,
                        @Value("${app.jwt.shift-lifetime-seconds:43200}") long shiftLifetime,
-                       @Value("${app.jwt.cookie-secure:false}") boolean cookieSecure) {
+                       @Value("${app.jwt.cookie-secure:false}") boolean cookieSecure,
+                       @Value("${app.auth.max-login-failures:5}") int maxLoginFailures,
+                       @Value("${app.auth.login-lock-minutes:15}") long loginLockMinutes) {
+        this.maxLoginFailures = Math.max(maxLoginFailures, 1);
+        this.loginLockDuration = Duration.ofMinutes(Math.max(loginLockMinutes, 1));
         this.authentication = authentication; this.accounts = accounts; this.revoked = revoked;
         this.shiftSessions = shiftSessions; this.warehouses = warehouses; this.posShifts = posShifts;
         this.encoder = encoder; this.passwords = passwords; this.audit = audit;
@@ -78,10 +87,35 @@ public class AuthService {
 
     @Transactional
     public LoginResult login(String name, String password) {
-        var verified = authentication.authenticate(UsernamePasswordAuthenticationToken.unauthenticated(name, password));
+        String key = name.toLowerCase(java.util.Locale.ROOT);
+        var state = loginFailures.get(key);
+        var now = Instant.now();
+        if (state != null && state.lockedUntil() != null && state.lockedUntil().isAfter(now)) {
+            long minutes = Math.max(1, Duration.between(now, state.lockedUntil()).toSeconds() / 60 + 1);
+            throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "Đăng nhập sai quá " + maxLoginFailures
+                    + " lần. Tài khoản tạm khóa đăng nhập, vui lòng thử lại sau " + minutes + " phút.");
+        }
+        org.springframework.security.core.Authentication verified;
+        try {
+            verified = authentication.authenticate(UsernamePasswordAuthenticationToken.unauthenticated(name, password));
+        } catch (org.springframework.security.core.AuthenticationException e) {
+            recordLoginFailure(key, now);
+            throw e;
+        }
+        loginFailures.remove(key);
         var account = accounts.findByAccountName(verified.getName()).orElseThrow(() -> new BadCredentialsException("Invalid credentials"));
         pinFailures.remove(account.accountName);
         return new LoginResult(response(account), openShiftSession(account));
+    }
+
+    private void recordLoginFailure(String key, Instant now) {
+        if (loginFailures.size() > 10_000) {
+            loginFailures.entrySet().removeIf(e -> e.getValue().lockedUntil() == null || e.getValue().lockedUntil().isBefore(now));
+        }
+        loginFailures.compute(key, (k, old) -> {
+            int count = (old == null || (old.lockedUntil() != null && old.lockedUntil().isBefore(now))) ? 1 : old.count() + 1;
+            return count >= maxLoginFailures ? new LoginFailures(0, now.plus(loginLockDuration)) : new LoginFailures(count, null);
+        });
     }
 
     /** Đổi cookie MC_SHIFT còn hiệu lực lấy JWT 15 phút mới. */
