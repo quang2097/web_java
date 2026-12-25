@@ -711,7 +711,7 @@ async function afterInvoiceSettled(paidInvoice) {
             v-model.number="shiftOpenForm.openingCash"
             type="number"
             min="0"
-            step="10000"
+            step="1"
             class="mc-tabular"
             required
           />
@@ -737,7 +737,7 @@ async function afterInvoiceSettled(paidInvoice) {
             v-model.number="shiftCloseForm.closingCashActual"
             type="number"
             min="0"
-            step="1000"
+            step="1"
             class="mc-tabular"
             required
           />
@@ -1064,7 +1064,7 @@ async function afterInvoiceSettled(paidInvoice) {
                 type="number"
                 min="0"
                 @focus="$event.target.select()"
-                step="1000"
+                step="1"
                 class="mc-tabular"
               />
             </div>
@@ -1102,7 +1102,7 @@ async function afterInvoiceSettled(paidInvoice) {
 
           <div v-else class="pos-qr-card">
             <div class="pos-qr-meta mc-tabular">
-              <span class="mc-badge mc-badge-blue">Đang chờ đối soát Webhook</span>
+              <span class="mc-badge mc-badge-blue">Đang chờ xác nhận chuyển khoản</span>
               <strong>Mã đơn: {{ activeQrAttempt.merchantOrderRef }}</strong>
               <span>Số tiền: {{ formatVnd(activeQrAttempt.amount) }}</span>
             </div>
@@ -1123,7 +1123,7 @@ async function afterInvoiceSettled(paidInvoice) {
                 :disabled="busy"
                 @click="simulateQrWebhook"
               >
-                {{ busy ? 'Đang đối soát...' : 'Mô phỏng Webhook đã nhận tiền (Sandbox)' }}
+                {{ busy ? 'Đang xác nhận...' : 'Xác nhận đã nhận tiền (Thử nghiệm)' }}
               </button>
               <button type="button" class="mc-btn mc-btn-sm" :disabled="busy" @click="generateDynamicQr">
                 Tạo lại mã QR mới

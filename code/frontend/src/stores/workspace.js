@@ -134,7 +134,7 @@ export const useWorkspaceStore = defineStore('workspace', () => {
             kind: 'duplicate',
             id: data.id,
             fileName: data.fileName,
-            message: data.message || `Ảnh ${data.fileName} trùng mã SHA-256 với phiếu trước đó.`,
+            message: data.message || `Ảnh ${data.fileName} trùng lặp với phiếu giao hàng đã tiếp nhận trước đó.`,
           });
         } catch {
           // bỏ qua
