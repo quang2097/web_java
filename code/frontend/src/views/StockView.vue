@@ -190,7 +190,7 @@ async function onUploadReceipt(event) {
     });
     await loadIngestions();
     if (res?.duplicate) {
-      setNotice(`Tệp ảnh trùng mã SHA-256 với phiếu #${res.ingestion?.id} đã có trong hệ thống.`, true);
+      setNotice(`Tệp ảnh này trùng lặp với phiếu #${res.ingestion?.id} đã có trong hệ thống.`, true);
     } else {
       setNotice(`Đã tự đọc xong phiếu nháp #${res?.ingestion?.id} (${res?.ingestion?.engineUsed}).`);
     }
@@ -411,10 +411,10 @@ async function submitManualImport() {
       <section class="mc-panel">
         <div class="mc-panel-head">
           <div>
-            <h2>Hàng đợi phiếu giao hàng tự đọc từ thư mục `incoming-receipts/`</h2>
+            <h2>Hàng đợi phiếu giao hàng tự động (AI)</h2>
             <p>
-              Thả ảnh phiếu giao hàng vào thư mục `code/incoming-receipts/` trên máy chủ hoặc tải ảnh trực tiếp tại đây.
-              Hệ thống tự chặn ảnh trùng bằng mã băm SHA-256 và chỉ cộng tồn kho khi bạn bấm Duyệt.
+              Phiếu giao hàng từ máy scan tại cổng nhập kho sẽ tự động đổ về hàng đợi, hoặc bạn có thể tải ảnh trực tiếp tại đây.
+              Hệ thống tự kiểm tra trùng lặp phiếu và chỉ cộng tồn kho sau khi thủ kho xác nhận duyệt.
             </p>
           </div>
           <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
@@ -437,7 +437,7 @@ async function submitManualImport() {
         </div>
 
         <div v-if="ingestions.length === 0" class="mc-empty">
-          Chưa có phiếu giao hàng nào. Hãy thả ảnh `.png` / `.jpg` vào `code/incoming-receipts/` hoặc bấm Tải ảnh phiếu giao hàng.
+          Chưa có phiếu giao hàng nào trong hàng đợi. Hãy quét phiếu từ máy scan cổng kho hoặc bấm Tải ảnh phiếu giao hàng.
         </div>
 
         <div v-else class="st-ing-list">
@@ -458,9 +458,11 @@ async function submitManualImport() {
                 >
                   {{ ing.status === 'DRAFT' ? 'Chờ duyệt' : ing.status === 'APPROVED' ? 'Đã nhập kho' : 'Đã từ chối' }}
                 </span>
-                <span class="mc-badge mc-badge-blue" style="margin-left: 6px">{{ ing.engineUsed }}</span>
+                <span class="mc-badge mc-badge-blue" style="margin-left: 6px">
+                  {{ ing.engineUsed === 'LOCAL_FALLBACK' ? 'Phân tích nội bộ' : 'AI nhận diện ảnh' }}
+                </span>
                 <div class="st-ing-meta mc-tabular">
-                  SHA-256: {{ ing.fileSha256.slice(0, 16) }}... | {{ formatDateTime(ing.createdAt) }}
+                  Mã kiểm tra: {{ ing.fileSha256.slice(0, 12) }} · {{ formatDateTime(ing.createdAt) }}
                 </div>
               </div>
 
@@ -558,7 +560,11 @@ async function submitManualImport() {
                 <tbody v-else>
                   <tr v-for="ln in ing.lines" :key="ln.id">
                     <td>{{ ln.rawName }}</td>
-                    <td>{{ ln.confidence }}</td>
+                    <td>
+                      <span :class="['mc-badge', ln.confidence === 'HIGH' ? 'mc-badge-green' : 'mc-badge-amber']">
+                        {{ ln.confidence === 'HIGH' ? 'Khớp cao' : 'Cần rà soát' }}
+                      </span>
+                    </td>
                     <td class="mc-tabular">{{ ln.matchedSkuCode }} - {{ ln.matchedSkuName }}</td>
                     <td class="mc-text-right mc-tabular">{{ ln.quantity }}</td>
                     <td class="mc-text-right mc-tabular">{{ formatVnd(ln.unitCost) }}</td>

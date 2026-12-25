@@ -63,9 +63,10 @@ public class QrPaymentService {
 
     /** Transaction ngắn: hủy attempt PENDING cũ và tạo mã đơn QR mới, không khóa bảng inventory. */
     @Transactional
-    public QrAttemptView createQrAttempt(long invoiceId) {
+    public QrAttemptView createQrAttempt(String actorName, long invoiceId) {
         var existing = invoices.findWithDetailsById(invoiceId)
                 .orElseThrow(() -> ApiException.notFound("Không tìm thấy hoá đơn."));
+        posService.assertInvoiceAccess(actorName, existing);
         if (existing.status != Invoice.Status.DRAFT)
             throw ApiException.conflict("Chỉ tạo mã QR cho hoá đơn nháp chưa thanh toán.");
 

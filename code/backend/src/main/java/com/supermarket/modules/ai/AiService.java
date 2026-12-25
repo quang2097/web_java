@@ -1,10 +1,15 @@
 package com.supermarket.modules.ai;
 
 import com.supermarket.common.ApiException;
+import com.supermarket.domain.Inventory;
 import com.supermarket.modules.catalog.CatalogService;
 import com.supermarket.modules.catalog.CatalogViews.SkuView;
 import com.supermarket.modules.report.ReportService;
+import com.supermarket.modules.stock.StockService;
+import com.supermarket.repository.InventoryRepository;
 import java.text.NumberFormat;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -17,17 +22,24 @@ public class AiService {
     private static final Set<String> IMAGE_TYPES = Set.of("image/jpeg", "image/png", "image/webp");
     private static final Pattern CODE_PATTERN = Pattern.compile("[A-Za-z0-9_-]{3,64}");
     private static final int MAX_VISION_CATALOG_ITEMS = 160;
+    private static final DateTimeFormatter VN_TIME = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")
+            .withZone(ZoneId.of("Asia/Ho_Chi_Minh"));
 
     private final CloudAiClient cloudAi;
     private final OllamaClient ollama;
     private final CatalogService catalog;
     private final ReportService reports;
+    private final InventoryRepository inventory;
+    private final StockService stock;
 
-    public AiService(CloudAiClient cloudAi, OllamaClient ollama, CatalogService catalog, ReportService reports) {
+    public AiService(CloudAiClient cloudAi, OllamaClient ollama, CatalogService catalog,
+                     ReportService reports, InventoryRepository inventory, StockService stock) {
         this.cloudAi = cloudAi;
         this.ollama = ollama;
         this.catalog = catalog;
         this.reports = reports;
+        this.inventory = inventory;
+        this.stock = stock;
     }
 
     public record AiStatus(
@@ -146,7 +158,11 @@ public class AiService {
         var s = reports.summary(14);
         var fc = reports.forecast();
         var transfers = reports.transferSuggestions();
-        var context = buildDataSnapshot(s, fc, transfers);
+        var allInv = inventory.findAllDetailed();
+        var activeSkus = catalog.allActiveSkus(null);
+        var recentImports = stock.recentImports();
+        var recentTransfers = stock.recentTransfers();
+        var context = buildDataSnapshot(s, fc, transfers, allInv, activeSkus, recentImports, recentTransfers);
 
         var sys = """
                 Bạn là trợ lý phân tích dữ liệu của Hệ thống Chuỗi Siêu thị Market Chain.
@@ -182,7 +198,10 @@ public class AiService {
     }
 
     private static String buildDataSnapshot(ReportService.Summary s, List<ReportService.ForecastRow> fc,
-                                            List<ReportService.TransferSuggestion> transfers) {
+                                            List<ReportService.TransferSuggestion> transfers,
+                                            List<Inventory> allInv, List<SkuView> activeSkus,
+                                            List<StockService.ImportView> recentImports,
+                                            List<StockService.TransferView> recentTransfers) {
         var sb = new StringBuilder();
         sb.append("- Hôm nay: ").append(vnd(s.todayRevenue())).append(" (").append(s.todayInvoices()).append(" hoá đơn)\n");
         sb.append("- 7 ngày qua: ").append(vnd(s.weekRevenue())).append(" (").append(s.weekInvoices()).append(" hoá đơn)\n");
@@ -204,6 +223,51 @@ public class AiService {
             transfers.stream().limit(8).forEach(t -> sb.append("Chuyển ").append(t.suggestedQuantity()).append(" ")
                     .append(t.unit()).append(" ").append(t.skuName()).append(" từ ").append(t.fromWarehouseCode())
                     .append(" sang ").append(t.toWarehouseCode()).append("; "));
+        }
+        // Đính kèm toàn bộ danh mục SKU & tồn kho hiện tại theo từng kho để AI trả lời chính xác cả hàng mới tạo/mới nhập
+        var invBySkuId = new LinkedHashMap<Long, List<Inventory>>();
+        for (var row : allInv) {
+            invBySkuId.computeIfAbsent(row.sku.id, k -> new ArrayList<>()).add(row);
+        }
+        sb.append("\n- Tồn kho hiện tại tất cả mặt hàng (").append(activeSkus.size()).append(" SKU):\n");
+        activeSkus.stream().limit(150).forEach(sku -> {
+            var rows = invBySkuId.getOrDefault(sku.id(), List.of());
+            int totalQty = rows.stream().mapToInt(r -> r.quantity).sum();
+            String whDetail = rows.isEmpty()
+                    ? "chưa có bản ghi kho"
+                    : rows.stream()
+                            .map(r -> r.warehouse.code + "=" + r.quantity)
+                            .collect(Collectors.joining(", "));
+            sb.append("  * ").append(sku.displayName()).append(" [").append(sku.code()).append("]")
+                    .append(" | Giá: ").append(vnd(sku.unitPrice()))
+                    .append(" | Tổng tồn: ").append(totalQty).append(" ").append(sku.unit())
+                    .append(" (").append(whDetail).append(")\n");
+        });
+        if (!recentImports.isEmpty()) {
+            sb.append("- Lịch sử phiếu nhập kho gần đây (mới nhất trước):\n");
+            recentImports.stream().limit(12).forEach(imp -> {
+                String items = imp.lines().stream()
+                        .map(l -> l.name() + " [" + l.code() + "] x" + l.quantity() + " (giá nhập " + vnd(l.unitCost()) + ")")
+                        .collect(Collectors.joining("; "));
+                sb.append("  * Phiếu nhập #").append(imp.id())
+                        .append(" lúc ").append(VN_TIME.format(imp.createdAt()))
+                        .append(" | Kho: ").append(imp.warehouseName())
+                        .append(imp.supplierName() != null ? " | NCC: " + imp.supplierName() : "")
+                        .append(" | Tổng: ").append(vnd(imp.total()))
+                        .append(" | Hàng: ").append(items).append("\n");
+            });
+        }
+        if (!recentTransfers.isEmpty()) {
+            sb.append("- Lịch sử điều chuyển kho gần đây (mới nhất trước):\n");
+            recentTransfers.stream().limit(8).forEach(tr -> {
+                String items = tr.lines().stream()
+                        .map(l -> l.name() + " [" + l.code() + "] x" + l.quantity())
+                        .collect(Collectors.joining("; "));
+                sb.append("  * Phiếu ").append(tr.code())
+                        .append(" lúc ").append(VN_TIME.format(tr.createdAt()))
+                        .append(" | ").append(tr.fromWarehouseCode()).append(" -> ").append(tr.toWarehouseCode())
+                        .append(" | Hàng: ").append(items).append("\n");
+            });
         }
         return sb.toString();
     }

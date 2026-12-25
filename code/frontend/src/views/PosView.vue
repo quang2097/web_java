@@ -16,6 +16,8 @@ const paymentConfig = ref({
   sandboxEnabled: true,
   earnUnitVnd: 100000,
   redeemPointVnd: 1000,
+  maxDiscountPercent: 100,
+  maxCashChangeVnd: 5000000,
   bankId: 'MB',
   accountNo: '',
   accountName: '',
@@ -61,8 +63,14 @@ const subtotal = computed(() =>
   workspace.cart.reduce((sum, item) => sum + Number(item.unitPrice || 0) * Number(item.quantity || 0), 0)
 );
 
+// Thu ngân bị giới hạn mức chiết khấu; máy chủ trả mức tối đa theo vai trò trong payment-config.
+const maxDiscountPercent = computed(() => Number(paymentConfig.value.maxDiscountPercent ?? 100));
+const effectiveDiscountPercent = computed(() =>
+  Math.min(maxDiscountPercent.value, Math.max(0, Number(workspace.discountPercent || 0)))
+);
+
 const percentDiscount = computed(() => {
-  const pct = Math.min(100, Math.max(0, Number(workspace.discountPercent || 0)));
+  const pct = effectiveDiscountPercent.value;
   return Math.round((subtotal.value * pct) / 100);
 });
 
@@ -469,7 +477,7 @@ function buildInvoicePayload() {
     lines: workspace.cart.map((c) => ({ skuId: c.skuId, quantity: Number(c.quantity) })),
     customerName: workspace.customerName.trim() || null,
     customerPhone: workspace.customerPhone.trim() || null,
-    discountPercent: Math.min(100, Math.max(0, Number(workspace.discountPercent || 0))),
+    discountPercent: effectiveDiscountPercent.value,
     redeemPoints: pointsRedeemed.value,
   };
 }
@@ -559,6 +567,10 @@ async function settleCash() {
   if (busy.value || workspace.cart.length === 0) return;
   if (Number(cashReceived.value || 0) < grandTotal.value) {
     setNotice('Số tiền mặt khách đưa chưa đủ tổng thanh toán.', true);
+    return;
+  }
+  if (changeAmount.value > Number(paymentConfig.value.maxCashChangeVnd || 5000000)) {
+    setNotice(`Tiền thừa ${formatVnd(changeAmount.value)} vượt mức cho phép. Kiểm tra lại số tiền khách đưa.`, true);
     return;
   }
   busy.value = true;
@@ -699,7 +711,7 @@ async function afterInvoiceSettled(paidInvoice) {
             v-model.number="shiftOpenForm.openingCash"
             type="number"
             min="0"
-            step="10000"
+            step="1"
             class="mc-tabular"
             required
           />
@@ -725,7 +737,7 @@ async function afterInvoiceSettled(paidInvoice) {
             v-model.number="shiftCloseForm.closingCashActual"
             type="number"
             min="0"
-            step="1000"
+            step="1"
             class="mc-tabular"
             required
           />
@@ -993,7 +1005,8 @@ async function afterInvoiceSettled(paidInvoice) {
               v-model.number="workspace.discountPercent"
               type="number"
               min="0"
-              max="100"
+              :max="maxDiscountPercent"
+              :title="`Tối đa ${maxDiscountPercent}%`"
               class="mc-tabular"
             />
           </div>
@@ -1050,7 +1063,8 @@ async function afterInvoiceSettled(paidInvoice) {
                 v-model.number="cashReceived"
                 type="number"
                 min="0"
-                step="1000"
+                @focus="$event.target.select()"
+                step="1"
                 class="mc-tabular"
               />
             </div>
@@ -1088,7 +1102,7 @@ async function afterInvoiceSettled(paidInvoice) {
 
           <div v-else class="pos-qr-card">
             <div class="pos-qr-meta mc-tabular">
-              <span class="mc-badge mc-badge-blue">Đang chờ đối soát Webhook</span>
+              <span class="mc-badge mc-badge-blue">Đang chờ xác nhận chuyển khoản</span>
               <strong>Mã đơn: {{ activeQrAttempt.merchantOrderRef }}</strong>
               <span>Số tiền: {{ formatVnd(activeQrAttempt.amount) }}</span>
             </div>
@@ -1109,7 +1123,7 @@ async function afterInvoiceSettled(paidInvoice) {
                 :disabled="busy"
                 @click="simulateQrWebhook"
               >
-                {{ busy ? 'Đang đối soát...' : 'Mô phỏng Webhook đã nhận tiền (Sandbox)' }}
+                {{ busy ? 'Đang xác nhận...' : 'Xác nhận đã nhận tiền (Thử nghiệm)' }}
               </button>
               <button type="button" class="mc-btn mc-btn-sm" :disabled="busy" @click="generateDynamicQr">
                 Tạo lại mã QR mới

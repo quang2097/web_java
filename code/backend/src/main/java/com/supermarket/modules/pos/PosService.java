@@ -37,6 +37,8 @@ public class PosService {
     private final String bankId, accountNo, accountName;
     private final boolean sandboxEnabled;
     private final long earnUnitVnd, redeemPointVnd;
+    private final int staffMaxDiscountPercent;
+    private final BigDecimal maxCashChange;
 
     public PosService(InvoiceRepository invoices, InvoiceLineRepository lines, PaymentRepository payments,
                       PaymentAttemptRepository attempts, PosShiftRepository posShifts,
@@ -48,7 +50,11 @@ public class PosService {
                       @Value("${app.payment.account-name:}") String accountName,
                       @Value("${app.payment.sandbox-enabled:true}") boolean sandboxEnabled,
                       @Value("${app.loyalty.earn-unit-vnd:100000}") long earnUnitVnd,
-                      @Value("${app.loyalty.redeem-point-vnd:1000}") long redeemPointVnd) {
+                      @Value("${app.loyalty.redeem-point-vnd:1000}") long redeemPointVnd,
+                      @Value("${app.pos.staff-max-discount-percent:20}") int staffMaxDiscountPercent,
+                      @Value("${app.pos.max-cash-change-vnd:5000000}") long maxCashChangeVnd) {
+        this.staffMaxDiscountPercent = Math.min(Math.max(staffMaxDiscountPercent, 0), 100);
+        this.maxCashChange = BigDecimal.valueOf(Math.max(maxCashChangeVnd, 0L));
         this.invoices = invoices; this.lines = lines; this.payments = payments;
         this.attempts = attempts; this.posShifts = posShifts;
         this.skus = skus; this.accounts = accounts; this.customers = customers;
@@ -91,6 +97,29 @@ public class PosService {
         return accounts.findByAccountName(name).orElseThrow(() -> ApiException.forbidden("Tài khoản không tồn tại."));
     }
 
+    /**
+     * Thu ngân (STAFF) chỉ được xem/sửa/thu tiền/hủy hóa đơn thuộc cửa hàng mình đang làm việc
+     * (ca đang mở -> kho trực thuộc -> cửa hàng mặc định). Quản lý và Quản trị viên giám sát toàn chuỗi.
+     */
+    void assertInvoiceAccess(String actorName, Invoice invoice) {
+        var actor = account(actorName);
+        if (actor.role != Role.STAFF) return;
+        var activeWarehouse = shiftService.resolveActiveWarehouse(actor).warehouse();
+        var invoiceWarehouse = invoice.warehouse != null ? invoice.warehouse : stock.storeWarehouse();
+        if (!invoiceWarehouse.id.equals(activeWarehouse.id))
+            throw ApiException.forbidden("Hóa đơn này thuộc cửa hàng khác, bạn không có quyền thao tác.");
+    }
+
+    private Invoice accessibleInvoice(String actorName, long invoiceId) {
+        var invoice = invoices.findWithDetailsById(invoiceId)
+                .orElseThrow(() -> ApiException.notFound("Không tìm thấy hoá đơn."));
+        assertInvoiceAccess(actorName, invoice);
+        return invoice;
+    }
+
+    /** Mức chiết khấu tối đa theo vai trò: thu ngân bị giới hạn, quản lý/quản trị được tới 100%. */
+    public int maxDiscountPercent(Role role) { return role == Role.STAFF ? staffMaxDiscountPercent : 100; }
+
     // ---- Hội viên tích điểm tại quầy ----
 
     @Transactional(readOnly = true)
@@ -124,15 +153,14 @@ public class PosService {
         invoice.warehouse = ctx.warehouse();
         invoice.shift = ctx.shift();
         invoices.save(invoice);
-        populateDraftLinesAndTotals(invoice, in);
+        populateDraftLinesAndTotals(invoice, in, maxDiscountPercent(actor.role));
         return view(invoice);
     }
 
     @Transactional
     public InvoiceView updateDraftInvoice(String actorName, long invoiceId, CreateInvoice in) {
         var actor = account(actorName);
-        var existing = invoices.findWithDetailsById(invoiceId)
-                .orElseThrow(() -> ApiException.notFound("Không tìm thấy hoá đơn."));
+        var existing = accessibleInvoice(actorName, invoiceId);
         if (existing.status != Invoice.Status.DRAFT)
             throw ApiException.conflict("Chỉ sửa được hoá đơn nháp chưa thanh toán.");
         attempts.cancelPendingForInvoice(invoiceId);
@@ -144,7 +172,7 @@ public class PosService {
             invoice.warehouse = ctx.warehouse();
             invoice.shift = ctx.shift();
         }
-        populateDraftLinesAndTotals(invoice, in);
+        populateDraftLinesAndTotals(invoice, in, maxDiscountPercent(actor.role));
         invoices.flush();
         return view(invoice);
     }
@@ -156,10 +184,13 @@ public class PosService {
         return invoices.findDraftsForWarehouse(ctx.warehouse().id).stream().map(this::view).toList();
     }
 
-    private void populateDraftLinesAndTotals(Invoice invoice, CreateInvoice in) {
+    private void populateDraftLinesAndTotals(Invoice invoice, CreateInvoice in, int maxDiscountPercent) {
         if (in.lines() == null || in.lines().isEmpty()) throw ApiException.badRequest("Giỏ hàng đang trống.");
         int pct = in.discountPercent() == null ? 0 : in.discountPercent();
         if (pct < 0 || pct > 100) throw ApiException.badRequest("Chiết khấu phần trăm phải nằm trong khoảng 0 đến 100.");
+        if (pct > maxDiscountPercent)
+            throw ApiException.forbidden("Thu ngân chỉ được chiết khấu tối đa " + maxDiscountPercent
+                    + "%. Mức cao hơn cần Quản lý cửa hàng thực hiện.");
         int requestedPoints = in.redeemPoints() == null ? 0 : in.redeemPoints();
         if (requestedPoints < 0) throw ApiException.badRequest("Số điểm sử dụng không hợp lệ.");
 
@@ -252,22 +283,27 @@ public class PosService {
     private static String validatePhone(String phone) {
         if (phone == null || phone.isBlank()) throw ApiException.badRequest("Số điện thoại không được để trống.");
         var p = phone.trim();
-        if (!p.matches("[0-9+ ]{8,20}")) throw ApiException.badRequest("Số điện thoại khách hàng không hợp lệ.");
+        // Tối đa một dấu + ở đầu, phần còn lại là chữ số (cho phép dấu cách), gồm 8-15 chữ số thực.
+        int digits = p.replaceAll("[^0-9]", "").length();
+        if (!p.matches("\\+?[0-9 ]{8,20}") || digits < 8 || digits > 15)
+            throw ApiException.badRequest("Số điện thoại khách hàng không hợp lệ.");
         return p;
     }
 
     // ---- Thanh toán & Chốt kho / Điểm / Ca trực nguyên tử ----
 
     @Transactional
-    public InvoiceView pay(long invoiceId, PayRequest in) {
-        var invoice = invoices.findWithDetailsById(invoiceId)
-                .orElseThrow(() -> ApiException.notFound("Không tìm thấy hoá đơn."));
+    public InvoiceView pay(String actorName, long invoiceId, PayRequest in) {
+        var invoice = accessibleInvoice(actorName, invoiceId);
         if (invoice.status != Invoice.Status.DRAFT)
             throw ApiException.conflict("Hoá đơn đã được thanh toán hoặc đã huỷ.");
         if (in.method() == null) throw ApiException.badRequest("Chọn phương thức thanh toán.");
         var received = in.method() == Payment.Method.TRANSFER ? invoice.total : in.received();
         if (received == null || received.compareTo(invoice.total) < 0)
             throw ApiException.badRequest("Số tiền khách đưa chưa đủ.");
+        if (received.subtract(invoice.total).compareTo(maxCashChange) > 0)
+            throw ApiException.badRequest("Tiền thừa trả khách vượt quá " + maxCashChange.toPlainString()
+                    + " VND. Vui lòng kiểm tra lại số tiền khách đưa.");
 
         attempts.cancelPendingForInvoice(invoice.id);
         var invoiceReloaded = invoices.findWithDetailsById(invoiceId).orElseThrow();
@@ -334,9 +370,8 @@ public class PosService {
     }
 
     @Transactional
-    public InvoiceView cancel(long invoiceId) {
-        var existing = invoices.findWithDetailsById(invoiceId)
-                .orElseThrow(() -> ApiException.notFound("Không tìm thấy hoá đơn."));
+    public InvoiceView cancel(String actorName, long invoiceId) {
+        var existing = accessibleInvoice(actorName, invoiceId);
         if (existing.status != Invoice.Status.DRAFT)
             throw ApiException.conflict("Chỉ huỷ được hoá đơn chưa thanh toán.");
         attempts.cancelPendingForInvoice(invoiceId);
@@ -347,9 +382,8 @@ public class PosService {
     }
 
     @Transactional(readOnly = true)
-    public InvoiceView get(long id) {
-        return view(invoices.findWithDetailsById(id)
-                .orElseThrow(() -> ApiException.notFound("Không tìm thấy hoá đơn.")));
+    public InvoiceView get(String actorName, long id) {
+        return view(accessibleInvoice(actorName, id));
     }
 
     @Transactional(readOnly = true)
@@ -358,9 +392,11 @@ public class PosService {
     }
 
     public record PaymentConfig(boolean qrEnabled, String bankId, String accountNo, String accountName,
-                                boolean sandboxEnabled, long earnUnitVnd, long redeemPointVnd) {}
-    public PaymentConfig paymentConfig() {
-        return new PaymentConfig(qrEnabled(), bankId, accountNo, accountName, sandboxEnabled, earnUnitVnd, redeemPointVnd);
+                                boolean sandboxEnabled, long earnUnitVnd, long redeemPointVnd,
+                                int maxDiscountPercent, BigDecimal maxCashChangeVnd) {}
+    public PaymentConfig paymentConfig(String actorName) {
+        return new PaymentConfig(qrEnabled(), bankId, accountNo, accountName, sandboxEnabled, earnUnitVnd, redeemPointVnd,
+                maxDiscountPercent(account(actorName).role), maxCashChange);
     }
     public boolean qrEnabled() { return !bankId.isBlank() && !accountNo.isBlank(); }
 

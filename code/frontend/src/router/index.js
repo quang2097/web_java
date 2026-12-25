@@ -60,7 +60,7 @@ export const NAV_SECTIONS = [
     name: 'accounts',
     label: 'Nhân sự & Lịch sử',
     title: 'Quản trị Nhân sự, Chính sách Cửa hàng & Nhật ký Bảo mật',
-    subtitle: 'Phân quyền tài khoản, duyệt yêu cầu cấp lại mật khẩu, cấu hình khóa màn hình chờ và tra cứu Audit Log.',
+    subtitle: 'Phân quyền tài khoản, duyệt yêu cầu cấp lại mật khẩu, cấu hình khóa màn hình chờ và tra cứu Nhật ký thao tác.',
     roles: ['ADMIN', 'MANAGER'],
     component: AccountsView,
   },

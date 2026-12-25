@@ -74,13 +74,14 @@ public class PosController {
     }
 
     @PostMapping("/invoices/{id}/pay")
-    public PosService.InvoiceView pay(@PathVariable long id, @RequestBody PosService.PayRequest r) {
-        return service.pay(id, r);
+    public PosService.InvoiceView pay(@AuthenticationPrincipal Jwt jwt, @PathVariable long id,
+                                      @RequestBody PosService.PayRequest r) {
+        return service.pay(jwt.getSubject(), id, r);
     }
 
     @PostMapping("/invoices/{id}/qr-attempt")
-    public QrPaymentService.QrAttemptView createQrAttempt(@PathVariable long id) {
-        return qrPayments.createQrAttempt(id);
+    public QrPaymentService.QrAttemptView createQrAttempt(@AuthenticationPrincipal Jwt jwt, @PathVariable long id) {
+        return qrPayments.createQrAttempt(jwt.getSubject(), id);
     }
 
     @PostMapping("/payment-attempts/{ref}/simulate-webhook")
@@ -89,10 +90,14 @@ public class PosController {
     }
 
     @PostMapping("/invoices/{id}/cancel")
-    public PosService.InvoiceView cancel(@PathVariable long id) { return service.cancel(id); }
+    public PosService.InvoiceView cancel(@AuthenticationPrincipal Jwt jwt, @PathVariable long id) {
+        return service.cancel(jwt.getSubject(), id);
+    }
 
     @GetMapping("/invoices/{id}")
-    public PosService.InvoiceView get(@PathVariable long id) { return service.get(id); }
+    public PosService.InvoiceView get(@AuthenticationPrincipal Jwt jwt, @PathVariable long id) {
+        return service.get(jwt.getSubject(), id);
+    }
 
     @GetMapping("/invoices")
     public List<PosService.InvoiceView> recent(@RequestParam(defaultValue = "50") int limit) {
@@ -100,5 +105,7 @@ public class PosController {
     }
 
     @GetMapping("/payment-config")
-    public PosService.PaymentConfig paymentConfig() { return service.paymentConfig(); }
+    public PosService.PaymentConfig paymentConfig(@AuthenticationPrincipal Jwt jwt) {
+        return service.paymentConfig(jwt.getSubject());
+    }
 }

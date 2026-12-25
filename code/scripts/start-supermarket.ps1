@@ -160,7 +160,8 @@ try {
         $previousErrorPreference = $ErrorActionPreference
         try {
             $ErrorActionPreference = 'Continue'
-            & mvn.cmd "-Dmaven.repo.local=$(Join-Path $projectPath '.tools/m2')" spring-boot:run 2>&1 | Tee-Object -FilePath $logPath -Append
+            # Remove stale compiled classes and migrations left by earlier builds.
+            & mvn.cmd "-Dmaven.repo.local=$(Join-Path $projectPath '.tools/m2')" clean spring-boot:run 2>&1 | Tee-Object -FilePath $logPath -Append
             $appExitCode = $LASTEXITCODE
         } finally { $ErrorActionPreference = $previousErrorPreference }
         if ($appExitCode -ne 0) {
