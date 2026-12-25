@@ -204,7 +204,7 @@ async function submitInternalRequest() {
       <dl class="au-specs">
         <div>
           <dt>Phiên ca trực</dt>
-          <dd class="mc-tabular">12 giờ liên tục (HttpOnly Cookie + PIN 4 số)</dd>
+          <dd class="mc-tabular">12 giờ liên tục (tự giữ phiên an toàn + PIN 4 số)</dd>
         </div>
         <div>
           <dt>Kho &amp; cửa hàng</dt>
@@ -212,7 +212,7 @@ async function submitInternalRequest() {
         </div>
         <div>
           <dt>Nhập phiếu không chạm</dt>
-          <dd>Tự phát hiện ảnh scan mới, khử trùng SHA-256 và cảnh báo tăng giá</dd>
+          <dd>Tự tiếp nhận ảnh scan mới, chống nhập trùng phiếu và cảnh báo tăng giá</dd>
         </div>
       </dl>
 

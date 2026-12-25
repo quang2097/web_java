@@ -133,7 +133,7 @@ async function downloadCsv() {
       </div>
 
       <button type="button" class="mc-btn mc-btn-navy" :disabled="exporting" @click="downloadCsv">
-        {{ exporting ? 'Đang xuất tệp...' : 'Xuất báo cáo Excel (CSV UTF-8)' }}
+        {{ exporting ? 'Đang xuất tệp...' : 'Xuất báo cáo Excel (.csv)' }}
       </button>
     </div>
 
