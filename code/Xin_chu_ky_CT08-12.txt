@@ -1,0 +1,15 @@
+Tiêu đề: [TTCS – CT08-12] Xin hẹn thầy xem báo cáo và ký xác nhận
+
+Kính gửi thầy Tiến,
+
+Em là Trần Hồng Quang, mã sinh viên CT080245, đại diện nhóm CT08-12. Em xin gửi thầy bản báo cáo thực tập cơ sở của nhóm về đề tài “Hệ thống quản lý siêu thị sử dụng Java Spring Boot”.
+
+Nhóm em đã chỉnh lại bố cục theo đề cương, bổ sung phần phân công và cập nhật kết quả kiểm thử sau khi sửa quyền thao tác tại quầy. Nhờ thầy xem giúp nhóm phần đánh giá ở Chương 5 và cho chúng em biết nếu còn nội dung nào cần chỉnh sửa trước khi in.
+
+Thầy cho chúng em xin thời gian và địa điểm thuận tiện để mang báo cáo đến xin chữ ký xác nhận của thầy được không ạ? Nhóm em sẽ điền số hội đồng chấm ở góc trên bên phải trang bìa khi có thông báo chính thức.
+
+Chúng em cảm ơn thầy đã hướng dẫn nhóm trong thời gian thực tập.
+
+Trân trọng,
+Trần Hồng Quang
+Đại diện nhóm CT08-12
